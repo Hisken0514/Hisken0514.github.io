@@ -4,6 +4,19 @@ import { fileURLToPath } from 'node:url'
 import { generateSidebar, categoryNames } from './sidebar.mts'
 import { notesMarkdown } from './markdown.mts'
 import { glossaryMarkdown } from './glossary.mts'
+import { glossary } from './theme/glossary-data'
+
+// 名詞解釋頁的內容是元件產生的，搜尋索引抓不到；這裡另外產生一份給搜尋用
+const glossarySearchText = glossary
+  .map((g) =>
+    [
+      `## ${g.term} {#${g.id}}`,
+      [g.full, g.zh, g.group, ...(g.match || [])].filter(Boolean).join(' · '),
+      g.what,
+      ...g.uses.map((u) => `- ${u}`),
+    ].join('\n\n')
+  )
+  .join('\n\n')
 
 const docsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -67,6 +80,15 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        _render(src, env, md) {
+          let html = md.render(src, env)
+          if (env.relativePath === 'glossary/index.md') html += md.render(glossarySearchText, env)
+          return html
+        },
+        // 中文沒有空格分詞，改成「前綴比對 + 容錯」讓部分關鍵字也找得到
+        miniSearch: {
+          searchOptions: { prefix: true, fuzzy: 0.2, boost: { title: 4, text: 2, titles: 1 } },
+        },
         locales: {
           root: {
             translations: {
