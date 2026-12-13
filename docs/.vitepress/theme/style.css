@@ -1,0 +1,547 @@
+/* ============================================================
+   1a 紙本筆記主題
+   暖紙底、襯線標題（Noto Serif TC）、寬行距、陶土橘強調色
+   ============================================================ */
+
+/* ---------- 色票：淺色 ---------- */
+:root {
+  --n-bg: #f6f3ed;
+  --n-surface: #fffdf9;
+  --n-ink: #2b2620;
+  --n-muted: #6e665c;
+  --n-line: #e3ddd2;
+  --n-zebra: #faf7f1;
+  --n-accent: oklch(0.52 0.12 45);
+  --n-soft: oklch(0.95 0.025 60);
+  --n-yes: oklch(0.5 0.12 150);
+  --n-no: oklch(0.52 0.15 25);
+  --n-code-bg: #f3eee5;
+  --n-code-head: #ece6db;
+
+  --n-serif: 'Noto Serif TC', 'Songti TC', serif;
+  --n-sans: 'Noto Sans TC', system-ui, sans-serif;
+  --n-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  /* 對應到 VitePress 的變數 */
+  --vp-font-family-base: var(--n-sans);
+  --vp-font-family-mono: var(--n-mono);
+  --vp-c-bg: var(--n-bg);
+  --vp-c-bg-alt: var(--n-bg);
+  --vp-c-bg-elv: var(--n-surface);
+  --vp-c-bg-soft: var(--n-soft);
+  --vp-c-text-1: var(--n-ink);
+  --vp-c-text-2: var(--n-muted);
+  --vp-c-text-3: var(--n-muted);
+  --vp-c-divider: var(--n-line);
+  --vp-c-border: var(--n-line);
+  --vp-c-gutter: var(--n-line);
+  --vp-c-brand-1: var(--n-accent);
+  --vp-c-brand-2: var(--n-accent);
+  --vp-c-brand-3: var(--n-accent);
+  --vp-c-brand-soft: var(--n-soft);
+  --vp-code-block-bg: var(--n-code-bg);
+  --vp-code-color: var(--n-accent);
+  --vp-code-bg: var(--n-soft);
+  --vp-nav-height: 60px;
+  --vp-sidebar-bg-color: var(--n-bg);
+  --vp-sidebar-width: 248px;
+  --vp-layout-max-width: 1320px;
+  --vp-button-brand-bg: var(--n-accent);
+  --vp-button-brand-hover-bg: var(--n-accent);
+  --vp-button-brand-active-bg: var(--n-accent);
+  --vp-home-hero-name-color: var(--n-accent);
+  --vp-local-search-bg: var(--n-bg);
+  --vp-local-search-result-bg: var(--n-surface);
+  --vp-local-search-highlight-bg: var(--n-accent);
+}
+
+/* ---------- 色票：深色 ---------- */
+.dark {
+  --n-bg: #1c1a17;
+  --n-surface: #24211d;
+  --n-ink: #ece6dc;
+  --n-muted: #a69d90;
+  --n-line: #3a352f;
+  --n-zebra: #2a2622;
+  --n-accent: oklch(0.74 0.11 55);
+  --n-soft: oklch(0.3 0.04 55);
+  --n-yes: oklch(0.75 0.12 150);
+  --n-no: oklch(0.72 0.13 25);
+  --n-code-bg: #201d1a;
+  --n-code-head: #2a2622;
+  --vp-button-brand-text: #1c1a17;
+}
+
+body {
+  background: var(--n-bg);
+}
+
+/* ---------- 導覽列 ---------- */
+.VPNavBar,
+.VPNavBar.has-sidebar .content-body,
+.VPNavBar:not(.home.top) .content-body,
+.VPNavBar.has-sidebar .title {
+  background: var(--n-bg) !important;
+}
+.VPNavBar .divider-line,
+.VPNavBar.has-sidebar .divider {
+  background: var(--n-line) !important;
+}
+.VPNavBar .title {
+  font-family: var(--n-serif);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+.VPNavBarMenuLink {
+  font-size: 14px !important;
+  color: var(--n-muted) !important;
+}
+.VPNavBarMenuLink.active {
+  color: var(--n-ink) !important;
+  font-weight: 500;
+}
+
+/* 搜尋框：膠囊形 */
+.DocSearch-Button {
+  border: 1px solid var(--n-line) !important;
+  background: var(--n-surface) !important;
+  border-radius: 18px !important;
+  height: 36px !important;
+}
+@media (min-width: 768px) {
+  .DocSearch-Button {
+    min-width: 260px;
+    justify-content: space-between !important;
+    padding: 0 8px 0 16px !important;
+  }
+}
+.DocSearch-Button-Keys {
+  border: 1px solid var(--n-line) !important;
+  border-radius: 10px !important;
+  font-family: var(--n-mono);
+}
+
+/* ---------- 側欄 ---------- */
+.VPSidebar {
+  background: var(--n-bg) !important;
+  border-right: 1px solid var(--n-line);
+}
+.VPSidebar .nav::before {
+  content: '分類';
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--n-muted);
+  margin: 8px 0 6px;
+}
+.VPSidebar .group + .group {
+  border-top: none !important;
+  padding-top: 4px !important;
+}
+/* 分類標題（level-0）：襯線粗體＋篇數 */
+.VPSidebarItem.level-0 > .item {
+  padding: 2px 0 0 !important;
+}
+.VPSidebarItem.level-0 > .item .text {
+  width: 100%;
+}
+.cat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--n-serif);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--n-ink);
+}
+.cat-count {
+  font-family: var(--n-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--n-muted);
+}
+.cat-desc {
+  display: block;
+  font-family: var(--n-sans);
+  font-weight: 400;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--n-muted);
+  margin-top: 2px;
+}
+.VPSidebarItem.level-0 > .item .caret {
+  display: none;
+}
+/* 筆記項目 */
+.VPSidebarItem.level-1 > .item {
+  padding: 0 !important;
+}
+.VPSidebarItem.level-1 .text {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  padding: 7px 10px !important;
+  border-radius: 8px;
+  color: var(--n-ink) !important;
+  font-weight: 400 !important;
+}
+.VPSidebarItem.level-1.is-active > .item .text {
+  background: var(--n-soft);
+  color: var(--n-accent) !important;
+  font-weight: 700 !important;
+}
+.VPSidebarItem .indicator {
+  display: none !important;
+}
+.VPSidebarItem.level-0 {
+  padding-bottom: 14px !important;
+}
+
+/* ---------- 筆記頁 ---------- */
+.VPDoc .content-container {
+  max-width: 760px !important;
+}
+/* 原本的 h1 由 NoteHeader 取代 */
+.content-container:has(.note-head) .vp-doc h1:first-of-type {
+  display: none;
+}
+.note-crumbs {
+  font-size: 13px;
+  color: var(--n-muted);
+  display: flex;
+  gap: 6px;
+}
+.note-title {
+  font-family: var(--n-serif);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.3;
+  margin: 12px 0 16px;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+  color: var(--n-ink);
+}
+.note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: var(--n-muted);
+}
+.note-time {
+  color: var(--n-accent);
+  font-weight: 500;
+}
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.note-tag {
+  background: var(--n-soft);
+  color: var(--n-accent);
+  border-radius: 10px;
+  padding: 1px 9px;
+  font-size: 12px;
+}
+
+/* 重點摘要卡 */
+.note-summary {
+  margin: 32px 0 8px;
+  background: var(--n-surface);
+  border: 1px solid var(--n-line);
+  border-radius: 16px;
+  padding: 26px 28px;
+}
+.note-summary-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--n-accent);
+  font-weight: 700;
+}
+.note-summary-text {
+  font-family: var(--n-serif);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.75;
+  margin: 10px 0 20px;
+  text-wrap: pretty;
+}
+.note-decide-title {
+  font-size: 13px;
+  color: var(--n-muted);
+  margin-bottom: 8px;
+}
+.note-decide-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px dashed var(--n-line);
+  font-size: 15px;
+}
+.note-decide-row .n {
+  font-family: var(--n-mono);
+  font-size: 12px;
+  color: var(--n-accent);
+}
+.note-decide-row .a {
+  font-weight: 700;
+}
+
+/* ---------- 內文 ---------- */
+.vp-doc p,
+.vp-doc li {
+  font-size: 17px;
+  line-height: 1.9;
+}
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  font-family: var(--n-serif);
+  font-weight: 700;
+}
+.vp-doc h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 27px;
+  margin: 52px 0 16px;
+  padding-top: 0;
+  border-top: none;
+}
+.vp-doc h2 .h-num {
+  color: var(--n-accent);
+  font-size: 32px;
+}
+.vp-doc h3 {
+  font-size: 20px;
+  margin-top: 36px;
+}
+.vp-doc hr {
+  display: none;
+}
+.vp-doc a {
+  color: var(--n-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 引用區塊 → 「重點」提示框 */
+.vp-doc blockquote {
+  border-left: none;
+  background: var(--n-soft);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 0 0 18px;
+  color: var(--n-ink);
+}
+.vp-doc blockquote > p {
+  color: var(--n-ink);
+  font-size: 17px;
+}
+
+/* ✓ / ✕ 標記 */
+.mark-yes,
+.mark-no {
+  font-weight: 700;
+  margin-right: 4px;
+}
+.mark-yes { color: var(--n-yes); }
+.mark-no { color: var(--n-no); }
+
+/* ---------- 表格：橫向捲動、首欄固定、斑馬紋 ---------- */
+.vp-doc .table-hint {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 12px;
+  color: var(--n-muted);
+  margin: 16px 0 8px;
+}
+.vp-doc table {
+  display: block;
+  overflow-x: auto;
+  border: 1px solid var(--n-line);
+  border-radius: 12px;
+  background: var(--n-surface);
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+.vp-doc tr {
+  background: var(--n-surface);
+  border-top: none;
+}
+.vp-doc tr:nth-child(2n) {
+  background: var(--n-zebra);
+}
+.vp-doc th,
+.vp-doc td {
+  border: none;
+  padding: 11px 14px;
+  min-width: 120px;
+  background: inherit;
+}
+.vp-doc th {
+  font-weight: 700;
+  color: var(--n-ink);
+  background: var(--n-surface);
+  border-bottom: 1px solid var(--n-line);
+  font-size: 14px;
+}
+.vp-doc th:first-child,
+.vp-doc td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  border-right: 1px solid var(--n-line);
+  font-weight: 500;
+  min-width: 110px;
+}
+.vp-doc th:first-child {
+  color: var(--n-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- 程式碼區塊 ---------- */
+.vp-doc div[class*='language-'] {
+  border-radius: 12px !important;
+  border: 1px solid var(--n-line);
+  padding-top: 32px;
+}
+.vp-doc div[class*='language-']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  background: var(--n-code-head);
+}
+.vp-doc [class*='language-'] > span.lang {
+  top: 7px;
+  font-family: var(--n-mono);
+  font-size: 12px;
+  color: var(--n-muted);
+}
+.vp-doc [class*='language-'] > button.copy {
+  top: 0;
+  width: 32px;
+  height: 32px;
+}
+.vp-doc [class*='language-'] code {
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.vp-doc div[class*='language-'].line-numbers-mode .line-numbers-wrapper {
+  top: 32px;
+}
+
+/* ---------- 提示框 ---------- */
+.custom-block {
+  border-radius: 12px;
+}
+.custom-block.tip {
+  background: var(--n-soft);
+  border-color: transparent;
+}
+.custom-block.tip .custom-block-title {
+  color: var(--n-accent);
+}
+
+/* ---------- 右側目錄 ---------- */
+.VPDocAsideOutline .content {
+  border-left: none !important;
+  padding-left: 0 !important;
+}
+.VPDocAsideOutline .outline-marker {
+  display: none;
+}
+.VPDocAsideOutline .outline-title {
+  font-size: 12px !important;
+  letter-spacing: 0.12em;
+  color: var(--n-muted) !important;
+  font-weight: 400 !important;
+}
+.VPDocAsideOutline .outline-link {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+  padding: 5px 0 5px 12px !important;
+  border-left: 2px solid var(--n-line);
+  color: var(--n-muted) !important;
+}
+.VPDocAsideOutline .outline-link.active {
+  border-left-color: var(--n-accent);
+  color: var(--n-accent) !important;
+}
+.VPDocAsideOutline .nested .outline-link {
+  padding-left: 24px !important;
+}
+
+/* ---------- 首頁 ---------- */
+.VPHero .name,
+.VPHero .text {
+  font-family: var(--n-serif);
+}
+.VPFeature {
+  background: var(--n-surface) !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: 16px !important;
+}
+.VPFeature .title {
+  font-family: var(--n-serif);
+}
+
+/* ---------- 手機版 ---------- */
+@media (max-width: 767px) {
+  .note-title {
+    font-size: 27px;
+    line-height: 1.35;
+    margin: 8px 0 10px;
+  }
+  .note-summary {
+    padding: 18px;
+    border-radius: 14px;
+    margin: 20px 0;
+  }
+  .note-summary-text {
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .note-decide-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    font-size: 13.5px;
+    padding: 8px 0;
+  }
+  .note-decide-row .n {
+    display: none;
+  }
+  .vp-doc h2 {
+    font-size: 21px;
+    margin: 28px 0 10px;
+    gap: 8px;
+  }
+  .vp-doc h2 .h-num {
+    font-size: 21px;
+  }
+  .vp-doc p,
+  .vp-doc li {
+    font-size: 16px;
+  }
+  .vp-doc table {
+    font-size: 13px;
+  }
+  .vp-doc th:first-child,
+  .vp-doc td:first-child {
+    min-width: 96px;
+  }
+}
+
+/* h2 的「、」只留給目錄用，標題裡隱藏 */
+.vp-doc h2 .h-sep {
+  display: none;
+}

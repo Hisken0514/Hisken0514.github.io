@@ -2,6 +2,7 @@
 title: CORS 帶 Cookie 時不能用 *
 date: 2026-12-13
 tags: [cors, cookie, fetch]
+summary: 請求帶 Cookie 時，Access-Control-Allow-Origin 必須是白名單裡的明確網域，不能用 *，還要加上 Allow-Credentials。
 ---
 
 # CORS 帶 Cookie 時不能用 *

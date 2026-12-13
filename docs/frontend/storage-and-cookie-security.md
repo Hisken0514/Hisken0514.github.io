@@ -2,6 +2,14 @@
 title: 前端儲存與 Cookie 安全 Header
 date: 2026-12-13
 tags: [zustand, localstorage, sessionstorage, indexeddb, cookie, session, jwt, csp, cors, security]
+summary: token 放 HttpOnly Cookie，用 SameSite 加 CSRF Token 防 CSRF，用 CSP 讓 XSS 無法發動，用 HSTS 確保全程加密。
+decideTitle: 決策速查：資料該放哪？
+decide:
+  - { q: 登入狀態, a: HttpOnly Cookie }
+  - { q: UI 暫時狀態, a: Zustand }
+  - { q: 只有這個分頁要用, a: sessionStorage }
+  - { q: 長期保留、資料量小, a: localStorage }
+  - { q: 資料量大、要離線, a: IndexedDB }
 ---
 
 # 前端儲存與 Cookie 安全 Header

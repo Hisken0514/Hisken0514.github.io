@@ -1,4 +1,4 @@
-# 我的開發筆記
+# 學習筆記
 
 用 [VitePress](https://vitepress.dev) 建置的學習筆記與踩坑紀錄網站，部署在 GitHub Pages。
 

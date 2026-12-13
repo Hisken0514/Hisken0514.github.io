@@ -1,6 +1,7 @@
 ---
 title: 踩坑紀錄
 order: 2
+description: 錯誤 → 原因 → 解法
 ---
 
 # 踩坑紀錄

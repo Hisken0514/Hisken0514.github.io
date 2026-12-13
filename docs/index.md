@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: 我的開發筆記
+  name: 學習筆記
   text: 學習筆記與踩坑紀錄
   tagline: 寫下來，下次就不用再踩一次
   actions:
