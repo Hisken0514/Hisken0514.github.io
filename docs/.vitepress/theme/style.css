@@ -894,3 +894,52 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* 首頁功能卡圖示：線條風格，配合強調色 */
+.VPFeature .icon {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  background: var(--n-soft) !important;
+  color: var(--n-accent);
+  margin-bottom: 18px !important;
+}
+.VPFeature .icon svg {
+  width: 24px;
+  height: 24px;
+}
+.VPFeature .icon .VPImage,
+.VPFeature .icon img {
+  width: 24px;
+  height: 24px;
+}
+.VPFeature .details {
+  color: var(--n-muted) !important;
+}
+
+.VPFeature .icon svg {
+  width: 26px !important;
+  height: 26px !important;
+}
+/* 次要按鈕改成紙本色系 */
+:root {
+  --vp-button-alt-bg: var(--n-surface);
+  --vp-button-alt-text: var(--n-ink);
+  --vp-button-alt-border: var(--n-line);
+  --vp-button-alt-hover-bg: var(--n-soft);
+  --vp-button-alt-hover-text: var(--n-accent);
+  --vp-button-alt-hover-border: var(--n-accent);
+  --vp-button-alt-active-bg: var(--n-soft);
+}
+.dark {
+  --vp-button-alt-bg: var(--n-surface);
+  --vp-button-alt-text: var(--n-ink);
+  --vp-button-alt-border: var(--n-line);
+  --vp-button-alt-hover-bg: var(--n-soft);
+  --vp-button-alt-hover-text: var(--n-accent);
+  --vp-button-alt-hover-border: var(--n-accent);
+  --vp-button-alt-active-bg: var(--n-soft);
+}
+.VPButton.alt {
+  border: 1px solid var(--vp-button-alt-border) !important;
+}
