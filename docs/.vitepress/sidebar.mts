@@ -59,7 +59,7 @@ function walk(dir: string, base: string): Item[] {
       const count = children.reduce((n, c) => n + c.count, 0)
       items.push({
         text:
-          `<span class="cat-head"><span>${esc(meta.title)}</span><span class="cat-count">${count}</span></span>` +
+          `<span class="cat-head"><span>${esc(meta.title)}</span>${count ? `<span class="cat-count">${count}</span>` : ''}</span>` +
           (meta.description ? `<span class="cat-desc">${esc(meta.description)}</span>` : ''),
         sortText: meta.title,
         order: meta.order,

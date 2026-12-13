@@ -73,6 +73,26 @@ const a = 1
 const b = 2 // 這一行會被標亮
 ```
 
+## 新增名詞解釋
+
+在 `docs/.vitepress/theme/glossary-data.ts` 加一筆：
+
+```ts
+{
+  id: 'jwt',
+  term: 'JWT',
+  full: 'JSON Web Token',
+  group: '登入與驗證',
+  what: '一兩句話說明它是什麼。',
+  uses: ['應用場景一', '應用場景二'],
+  example: '選填的程式碼範例',
+  related: ['session', 'cookie'],
+  link: '/frontend/storage-and-cookie-security',
+},
+```
+
+之後所有筆記裡第一次出現「JWT」的地方都會自動變成可以點的名詞，也會出現在[名詞解釋](/glossary/)頁。
+
 ## 本機預覽
 
 ```bash

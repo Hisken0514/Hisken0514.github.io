@@ -58,6 +58,13 @@ decide:
 
 一般筆記照 `templates/note.md`。
 
+## 名詞解釋
+
+- 名詞資料在 `docs/.vitepress/theme/glossary-data.ts`，每筆有 `what`（是什麼）、`uses`（應用）、`example`、`related`、`link`
+- 筆記裡每個名詞**第一次出現**的地方會自動變成可以點的連結，點了跳出解釋卡；所有名詞也列在 `/glossary/` 頁
+- 寫新筆記時，如果用到 glossary 裡還沒有的重要名詞，**順便新增一筆**（`id` 用英文小寫 + `-`，`group` 用現有分類）
+- 英文名詞大小寫要和 `term` / `match` 一致才會被偵測到；標題、連結文字、程式碼裡的名詞不會被轉換
+
 ## 寫作原則
 
 - 先寫結論或重點摘要，再寫細節

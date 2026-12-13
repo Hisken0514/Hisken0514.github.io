@@ -2,6 +2,8 @@
 import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
 import NoteHeader from './components/NoteHeader.vue'
+import Term from './components/Term.vue'
+import GlossaryList from './components/GlossaryList.vue'
 import './style.css'
 
 export default {
@@ -10,5 +12,10 @@ export default {
     return h(DefaultTheme.Layout, null, {
       'doc-before': () => h(NoteHeader),
     })
+  },
+  enhanceApp({ app }) {
+    // 筆記裡的名詞會自動變成 <Term>；名詞解釋頁用 <GlossaryList />
+    app.component('Term', Term)
+    app.component('GlossaryList', GlossaryList)
   },
 }

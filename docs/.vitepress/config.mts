@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { generateSidebar, categoryNames } from './sidebar.mts'
 import { notesMarkdown } from './markdown.mts'
+import { glossaryMarkdown } from './glossary.mts'
 
 const docsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -31,7 +32,10 @@ export default defineConfig({
 
   markdown: {
     lineNumbers: true,
-    config: notesMarkdown,
+    config: (md) => {
+      notesMarkdown(md)
+      glossaryMarkdown(md) // 名詞自動連結
+    },
   },
 
   // 預估閱讀時間：中文約每分鐘 400 字，英文約每分鐘 200 字
@@ -51,6 +55,7 @@ export default defineConfig({
       { text: '前端', link: '/frontend/', activeMatch: '^/frontend/' },
       { text: '踩坑紀錄', link: '/pitfalls/', activeMatch: '^/pitfalls/' },
       { text: '工具', link: '/tools/', activeMatch: '^/tools/' },
+      { text: '名詞解釋', link: '/glossary/', activeMatch: '^/glossary/' },
     ],
 
     // 側邊欄依資料夾自動產生，新增資料夾或 md 檔就會出現
