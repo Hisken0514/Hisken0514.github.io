@@ -308,7 +308,6 @@ export const glossary: GlossaryTerm[] = [
     ],
     example: 'Access-Control-Allow-Origin: https://app.example.com\nAccess-Control-Allow-Credentials: true',
     related: ['same-origin', 'preflight', 'csrf'],
-    link: '/pitfalls/cors-credentials-wildcard',
   },
   {
     id: 'same-origin',
@@ -368,7 +367,6 @@ export const glossary: GlossaryTerm[] = [
     uses: ['自訂語法、自動加連結（這個網站的名詞解釋就是用它做的）', 'core rule 會在 parse 和 parseInline 都執行，要注意 inlineMode'],
     example: "md.core.ruler.push('my-rule', (state) => {\n  if (state.inlineMode) return\n  // 改寫 state.tokens\n})",
     related: ['vitepress'],
-    link: '/pitfalls/vitepress-plugin-eats-title',
   },
   {
     id: 'github-pages',
@@ -377,7 +375,6 @@ export const glossary: GlossaryTerm[] = [
     what: 'GitHub 提供的免費靜態網站託管，把 repo 裡建置好的網站發布到 帳號.github.io。',
     uses: ['個人網站、筆記、專案文件', '用 GitHub Actions 建置部署時，Pages 來源要設成 GitHub Actions'],
     related: ['github-actions', 'vitepress'],
-    link: '/pitfalls/github-pages-jekyll-build-failed',
   },
   {
     id: 'github-actions',
