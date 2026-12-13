@@ -1,0 +1,81 @@
+---
+title: 怎麼新增筆記
+order: 1
+date: 2026-12-13
+tags: [vitepress, markdown]
+---
+
+# 怎麼新增筆記
+
+## 方法一：直接新增 md 檔
+
+1. 在 `docs/` 底下挑一個分類資料夾（或新建一個）
+2. 新增一個 `.md` 檔，檔名用英文小寫和 `-`，例如 `react-useeffect.md`
+3. 檔案開頭寫 frontmatter：
+
+```md
+---
+title: useEffect 的依賴陣列
+date: 2026-12-13
+tags: [react, hooks]
+---
+```
+
+4. push 到 GitHub，大約一兩分鐘後網站就會更新
+
+側邊欄會**自動**出現新的筆記，不用改任何設定。
+
+## 方法二：用指令產生
+
+```bash
+# 一般筆記
+npm run new -- frontend react-useeffect "useEffect 的依賴陣列"
+
+# 踩坑紀錄（會套用「問題 → 原因 → 解法」的模板）
+npm run new -- pitfalls npm-peer-deps "npm install 出現 peer dependency 錯誤"
+```
+
+## 新增分類
+
+直接建立資料夾就好，例如 `docs/backend/`。
+
+想自訂分類名稱和排序，就在資料夾裡放一個 `index.md`：
+
+```md
+---
+title: 後端
+order: 4
+---
+
+# 後端
+```
+
+想讓分類出現在上方導覽列，要到 `docs/.vitepress/config.mts` 的 `nav` 加一行。
+
+## 排序
+
+frontmatter 加上 `order`，數字小的排前面；沒設的話就照標題排序。
+
+## 好用的 Markdown 語法
+
+::: tip 提示
+`::: tip`、`::: warning`、`::: danger`、`::: info`、`::: details` 可以做出這種提示框
+:::
+
+::: details 點我展開
+`::: details` 可以把長內容收起來
+:::
+
+程式碼可以標記重點行：
+
+```ts{2}
+const a = 1
+const b = 2 // 這一行會被標亮
+```
+
+## 本機預覽
+
+```bash
+npm install     # 第一次才需要
+npm run dev     # 打開 http://localhost:5173
+```
