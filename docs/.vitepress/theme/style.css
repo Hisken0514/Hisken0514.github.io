@@ -45,7 +45,7 @@
   --vp-nav-height: 60px;
   --vp-sidebar-bg-color: var(--n-bg);
   --vp-sidebar-width: 248px;
-  --vp-layout-max-width: 1320px;
+  --vp-layout-max-width: 1680px;
   --vp-button-brand-bg: var(--n-accent);
   --vp-button-brand-hover-bg: var(--n-accent);
   --vp-button-brand-active-bg: var(--n-accent);
@@ -199,7 +199,20 @@ body {
 
 /* ---------- 筆記頁 ---------- */
 .VPDoc .content-container {
-  max-width: 760px !important;
+  max-width: 1000px !important;
+}
+/* 中間閱讀區加寬：放寬整體容器 */
+@media (min-width: 1280px) {
+  .VPDoc .container {
+    max-width: 1360px !important;
+  }
+  .VPDoc.has-aside .content-container {
+    max-width: 1000px !important;
+  }
+  .VPDoc .content {
+    padding-left: 48px !important;
+    padding-right: 48px !important;
+  }
 }
 /* 原本的 h1 由 NoteHeader 取代 */
 .content-container:has(.note-head) .vp-doc h1:first-of-type {
