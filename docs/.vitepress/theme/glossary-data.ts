@@ -527,6 +527,49 @@ export const glossary: GlossaryTerm[] = [
     related: ['sse'],
     link: '/frontend/realtime-sse-websocket-mqtt-grpc',
   },
+  // ───────── 雲端服務 ─────────
+  {
+    id: 'iaas',
+    term: 'IaaS',
+    full: 'Infrastructure as a Service',
+    group: '雲端服務',
+    what: '基礎設施即服務：租用虛擬主機、儲存與網路，作業系統以上都自己管，彈性最高、維運最重。',
+    uses: [
+      '在雲端租一台 VM 自己裝 Nginx 與 Docker',
+      '需要完全掌控系統或特殊軟體',
+      '例如 Google Compute Engine、AWS EC2',
+    ],
+    related: ['paas', 'saas'],
+    link: '/tools/iaas-paas-saas',
+  },
+  {
+    id: 'paas',
+    term: 'PaaS',
+    full: 'Platform as a Service',
+    group: '雲端服務',
+    what: '平台即服務：供應商準備好開發與執行環境，你只管程式與資料，專注寫程式與部署。',
+    uses: [
+      '上傳程式或映像檔就能上線',
+      '不用自己維護作業系統',
+      '例如 Cloud Run、App Engine、Heroku、Vercel',
+    ],
+    related: ['iaas', 'saas'],
+    link: '/tools/iaas-paas-saas',
+  },
+  {
+    id: 'saas',
+    term: 'SaaS',
+    full: 'Software as a Service',
+    group: '雲端服務',
+    what: '軟體即服務：打開瀏覽器或 App 就能直接用的現成軟體，不用安裝與維護。',
+    uses: [
+      '信箱、雲端硬碟、文件協作',
+      '需求剛好是現成軟體能做到的',
+      '例如 Gmail、Notion、Slack',
+    ],
+    related: ['iaas', 'paas'],
+    link: '/tools/iaas-paas-saas',
+  },
 ]
 
 export const glossaryById: Record<string, GlossaryTerm> = Object.fromEntries(glossary.map((g) => [g.id, g]))
