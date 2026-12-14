@@ -89,6 +89,47 @@ Payload: {"celsius": 24.5, "humidity": 60}
 
 貼紙機是訂閱者（Subscriber），POS 是發布者（Publisher），兩者都先和 Broker 建立 TLS 連線（Port 8883）。mTLS 時 Broker 也會驗證裝置憑證。
 
+```mermaid
+sequenceDiagram
+    autonumber
+    participant P as 貼紙機 (Subscriber)
+    participant B as Broker
+    participant A as 認證 / ACL<br/>(帳密檔 / DB / LDAP / HTTP)
+    participant S as POS (Publisher)
+
+    Note over P,B: 先建立 TLS (8883)，驗證 Broker 身份<br/>(mTLS 時 Broker 也驗證裝置憑證)
+
+    P->>B: CONNECT (clientId, username, password)
+    B->>A: 驗證帳密 / 憑證
+    alt 認證成功
+        A-->>B: OK
+        B-->>P: CONNACK (0x00 成功)
+    else 認證失敗
+        A-->>B: Deny
+        B-->>P: CONNACK (失敗碼) 並斷線
+    end
+
+    P->>B: SUBSCRIBE store1/printer01/jobs
+    B->>A: 檢查 ACL：此帳號可否訂閱該 topic？
+    alt 有權限
+        A-->>B: Allow
+        B-->>P: SUBACK (QoS granted)
+    else 無權限
+        A-->>B: Deny
+        B-->>P: SUBACK (0x80 / MQTT5 原因碼)
+    end
+
+    S->>B: CONNECT + 認證 (略)
+    S->>B: PUBLISH store1/printer01/jobs (QoS 1)
+    B->>A: 檢查 ACL：POS 可否發布？
+    A-->>B: Allow
+    B-->>P: PUBLISH 轉送給有權限的訂閱者
+    P-->>B: PUBACK
+    B-->>S: PUBACK
+```
+
+下面用表格逐步說明同一個流程：
+
 | 步驟 | 動作 | 說明 |
 |---|---|---|
 | 1 | 貼紙機送出 `CONNECT` | 帶 clientId、帳號與密碼 |

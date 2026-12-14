@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { generateSidebar, categoryNames } from './sidebar.mts'
 import { notesMarkdown } from './markdown.mts'
 import { glossaryMarkdown } from './glossary.mts'
+import { mermaidMarkdown } from './mermaid.mts'
 import { glossary } from './theme/glossary-data'
 
 // 名詞解釋頁的內容是元件產生的，搜尋索引抓不到；這裡另外產生一份給搜尋用
@@ -48,6 +49,7 @@ export default defineConfig({
     config: (md) => {
       notesMarkdown(md)
       glossaryMarkdown(md) // 名詞自動連結
+      mermaidMarkdown(md) // mermaid 圖表
     },
   },
 

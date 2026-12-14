@@ -4,6 +4,7 @@ import { h } from 'vue'
 import NoteHeader from './components/NoteHeader.vue'
 import Term from './components/Term.vue'
 import GlossaryList from './components/GlossaryList.vue'
+import Mermaid from './components/Mermaid.vue'
 import './style.css'
 
 export default {
@@ -17,5 +18,6 @@ export default {
     // 筆記裡的名詞會自動變成 <Term>；名詞解釋頁用 <GlossaryList />
     app.component('Term', Term)
     app.component('GlossaryList', GlossaryList)
+    app.component('Mermaid', Mermaid)
   },
 }
