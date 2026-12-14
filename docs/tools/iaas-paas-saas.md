@@ -69,8 +69,49 @@ decide:
 
 ---
 
-## 五、延伸：其他常聽到的
+## 五、延伸：CaaS、FaaS 與公有雲／私有雲
 
-* **CaaS**（Container as a Service）：直接託管容器，不用管底層主機，例如 Cloud Run、AWS Fargate。介於 IaaS 與 PaaS 之間。
-* **FaaS**（Function as a Service，Serverless）：只上傳函式，有請求才執行並計費，例如 AWS Lambda、Cloud Functions。
-* **公有雲／私有雲**：公有雲是向供應商租用共用的資源；私有雲是企業自己建置或專屬的雲端環境。
+### 責任分界再往上一層
+
+| 層級 | IaaS | CaaS | PaaS | FaaS | SaaS |
+|---|---|---|---|---|---|
+| 應用程式與資料 | 你 | 你 | 你 | 你（只寫函式） | 供應商 |
+| 執行環境 | 你 | 你（包在映像檔裡） | 供應商 | 供應商 | 供應商 |
+| 作業系統與主機 | 你 | 供應商 | 供應商 | 供應商 | 供應商 |
+| 計費方式 | 依租用時間 | 依資源用量 | 依資源或實例 | 依執行次數與時間 | 依帳號或訂閱 |
+
+### CaaS（Container as a Service）
+
+直接託管容器：你把程式打包成 Docker 映像檔交給平台，不用管底層主機。介於 IaaS 與 PaaS 之間。
+
+* ✅ 優點：環境由你用映像檔決定，不受平台語言與版本限制；本機與雲端環境一致。
+* ❌ 缺點：要自己維護 Dockerfile 與映像檔；要先學容器。
+* 例子：Google Cloud Run、AWS Fargate、Azure Container Apps。
+* 適合：已經用 Docker 部署（見 Docker），想少管主機的專案。
+
+### FaaS（Function as a Service，Serverless）
+
+只上傳函式，有請求進來才執行並計費，沒有請求就不收費，也不用管伺服器數量。
+
+* ✅ 優點：自動擴充、閒置不花錢、維運最少。
+* ❌ 缺點：冷啟動會有延遲；單次執行有時間上限；不適合長時間連線（例如 WebSocket、SSE），也容易被特定平台綁住。
+* 例子：AWS Lambda、Google Cloud Functions、Cloudflare Workers。
+* 適合：Webhook、定時任務、流量忽高忽低的小型 API。
+
+::: tip Serverless 不是「沒有伺服器」
+伺服器還是存在，只是由供應商管理，你不用管。所以 Serverless 通常指「不用管伺服器」的做法，FaaS 是其中最典型的一種。
+:::
+
+### 公有雲、私有雲、混合雲
+
+| | 公有雲 | 私有雲 | 混合雲 |
+|---|---|---|---|
+| 誰擁有資源 | 供應商，多家客戶共用 | 單一組織專用 | 兩者並用 |
+| 例子 | AWS、Google Cloud、Azure | 自建機房、OpenStack、VMware | 敏感資料放私有雲，其他放公有雲 |
+| 成本 | 隨用隨付，沒有前期投資 | 前期建置與維護成本高 | 介於兩者之間 |
+| 控制權 | 較低 | 最高 | 視配置而定 |
+| 適合 | 大部分新創與一般專案 | 資料不能出組織、有嚴格法規的場景 | 兼顧彈性與合規 |
+
+::: warning 注意
+IaaS、PaaS、SaaS 是「服務層級」，公有雲、私有雲是「部署位置」，是兩個不同的維度。例如私有雲裡也可以提供 IaaS。
+:::
