@@ -71,6 +71,7 @@ export default defineConfig({
       { text: '工具', link: '/tools/', activeMatch: '^/tools/' },
       { text: '部署', link: '/devops/', activeMatch: '^/devops/' },
       { text: '語言', link: '/languages/', activeMatch: '^/languages/' },
+      { text: '資料庫', link: '/database/', activeMatch: '^/database/' },
       { text: '踩坑紀錄', link: '/pitfalls/', activeMatch: '^/pitfalls/' },
       { text: '名詞解釋', link: '/glossary/', activeMatch: '^/glossary/' },
     ],
