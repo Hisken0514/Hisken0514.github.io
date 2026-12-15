@@ -1,6 +1,6 @@
 ---
 title: 名詞解釋
-order: 0
+order: 99
 description: 點筆記裡的名詞就能看到解釋
 ---
 
