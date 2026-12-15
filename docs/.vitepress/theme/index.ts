@@ -5,6 +5,8 @@ import NoteHeader from './components/NoteHeader.vue'
 import Term from './components/Term.vue'
 import GlossaryList from './components/GlossaryList.vue'
 import Mermaid from './components/Mermaid.vue'
+import NoteQuiz from './components/NoteQuiz.vue'
+import PracticeApp from './components/PracticeApp.vue'
 import './style.css'
 
 export default {
@@ -12,6 +14,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'doc-before': () => h(NoteHeader),
+      'doc-footer-before': () => h(NoteQuiz), // 本篇小測驗（有題目的筆記才會出現，放在上一篇 / 下一篇之前）
     })
   },
   enhanceApp({ app }) {
@@ -19,5 +22,6 @@ export default {
     app.component('Term', Term)
     app.component('GlossaryList', GlossaryList)
     app.component('Mermaid', Mermaid)
+    app.component('PracticeApp', PracticeApp)
   },
 }

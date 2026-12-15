@@ -10,6 +10,9 @@ hero:
       text: 前端筆記
       link: /frontend/
     - theme: alt
+      text: 開始練習
+      link: /practice/
+    - theme: alt
       text: 踩坑紀錄
       link: /pitfalls/
     - theme: alt

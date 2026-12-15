@@ -98,3 +98,19 @@ export function categoryNames(docsDir: string): Record<string, string> {
   }
   return out
 }
+
+// 所有筆記的路徑 → 標題（練習區顯示「出自哪篇筆記」用）
+export function noteTitles(docsDir: string): Record<string, string> {
+  const out: Record<string, string> = {}
+  const walkDir = (dir: string, base: string) => {
+    for (const name of fs.readdirSync(dir)) {
+      if (IGNORE.has(name) || name.startsWith('.')) continue
+      const full = path.join(dir, name)
+      const rel = path.posix.join(base, name)
+      if (fs.statSync(full).isDirectory()) walkDir(full, rel)
+      else if (name.endsWith('.md') && name !== 'index.md') out['/' + rel.replace(/\.md$/, '')] = readMeta(full, name).title
+    }
+  }
+  walkDir(docsDir, '')
+  return out
+}

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { generateSidebar, categoryNames } from './sidebar.mts'
+import { generateSidebar, categoryNames, noteTitles } from './sidebar.mts'
 import { notesMarkdown } from './markdown.mts'
 import { glossaryMarkdown } from './glossary.mts'
 import { mermaidMarkdown } from './mermaid.mts'
@@ -72,6 +72,7 @@ export default defineConfig({
       { text: '部署', link: '/devops/', activeMatch: '^/devops/' },
       { text: '語言', link: '/languages/', activeMatch: '^/languages/' },
       { text: '資料庫', link: '/database/', activeMatch: '^/database/' },
+      { text: '練習', link: '/practice/', activeMatch: '^/practice/' },
       { text: '踩坑紀錄', link: '/pitfalls/', activeMatch: '^/pitfalls/' },
       { text: '名詞解釋', link: '/glossary/', activeMatch: '^/glossary/' },
     ],
@@ -80,6 +81,7 @@ export default defineConfig({
     sidebar: generateSidebar(docsDir),
     // 給筆記頁麵包屑用的分類名稱
     categoryNames: categoryNames(docsDir),
+    noteTitles: noteTitles(docsDir),
 
     // 內建全文搜尋（不需要任何帳號或外部服務）
     search: {
