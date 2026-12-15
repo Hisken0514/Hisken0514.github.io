@@ -70,6 +70,7 @@ export default defineConfig({
       { text: '前端', link: '/frontend/', activeMatch: '^/frontend/' },
       { text: '踩坑紀錄', link: '/pitfalls/', activeMatch: '^/pitfalls/' },
       { text: '工具', link: '/tools/', activeMatch: '^/tools/' },
+      { text: '部署', link: '/devops/', activeMatch: '^/devops/' },
       { text: '名詞解釋', link: '/glossary/', activeMatch: '^/glossary/' },
     ],
 
