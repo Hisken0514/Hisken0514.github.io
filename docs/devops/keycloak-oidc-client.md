@@ -1,5 +1,6 @@
 ---
 title: Keycloak 建立 OIDC client（前端 SPA 登入）
+order: 6
 date: 2026-12-15
 tags: [keycloak, oidc, sso, oauth, pkce, audience, jwt]
 summary: 前端 SPA 是 public client，要關掉 Client authentication 並用 PKCE；重導向 URI、網頁來源要和實際網址完全一致；後端驗 token 時要的 audience，要靠 Audience mapper 加進 token。

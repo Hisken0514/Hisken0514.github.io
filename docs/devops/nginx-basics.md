@@ -1,5 +1,6 @@
 ---
 title: nginx 安裝與反向代理基礎
+order: 1
 date: 2026-12-15
 tags: [nginx, reverse-proxy, https, ssl, server-block, deploy]
 summary: nginx 站在使用者和應用程式中間，負責 HTTPS、網域分流和轉發請求；改完設定一定先 nginx -t 通過才 reload，一台機器上多個網站時不要動別人的設定檔。

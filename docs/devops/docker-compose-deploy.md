@@ -1,5 +1,6 @@
 ---
 title: Docker Compose 部署流程
+order: 5
 date: 2026-12-15
 tags: [docker, docker-compose, ghcr, deploy, env]
 summary: 伺服器上只放 compose 檔和 .env，映像從 GHCR 拉；每一步都先確認再往下，更新版本就是 pull + up -d，千萬不要在正式站下 down -v。
