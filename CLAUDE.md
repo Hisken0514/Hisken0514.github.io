@@ -10,6 +10,8 @@
   - `docs/frontend/`：前端知識
   - `docs/pitfalls/`：踩坑紀錄（錯誤、原因、解法）
   - `docs/tools/`：工具、指令、設定
+  - `docs/devops/`：部署與維運（nginx、Docker、SSO）
+  - `docs/languages/`：程式語言，**每個語言一個子資料夾**（例如 `docs/languages/typescript/`），子資料夾也要有 `index.md`
 - 如果內容不屬於任何現有分類，可以新建資料夾，並在裡面放一個 `index.md`（含 `title` 和 `order`）
 - 檔名用**英文小寫 + `-`**，例如 `zustand-persist.md`，不要用中文或空格
 - 側邊欄會自動產生，**不需要**修改 `config.mts`（除非要把新分類加到上方 `nav`）
@@ -38,6 +40,7 @@ decide:
   - { q: 問題或情境, a: 答案 }
 ```
 
+- `decide` 的值如果有 `{ } < > | ' :` 等符號，要用雙引號包起來，例如 `{ q: "元件的 props", a: "type Props = {...}" }`，不然 YAML 會解析失敗
 - `##` 標題可以用「一、二、三、」開頭，網站會把數字顯示成強調色的大字
 - 表格、清單裡開頭的 ✅ / ❌ 會自動變成綠色 ✓ / 紅色 ✕
 - 分類的 `index.md` 可以加 `description`，會顯示在側欄分類名稱下方

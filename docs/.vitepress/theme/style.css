@@ -943,3 +943,35 @@ body {
 .VPButton.alt {
   border: 1px solid var(--vp-button-alt-border) !important;
 }
+
+/* 巢狀分類（例如 程式語言 › TypeScript）：子分類標題和第三層筆記 */
+.VPSidebarItem.level-1 > .item .cat-head {
+  font-size: 15px;
+  padding: 7px 10px 0;
+}
+.VPSidebarItem.level-1 > .item .cat-desc {
+  padding: 0 10px 4px;
+}
+.VPSidebarItem.level-1 > .item .text:has(.cat-head) {
+  padding: 0 !important;
+  background: none !important;
+}
+.VPSidebarItem.level-1 > .item .caret {
+  display: none;
+}
+.VPSidebarItem.level-2 > .item {
+  padding: 0 !important;
+}
+.VPSidebarItem.level-2 .text {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  padding: 6px 10px 6px 18px !important;
+  border-radius: 8px;
+  color: var(--n-ink) !important;
+  font-weight: 400 !important;
+}
+.VPSidebarItem.level-2.is-active > .item .text {
+  background: var(--n-soft);
+  color: var(--n-accent) !important;
+  font-weight: 700 !important;
+}

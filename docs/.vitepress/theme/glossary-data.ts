@@ -748,6 +748,39 @@ export const glossary: GlossaryTerm[] = [
     related: ['pkce', 'hsts'],
     link: '/pitfalls/crypto-subtle-http-login',
   },
+  // ───────── 程式語言 ─────────
+  {
+    id: 'typescript',
+    term: 'TypeScript',
+    group: '程式語言',
+    what: 'JavaScript 加上型別系統的語言，寫程式時就檢查型別錯誤，編譯後變回一般的 JavaScript。',
+    uses: ['React、Vue、Node.js 專案的主流寫法', '編輯器自動補全、重構更安全', '型別只在開發時存在，外部資料仍要在執行時驗證'],
+    example: 'function add(a: number, b: number): number {\n  return a + b\n}',
+    related: ['generics', 'zod'],
+    link: '/languages/typescript/basics',
+  },
+  {
+    id: 'generics',
+    term: '泛型',
+    match: ['泛型', 'Generics'],
+    full: 'Generics',
+    group: '程式語言',
+    what: '讓同一段程式碼適用多種型別，又保留型別資訊。用角括號寫型別參數，例如 <T>。',
+    uses: ['共用的 API 回應格式 ApiResponse<T>', '工具函式 first<T>(arr: T[]): T', 'useState<User | null>(null)'],
+    example: 'function first<T>(arr: T[]): T | undefined {\n  return arr[0]\n}',
+    related: ['typescript'],
+    link: '/languages/typescript/basics',
+  },
+  {
+    id: 'zod',
+    term: 'Zod',
+    group: '程式語言',
+    what: 'TypeScript 的資料驗證套件：定義一次 schema，執行時驗證資料，同時自動產生型別。',
+    uses: ['驗證 API 回應、表單輸入、環境變數', '用 z.infer 從 schema 產生型別，不用寫兩次'],
+    example: "const User = z.object({ id: z.number(), name: z.string() })\ntype User = z.infer<typeof User>",
+    related: ['typescript'],
+    link: '/languages/typescript/practical',
+  },
 ]
 
 export const glossaryById: Record<string, GlossaryTerm> = Object.fromEntries(glossary.map((g) => [g.id, g]))
