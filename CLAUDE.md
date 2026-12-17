@@ -12,6 +12,7 @@
   - `docs/tools/`：工具、指令、設定
   - `docs/devops/`：部署與維運（nginx、Docker、SSO）
   - `docs/database/`：資料庫（Redis 等）
+  - `docs/xr/`：VR 與串流（WebXR、WebCodecs、NVENC）
   - `docs/languages/`：程式語言，**每個語言一個子資料夾**（例如 `docs/languages/typescript/`），子資料夾也要有 `index.md`
 - 如果內容不屬於任何現有分類，可以新建資料夾，並在裡面放一個 `index.md`（含 `title` 和 `order`）
 - 檔名用**英文小寫 + `-`**，例如 `zustand-persist.md`，不要用中文或空格
