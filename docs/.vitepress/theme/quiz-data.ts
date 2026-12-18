@@ -721,6 +721,47 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '解碼器需要序列標頭才知道怎麼解。只在一開始送的話，中途加入的人永遠解不出來。',
   },
+  // ───────── Rust + WASM 3D 場景檢視器 ─────────
+  {
+    id: 'wasm3d-1',
+    note: '/wasm/rust-wasm-3d-viewer',
+    q: '這個檢視器裡，WASM 和 JavaScript 的分工是？',
+    options: ['WASM 畫圖、JS 算場景', 'WASM 算場景邏輯與矩陣，JS 處理輸入與 WebGL 繪圖', '兩邊各做一半的畫圖', 'JS 只負責載入檔案'],
+    answer: 1,
+    explain: 'WASM 只做計算（相機、點選、搬移、矩陣），不碰畫面；JS 讀輸入事件並呼叫 WebGL。兩邊只靠少數函式與共用記憶體溝通。',
+  },
+  {
+    id: 'wasm3d-2',
+    note: '/wasm/rust-wasm-3d-viewer',
+    q: '點選物件時為什麼先測包圍盒，再測三角形？',
+    options: ['包圍盒比較準', '場景有上千個三角形，先用便宜的盒子測試排除絕大多數零件', '三角形測試會出錯', 'WebGL 規定'],
+    answer: 1,
+    explain: '盒子測試只要幾次乘除；三角形測試要逐一檢查。沒穿過盒子的零件整個跳過，速度差很多。',
+  },
+  {
+    id: 'wasm3d-3',
+    note: '/wasm/rust-wasm-3d-viewer',
+    q: '搬移物件時，為什麼只修改 Group 的位置而不是每個零件的位置？',
+    options: ['Rust 不允許修改零件', '零件記的是相對於 Group 的固定偏移，Group 動零件就自動跟著動，不會不同步', '這樣檔案比較小', '為了讓陰影正確'],
+    answer: 1,
+    explain: '一個物件有很多零件，各存位置的話搬一次要改很多數字還容易不同步。世界位置 = group.pos + 旋轉(零件偏移)。',
+  },
+  {
+    id: 'wasm3d-4',
+    note: '/wasm/rust-wasm-3d-viewer',
+    q: '搬棧板時上面的桶子跟著動，riders 函式是怎麼找到它們的？',
+    options: ['手動在資料裡標好', '對有 CARRY 旗標的物件，找中心落在它範圍內且底部接近它頂部的物件，並重複往上找', '用物理引擎模擬', '依名稱判斷'],
+    answer: 1,
+    explain: '先看 x、z 範圍（inside）與高度（above），符合的加入集合；新成員也會被檢查，所以可以疊很多層。',
+  },
+  {
+    id: 'wasm3d-5',
+    note: '/wasm/rust-wasm-3d-viewer',
+    q: 'JavaScript 要讀 WASM 算好的繪製清單，為什麼不需要複製資料？',
+    options: ['WASM 會自動傳陣列給 JS', 'WASM 回傳資料的位址，JS 直接用 Float32Array 讀共用的線性記憶體', '用 JSON 傳', '用 postMessage'],
+    answer: 1,
+    explain: 'WASM 函式只能傳數字，所以回傳指標（位址）。JS 以 new Float32Array(memory.buffer, 位址, 長度) 直接把那塊記憶體當陣列讀，零複製。',
+  },
 ]
 
 export const quizByNote = (path: string) => quiz.filter((q) => q.note === path)
