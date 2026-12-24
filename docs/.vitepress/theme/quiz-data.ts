@@ -595,6 +595,46 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: '固定的標籤才知道現在跑的是哪一版，退版也只要改回上一個。latest 今天和明天可能是不同的映像。',
   },
+  // ───────── 快取混用新舊版 ─────────
+  {
+    id: 'stale-1',
+    note: '/pitfalls/stale-cache-mixed-versions',
+    q: '部署新版後，為什麼會出現「新的 app.js 配上舊的 data.json」？',
+    options: [
+      '伺服器部署到一半失敗',
+      '每個檔案的快取各自計時，載入時間不同，到期時間也不同',
+      '瀏覽器不支援 JSON',
+      'HTTPS 會改變檔案順序',
+    ],
+    answer: 1,
+    explain: 'app.js 已過期所以重新下載，data.json 還在快取期限內就直接用舊的。等全部過期後會自己恢復，所以很難重現。',
+  },
+  {
+    id: 'stale-2',
+    note: '/pitfalls/stale-cache-mixed-versions',
+    q: '把 app.js 改成 app.js?v=2，瀏覽器為什麼就會重新下載？',
+    options: [
+      '伺服器看到 v 參數會關掉快取',
+      '快取用完整網址當鑰匙，網址不同就是不同的檔案',
+      '? 後面的內容會強制重新整理',
+      '因為檔案內容變了',
+    ],
+    answer: 1,
+    explain: '新網址在快取裡找不到，就會去下載。同樣道理，app.js 裡的 import "./util.js" 沒有帶版本，仍可能拿到舊的。',
+  },
+  {
+    id: 'stale-3',
+    note: '/pitfalls/stale-cache-mixed-versions',
+    q: '自己的伺服器要怎麼設定快取，才能兼顧速度和更新？',
+    options: [
+      '全部 no-store',
+      '全部快取一年',
+      'HTML 用 no-cache，檔名帶雜湊的資源快取一年加 immutable',
+      'HTML 快取一年，JS 用 no-cache',
+    ],
+    answer: 2,
+    explain: 'HTML 每次都確認有沒有新版，裡面引用的檔案網址變了就會下載新的；帶雜湊的檔案內容永遠不變，可以放心長期快取。',
+  },
 
   // ───────── SSL / TLS ─────────
   {
