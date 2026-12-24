@@ -374,6 +374,29 @@ export const glossary: GlossaryTerm[] = [
     example: "Content-Security-Policy: script-src 'nonce-r4nd0m'\n<script nonce=\"r4nd0m\">...</script>",
     related: ['csp'],
   },
+  // ───────── 前端 ─────────
+  {
+    id: 'etag',
+    term: 'ETag',
+    group: '前端',
+    zh: '內容版本標記',
+    what: '伺服器替回應內容產生的版本代號。瀏覽器下次帶著它來問，內容沒變就只回 304，不用重新下載。',
+    uses: ['HTML 用 no-cache + ETag，每次確認但通常不用重新下載', '更新資料時帶 If-Match，防止蓋掉別人的修改'],
+    example: 'ETag: "6b2da792-3f"\nIf-None-Match: "6b2da792-3f"   → 304 Not Modified',
+    related: ['cdn'],
+    link: '/frontend/http-caching',
+  },
+  {
+    id: 'cdn',
+    term: 'CDN',
+    full: 'Content Delivery Network',
+    zh: '內容傳遞網路',
+    group: '雲端服務',
+    what: '在世界各地放快取伺服器的服務。使用者從最近的節點拿檔案，不用每次都連到你的主機。',
+    uses: ['圖片、JS、CSS 等靜態檔', '擋掉大量重複請求、吸收流量尖峰', '個人化的回應要設 private，不然可能把 A 的資料送給 B'],
+    related: ['etag'],
+    link: '/frontend/http-caching',
+  },
 
   // ───────── 工具 ─────────
   {

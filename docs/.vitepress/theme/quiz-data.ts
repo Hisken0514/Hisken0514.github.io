@@ -323,6 +323,58 @@ export const quiz: QuizQuestion[] = [
     explain: '同源就完全不需要 CORS，也沒有第三方 Cookie 的問題。no-cors 只是讓錯誤訊息消失，回應內容一樣讀不到。',
   },
 
+  // ───────── HTTP 快取 ─────────
+  {
+    id: 'httpcache-1',
+    note: '/frontend/http-caching',
+    q: 'Cache-Control: no-cache 的意思是？',
+    options: ['完全不要存', '可以存，但每次使用前都要先問伺服器有沒有新版', '只快取一次', '只有 CDN 不能存'],
+    answer: 1,
+    explain: '完全不存是 no-store。no-cache 搭配 ETag，沒有變動時伺服器只回 304，不用重新下載內容。',
+  },
+  {
+    id: 'httpcache-2',
+    note: '/frontend/http-caching',
+    q: '伺服器完全沒有送 Cache-Control，瀏覽器會怎麼做？',
+    options: ['每次都重新下載', '自己依 Last-Modified 猜一個期限，期間內可能完全不發請求', '永久快取', '拒絕顯示'],
+    answer: 1,
+    explain: 'nginx 預設就是這樣，所以部署後有人還看到舊的 index.html。HTML 要明確設 no-cache。',
+  },
+  {
+    id: 'httpcache-3',
+    note: '/frontend/http-caching',
+    q: '為什麼檔名帶雜湊的 app-3f9a2c1b.js 可以放心快取一年？',
+    options: [
+      '因為 JS 檔很少修改',
+      '內容一變檔名就變，新版是新的網址，不會用到舊快取',
+      '瀏覽器會自動偵測內容變化',
+      '一年後會自動更新',
+    ],
+    answer: 1,
+    explain: '前提是引用它的 HTML 每次都會確認有沒有新版。HTML 如果也長期快取，使用者就永遠看不到新網址。',
+  },
+  {
+    id: 'httpcache-4',
+    note: '/frontend/http-caching',
+    q: '回傳「目前登入者資料」的 API 設成 public, max-age=600，前面又有 CDN，會發生什麼事？',
+    options: [
+      '只是速度變快',
+      'CDN 可能把第一個人的資料回給其他人',
+      '瀏覽器會拒絕',
+      'Cookie 會失效',
+    ],
+    answer: 1,
+    explain: 'public 代表共用快取也能存。個人化的內容要用 private，敏感資料用 no-store。',
+  },
+  {
+    id: 'httpcache-5',
+    note: '/frontend/http-caching',
+    q: '伺服器回 304 Not Modified，代表？',
+    options: ['找不到檔案', '內容沒變，瀏覽器沿用快取的版本', '檔案被移到別的網址', '伺服器過載'],
+    answer: 1,
+    explain: '瀏覽器帶 If-None-Match 去問，伺服器比對 ETag 相同就回 304，不附內容，省下傳輸量。',
+  },
+
   // ───────── IaaS / PaaS / SaaS ─────────
   {
     id: 'cloud-1',
