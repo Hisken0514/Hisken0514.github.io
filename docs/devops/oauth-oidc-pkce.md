@@ -179,7 +179,7 @@ export async function handleCallback() {
 | 有效期 | 短（5～60 分鐘） | 短 | 長（數小時～數天） |
 | 常見錯誤 | 拿來判斷使用者身分 | **拿去呼叫 API** | 存在 localStorage |
 
-- API 要檢查 Access Token 的 `aud` 是不是自己，不然別的系統拿到的 token 也能呼叫你的 API
+- API 要檢查 Access Token 的 `aud` 是不是自己，不然別的系統拿到的 token 也能呼叫你的 API。做法見 [JWT 驗證](/devops/jwt-validation)
 - Public client 的 Refresh Token 要**輪替**：每換一次就發新的、舊的作廢。舊的又被拿來用，代表有一份外洩了，登入伺服器會把整串都撤銷
 - token 不要放在網址的 `?token=…`，會留在 log 和瀏覽紀錄裡
 

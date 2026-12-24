@@ -183,8 +183,8 @@ export const glossary: GlossaryTerm[] = [
       '注意：簽發後到過期前都有效，難以即時撤銷',
     ],
     example: 'header.payload.signature\neyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.xxxxx\n\n// 建議放在 HttpOnly Cookie，而不是 localStorage',
-    related: ['session', 'cookie', 'httponly'],
-    link: STORAGE,
+    related: ['session', 'audience', 'jwks', 'httponly'],
+    link: '/devops/jwt-validation',
   },
   {
     id: 'oauth',
@@ -971,7 +971,7 @@ export const glossary: GlossaryTerm[] = [
     uses: ['防止發給 A 服務的 token 被拿去打 B 服務', 'Keycloak 要加 Audience mapper，token 才會帶上你的 client'],
     example: '{ "iss": "https://sso.example.com/realms/myrealm", "aud": ["myapp"] }',
     related: ['jwt', 'keycloak'],
-    link: '/pitfalls/keycloak-401-redirect-uri',
+    link: '/devops/jwt-validation',
   },
   {
     id: 'access-token',
@@ -1011,6 +1011,16 @@ export const glossary: GlossaryTerm[] = [
     uses: ['SPA 不用在瀏覽器裡存 token', '把好幾個 API 的結果合併成前端要的格式'],
     related: ['refresh-token', 'httponly', 'session'],
     link: '/devops/oauth-oidc-pkce',
+  },
+  {
+    id: 'jwks',
+    term: 'JWKS',
+    full: 'JSON Web Key Set',
+    group: '登入與驗證',
+    what: '登入伺服器公開的一份「公鑰清單」。後端看 token 的 kid，從清單找到對應的公鑰來驗簽章。',
+    uses: ['對方換金鑰時，後端會自動抓到新的，不用改設定', '網址寫在 /.well-known/openid-configuration 的 jwks_uri'],
+    related: ['jwt', 'oidc'],
+    link: '/devops/jwt-validation',
   },
   {
     id: 'secure-context',
