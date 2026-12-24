@@ -341,6 +341,7 @@ export const glossary: GlossaryTerm[] = [
     ],
     example: 'Access-Control-Allow-Origin: https://app.example.com\nAccess-Control-Allow-Credentials: true',
     related: ['same-origin', 'preflight', 'csrf'],
+    link: '/frontend/cors',
   },
   {
     id: 'same-origin',
@@ -351,6 +352,7 @@ export const glossary: GlossaryTerm[] = [
     what: '協定、網域、port 三者都相同才叫同源。和 same-site（只看主網域）不一樣：a.example.com 和 b.example.com 是 same-site 但不同源。',
     uses: ['瀏覽器同源政策的基礎', '判斷要不要 CORS、SameSite 會不會擋'],
     related: ['cors', 'samesite'],
+    link: '/frontend/cors',
   },
   {
     id: 'preflight',
@@ -361,6 +363,7 @@ export const glossary: GlossaryTerm[] = [
     what: '跨來源的「非簡單請求」（例如帶自訂 Header、PUT/DELETE、JSON）送出前，瀏覽器會先送一個 OPTIONS 請求問伺服器准不准。',
     uses: ['用 Access-Control-Max-Age 快取預檢結果，減少請求數'],
     related: ['cors'],
+    link: '/frontend/cors',
   },
   {
     id: 'nonce',

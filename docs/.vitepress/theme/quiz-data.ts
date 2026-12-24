@@ -248,6 +248,81 @@ export const quiz: QuizQuestion[] = [
     explain: '指數退避避免伺服器剛恢復時被大量重連請求打垮，通常還會加上隨機抖動。',
   },
 
+  // ───────── CORS ─────────
+  {
+    id: 'cors-1',
+    note: '/frontend/cors',
+    q: 'Postman 呼叫 API 成功，瀏覽器卻出現 CORS 錯誤，原因是？',
+    options: [
+      'Postman 有內建白名單',
+      'CORS 只有瀏覽器會執行，其他工具不受限制',
+      '瀏覽器版本太舊',
+      'API 只支援 HTTP',
+    ],
+    answer: 1,
+    explain: 'CORS 是瀏覽器保護使用者的規則。所以它也不能當成 API 的安全機制，API 仍要自己驗證登入和權限。',
+  },
+  {
+    id: 'cors-2',
+    note: '/frontend/cors',
+    q: '下列哪個請求「不會」觸發預檢？',
+    options: [
+      'POST，Content-Type: application/json',
+      'GET，帶 Authorization 標頭',
+      'POST，Content-Type: application/x-www-form-urlencoded',
+      'DELETE，沒有內容',
+    ],
+    answer: 2,
+    explain: '一般 HTML 表單就能送出的請求算簡單請求。JSON、自訂標頭、PUT / PATCH / DELETE 都會先送 OPTIONS。',
+  },
+  {
+    id: 'cors-3',
+    note: '/frontend/cors',
+    q: 'fetch 加了 credentials: "include"，後端回 Access-Control-Allow-Origin: *，結果會怎樣？',
+    options: ['正常運作', '被瀏覽器擋下，帶 Cookie 時必須回明確的來源', 'Cookie 不會送出，其他正常', '只有第一次成功'],
+    answer: 1,
+    explain: '要改成 Access-Control-Allow-Origin: https://app.example.com，並加上 Allow-Credentials: true。但也不能把 Origin 直接照抄回去，要比對白名單。',
+  },
+  {
+    id: 'cors-4',
+    note: '/frontend/cors',
+    q: '訊息是 Response to preflight request doesn\'t pass … does not have HTTP ok status，最常見的原因是？',
+    options: [
+      '後端的登入檢查把 OPTIONS 請求擋下來，回了 401',
+      '前端少寫了 await',
+      'JSON 格式錯誤',
+      'DNS 設定錯誤',
+    ],
+    answer: 0,
+    explain: '預檢永遠不會帶 Cookie 或 token，所以 CORS 的處理要放在登入檢查之前，讓 OPTIONS 直接回 204。',
+  },
+  {
+    id: 'cors-5',
+    note: '/frontend/cors',
+    q: '後端明明回 500，console 卻顯示沒有 Access-Control-Allow-Origin，為什麼？',
+    options: [
+      '500 錯誤一定會被 CORS 擋',
+      '錯誤回應沒有帶 CORS 標頭，瀏覽器先報 CORS 錯誤，蓋住了真正的問題',
+      '前端的網址寫錯',
+      '瀏覽器快取',
+    ],
+    answer: 1,
+    explain: '看到 CORS 錯誤先用 curl -i 看後端實際的回應。nginx 的 add_header 要加 always，錯誤回應才會帶上標頭。',
+  },
+  {
+    id: 'cors-6',
+    note: '/frontend/cors',
+    q: '前端和 API 都是自己的，最省事、問題最少的做法是？',
+    options: [
+      'fetch 加上 mode: "no-cors"',
+      'API 回 Access-Control-Allow-Origin: *',
+      '用反向代理讓兩者同源，前端呼叫 /api/…',
+      '請使用者安裝瀏覽器外掛',
+    ],
+    answer: 2,
+    explain: '同源就完全不需要 CORS，也沒有第三方 Cookie 的問題。no-cors 只是讓錯誤訊息消失，回應內容一樣讀不到。',
+  },
+
   // ───────── IaaS / PaaS / SaaS ─────────
   {
     id: 'cloud-1',
