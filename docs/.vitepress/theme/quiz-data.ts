@@ -700,6 +700,36 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '瀏覽器決定用這個手勢捲動頁面時會送 pointercancel，之後不會有 pointerup。兩個都要處理，並在拖曳區域設 touch-action: none。',
   },
+  // ───────── dialog 高度塌掉 ─────────
+  {
+    id: 'dialog-height-1',
+    note: '/pitfalls/safari-dialog-height-collapse',
+    q: 'dialog 設成直向 flex，內容區寫 flex: 1，在 Safari 高度變成 0，最簡單的修正是？',
+    options: ['加上 height: 100%', '改成 flex: 1 1 auto', '把 overflow 拿掉', '加上 !important'],
+    answer: 1,
+    explain: 'flex: 1 的起始高度是 0%，在高度由內容決定的 dialog 裡，Safari 會算成 0。auto 則從內容本身的高度開始算。',
+  },
+  {
+    id: 'dialog-height-2',
+    note: '/pitfalls/safari-dialog-height-collapse',
+    q: '寫了 dialog { display: flex } 之後，彈窗一載入就出現而且關不掉，為什麼？',
+    options: [
+      'flex 會自動呼叫 showModal()',
+      '蓋掉了瀏覽器內建的 display: none，要改寫在 dialog[open] 上',
+      '少了 position: fixed',
+      '要用 JavaScript 控制 display',
+    ],
+    answer: 1,
+    explain: '沒有 open 屬性的 dialog 靠內建樣式隱藏。只在 dialog[open] 設定 display，關閉時才會正常消失。',
+  },
+  {
+    id: 'dialog-height-3',
+    note: '/pitfalls/safari-dialog-height-collapse',
+    q: 'flex: 1 展開之後是？',
+    options: ['flex: 1 1 auto', 'flex: 1 1 0%', 'flex: 0 1 100%', 'flex: 1 0 auto'],
+    answer: 1,
+    explain: '起始大小是 0%，再去分剩餘空間。如果容器沒有固定高度，就沒有「剩餘空間」可以分，這是很多高度問題的來源。',
+  },
 
   // ───────── SSL / TLS ─────────
   {
