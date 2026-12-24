@@ -77,6 +77,63 @@ export const quiz: QuizQuestion[] = [
     explain: 'persist 預設存到 localStorage，可以用 storage 選項換成 sessionStorage 或 IndexedDB。',
   },
 
+  // ───────── Zustand selector ─────────
+  {
+    id: 'zustand-1',
+    note: '/frontend/zustand-selectors',
+    q: '元件寫 const { name } = useStore()，只顯示 name。store 裡的 count 改變時會怎樣？',
+    options: ['不會重新渲染，因為只解構了 name', '會重新渲染，因為訂閱的是整個 store', '會報錯', '只有第一次會重新渲染'],
+    answer: 1,
+    explain: '解構發生在訂閱之後。要寫 useStore((s) => s.name)，只有 name 變了才重新渲染。',
+  },
+  {
+    id: 'zustand-2',
+    note: '/frontend/zustand-selectors',
+    q: 'Zustand v5 寫 useStore((s) => ({ a: s.a, b: s.b })) 出現 Maximum update depth exceeded，原因是？',
+    options: [
+      'a 或 b 是 undefined',
+      'selector 每次都回傳新物件，和上一次永遠不同',
+      'store 太大',
+      '少了 Provider',
+    ],
+    answer: 1,
+    explain: '結果用 Object.is 比較，新物件一定不同，就一直重新渲染。用 useShallow 包起來改成逐欄比較，或分開拿兩個欄位。',
+  },
+  {
+    id: 'zustand-3',
+    note: '/frontend/zustand-selectors',
+    q: '執行 set((s) => { s.todos.push(x); return { todos: s.todos } }) 之後畫面沒有更新，為什麼？',
+    options: [
+      'set 是非同步的，要等一下',
+      '陣列還是同一個參考，selector 比較後認為沒有改變',
+      'push 不能在 Zustand 裡使用',
+      '要加 useShallow',
+    ],
+    answer: 1,
+    explain: '資料其實改了，但參考相同，React 不會重新渲染。要產生新陣列：[...s.todos, x]。',
+  },
+  {
+    id: 'zustand-4',
+    note: '/frontend/zustand-selectors',
+    q: '「匯出」按鈕只有在點擊時需要目前的 filter，本身不顯示它，最適合怎麼寫？',
+    options: [
+      'const filter = useUi((s) => s.filter)，點擊時傳進去',
+      '在 onClick 裡用 useUi.getState().filter 讀取',
+      '用 useEffect 監聽 filter',
+      '把 filter 存到 localStorage 再讀',
+    ],
+    answer: 1,
+    explain: '訂閱會讓按鈕跟著 filter 每次變動重新渲染。事件裡用 getState() 讀當下的值就好；反之，要顯示在畫面上的值一定要用 hook。',
+  },
+  {
+    id: 'zustand-5',
+    note: '/frontend/zustand-selectors',
+    q: '下列哪一種資料最適合放在 Zustand？',
+    options: ['從 API 抓回來的商品清單', '登入用的 token', '側邊欄是否展開', '列表的篩選條件，希望可以分享網址'],
+    answer: 2,
+    explain: '跨元件共用的 UI 狀態才適合。API 資料交給 TanStack Query，token 放 HttpOnly Cookie，要能分享的條件放網址。',
+  },
+
   // ───────── 即時通訊 ─────────
   {
     id: 'realtime-1',
