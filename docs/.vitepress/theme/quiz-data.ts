@@ -570,6 +570,31 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'v11 不再讀 package.json 的 pnpm 欄位，onlyBuiltDependencies 也被 allowBuilds 取代。全部允許等於關掉保護，不建議。',
   },
+  // ───────── CI 標籤 ─────────
+  {
+    id: 'ci-tag-1',
+    note: '/pitfalls/ci-missing-latest-tag',
+    q: "推到 main 分支時，github.ref == 'main' 的結果是？",
+    options: ['true', 'false，因為 github.ref 是 refs/heads/main', '會報錯，工作流程停止', '看是不是預設分支'],
+    answer: 1,
+    explain: 'github.ref 是完整名稱，短名稱要用 github.ref_name。條件不成立不算錯誤，CI 還是綠色，所以很難發現。',
+  },
+  {
+    id: 'ci-tag-2',
+    note: '/pitfalls/ci-missing-latest-tag',
+    q: 'registry 上只有 myapp:test，執行 docker pull ghcr.io/myname/myapp 會怎樣？',
+    options: ['自動拉最新推上去的 test', '去找 myapp:latest，找不到所以失敗', '列出所有標籤讓你選', '拉下所有標籤'],
+    answer: 1,
+    explain: '沒寫標籤就是 latest。latest 只是普通的名字，要有人推才會存在，不會自動指向最新的映像。',
+  },
+  {
+    id: 'ci-tag-3',
+    note: '/pitfalls/ci-missing-latest-tag',
+    q: '正式環境的映像標籤，最建議用哪一種？',
+    options: ['latest', '不寫標籤', '不會變動的標籤，例如 sha-1a2b3c4 或版本號', 'test'],
+    answer: 2,
+    explain: '固定的標籤才知道現在跑的是哪一版，退版也只要改回上一個。latest 今天和明天可能是不同的映像。',
+  },
 
   // ───────── SSL / TLS ─────────
   {
