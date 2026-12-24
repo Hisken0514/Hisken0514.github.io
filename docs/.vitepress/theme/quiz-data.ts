@@ -770,6 +770,41 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '最省事的做法是把資源放在自己的網站。對方支援 CORS 的話，加上 crossorigin 屬性也可以。',
   },
+  // ───────── iPhone WASM 設定 ─────────
+  {
+    id: 'iphone-wasm-1',
+    note: '/pitfalls/iphone-wasm-conservative-settings',
+    q: '設定 ort.env.wasm.numThreads = 4，但頁面沒有跨來源隔離，結果會是？',
+    options: ['直接報錯，模型不能用', '退回單執行緒，並在 console 顯示警告', '用 4 個執行緒正常執行', '頁面會重新整理'],
+    answer: 1,
+    explain: '沒有 SharedArrayBuffer 就不能多執行緒，套件會自己退回單執行緒。功能照常，只是比較慢。',
+  },
+  {
+    id: 'iphone-wasm-2',
+    note: '/pitfalls/iphone-wasm-conservative-settings',
+    q: '在 ONNX Runtime Web 1.31 設定 env.wasm.simd = false，會發生什麼事？',
+    options: [
+      '改用沒有 SIMD 的 WASM 檔',
+      '只是不做 SIMD 偵測，不會換成其他執行檔',
+      '自動改用 WebGPU',
+      '速度變快',
+    ],
+    answer: 1,
+    explain: '1.19 以後套件裡已經沒有非 SIMD 的檔案。需要的話要固定用 1.18，或自己編譯後用 wasmPaths 指定。',
+  },
+  {
+    id: 'iphone-wasm-3',
+    note: '/pitfalls/iphone-wasm-conservative-settings',
+    q: '手機上執行不穩定，想找出是哪個加速設定造成的，最好的做法是？',
+    options: [
+      '一次把所有設定都改掉',
+      '做成網址參數，在同一台手機上一次只改一個變數',
+      '換一台更新的手機',
+      '把錯誤訊息隱藏起來',
+    ],
+    answer: 1,
+    explain: '先用最保守的設定確認基本功能穩定，再逐項打開，才知道問題出在哪一項。',
+  },
 
   // ───────── SSL / TLS ─────────
   {
