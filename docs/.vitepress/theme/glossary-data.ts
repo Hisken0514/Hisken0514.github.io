@@ -529,6 +529,7 @@ export const glossary: GlossaryTerm[] = [
     what: 'GitHub 內建的自動化流程（CI/CD），push 程式碼後自動執行建置、測試、部署。',
     uses: ['這個網站 push 到 main 後自動建置並部署到 GitHub Pages'],
     related: ['vitepress'],
+    link: '/devops/github-actions',
   },
   // ───────── 即時通訊 ─────────
   {
@@ -914,6 +915,18 @@ export const glossary: GlossaryTerm[] = [
     example: 'docker pull ghcr.io/myname/myapp:latest',
     related: ['docker-compose', 'github-actions'],
     link: '/pitfalls/ghcr-private-image-pull',
+  },
+  {
+    id: 'ci-cd',
+    term: 'CI/CD',
+    match: ['CI/CD'],
+    full: 'Continuous Integration / Continuous Delivery',
+    zh: '持續整合 / 持續部署',
+    group: '部署與維運',
+    what: '推程式之後自動測試、建置（CI），通過後自動部署（CD），不靠人手動執行。',
+    uses: ['每個 PR 自動跑測試，壞的程式進不了主線', '合併後自動建映像、更新伺服器', '常用工具：GitHub Actions、GitLab CI、Jenkins'],
+    related: ['github-actions', 'ghcr'],
+    link: '/devops/github-actions',
   },
   {
     id: 'sso',

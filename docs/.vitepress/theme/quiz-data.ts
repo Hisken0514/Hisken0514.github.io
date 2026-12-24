@@ -1000,6 +1000,68 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: '程式可能啟動幾秒後才崩潰，這時 ps 會變成 Restarting。狀態穩定、curl 得到預期回應，才往下一步走。',
   },
+
+  // ───────── GitHub Actions ─────────
+  {
+    id: 'gha-1',
+    note: '/devops/github-actions',
+    q: 'build job 產生了 dist 資料夾，deploy job 裡卻找不到，為什麼？',
+    options: [
+      '要先執行 git commit',
+      '每個 job 都是一台全新的機器，要用 artifact 或映像倉庫傳遞',
+      'dist 被 .gitignore 忽略了',
+      'deploy 沒有設定 needs',
+    ],
+    answer: 1,
+    explain: 'job 之間不共用檔案。needs 只決定順序，不會把檔案帶過去。',
+  },
+  {
+    id: 'gha-2',
+    note: '/devops/github-actions',
+    q: 'run: npm test | tee test.log，測試失敗了但步驟是綠色，原因是？',
+    options: [
+      'npm test 失敗不會回傳錯誤碼',
+      '預設的 bash -e 沒有開 pipefail，只看管線最後一個指令的結果',
+      'tee 會修正錯誤',
+      '要加 continue-on-error',
+    ],
+    answer: 1,
+    explain: '明確寫 shell: bash，GitHub 就會用 -eo pipefail 執行，管線中任何一個失敗都算失敗。',
+  },
+  {
+    id: 'gha-3',
+    note: '/devops/github-actions',
+    q: '為什麼不能寫 run: echo "${{ github.event.pull_request.title }}"？',
+    options: [
+      '標題可能太長',
+      'PR 標題由別人決定，會在執行前直接貼進腳本，可以夾帶指令',
+      '標題有中文會亂碼',
+      '沒有權限讀取標題',
+    ],
+    answer: 1,
+    explain: '先放進 env，再用 "$TITLE" 讀取，內容就只會被當成文字，不會被當成指令執行。',
+  },
+  {
+    id: 'gha-4',
+    note: '/devops/github-actions',
+    q: '在 permissions 只寫了 contents: read，結果推映像到 GHCR 失敗，為什麼？',
+    options: [
+      'GHCR 需要付費',
+      '沒有列出來的權限都會變成 none，要加上 packages: write',
+      '要改用個人的 token 才行',
+      'contents 要改成 write',
+    ],
+    answer: 1,
+    explain: '一旦寫了 permissions，沒列出的就是沒有權限。在需要推映像的 job 個別加上 packages: write 即可。',
+  },
+  {
+    id: 'gha-5',
+    note: '/devops/github-actions',
+    q: '使用非官方的第三方 action，最安全的寫法是？',
+    options: ['uses: someone/action@main', 'uses: someone/action@v1', 'uses: someone/action@完整的 commit SHA', 'uses: someone/action@latest'],
+    answer: 2,
+    explain: '分支和標籤都可以被改指到別的內容，commit SHA 不行。後面用註解寫上對應的版本，方便之後更新。',
+  },
   {
     id: 'deploy-1',
     note: '/pitfalls/docker-compose-env-restarting',
