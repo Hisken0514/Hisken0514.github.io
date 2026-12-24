@@ -776,6 +776,45 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '這條規則擋掉所有點開頭的路徑。要排除 well-known：location ~ /\\.(?!well-known) { deny all; }。',
   },
+  {
+    id: 'base-url-1',
+    note: '/pitfalls/request-host-public-url',
+    q: '重設密碼的信用 Request.Host 組出連結，主要的風險是？',
+    options: [
+      '連結太長',
+      '攻擊者可以自己帶 Host，讓受害者收到指向攻擊者網站的信',
+      '信件會被當成垃圾信',
+      '只有在 HTTP 下才能用',
+    ],
+    answer: 1,
+    explain: 'Host 是請求的一部分，任何人都能改。對外網址要寫在設定裡（PublicBaseUrl），不能相信請求帶來的值。',
+  },
+  {
+    id: 'base-url-2',
+    note: '/pitfalls/request-host-public-url',
+    q: 'nginx 已經傳了 X-Forwarded-Proto: https，後端（在另一個容器）組出來的網址還是 http，最可能的原因是？',
+    options: [
+      'nginx 沒有 reload',
+      '後端沒啟用 Forwarded Headers，或 nginx 的 IP 不在信任清單',
+      '憑證有問題',
+      '瀏覽器快取',
+    ],
+    answer: 1,
+    explain: 'ASP.NET Core 預設只信任 loopback 來的代理，不同容器的 IP 要自己加進信任清單。不在清單內就直接忽略，不會報錯。',
+  },
+  {
+    id: 'base-url-3',
+    note: '/pitfalls/request-host-public-url',
+    q: '登入成功後要導回 /orders，最好的寫法是？',
+    options: [
+      'Redirect($"{Request.Scheme}://{Request.Host}/orders")',
+      'Redirect("/orders")，用相對路徑',
+      'Redirect("http://127.0.0.1/orders")',
+      '先查 DNS 再組網址',
+    ],
+    answer: 1,
+    explain: '同一個網站內的轉址用相對路徑，瀏覽器會自己補上正確的協定和網域。只有信件、OAuth 這類「離開網站」的用途才需要完整網址。',
+  },
 
   // ───────── TypeScript ─────────
   {
