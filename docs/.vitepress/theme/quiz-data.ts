@@ -897,6 +897,66 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: 'bigserial 允許手動塞 ID，但計數器不會跟著前進，之後自動編號就撞號。兩者都不保證連號，交易失敗也會消耗號碼。',
   },
+
+  // ───────── PostgreSQL 索引與 EXPLAIN ─────────
+  {
+    id: 'pgidx-1',
+    note: '/database/postgresql-index-explain',
+    q: '最常見的查詢是 WHERE user_id = ? ORDER BY created_at DESC LIMIT 20，最適合的索引是？',
+    options: ['(created_at)', '(created_at, user_id)', '(user_id, created_at DESC)', '(user_id) 和 (created_at) 各建一個'],
+    answer: 2,
+    explain: '「等於」的欄位放前面，排序的放後面。先跳到這個使用者，資料已經照時間排好，讀 20 筆就停，不用再排序。',
+  },
+  {
+    id: 'pgidx-2',
+    note: '/database/postgresql-index-explain',
+    q: 'email 欄位有一般索引，但 WHERE lower(email) = ? 還是整張表掃描，要怎麼辦？',
+    options: ['把 email 索引刪掉重建', '建立函式索引 (lower(email))', '加上 LIMIT 1', '把 email 改成 varchar'],
+    answer: 1,
+    explain: '索引裡存的是原本的 email，不是 lower 之後的值。欄位外面包了函式或轉型，就要對同樣的運算式建索引，或改寫條件讓欄位保持原樣。',
+  },
+  {
+    id: 'pgidx-3',
+    note: '/database/postgresql-index-explain',
+    q: '想看一句 DELETE 的實際執行計畫，又不想真的刪掉資料，該怎麼做？',
+    options: [
+      'EXPLAIN ANALYZE DELETE …，它不會真的執行',
+      'BEGIN; EXPLAIN ANALYZE DELETE …; ROLLBACK;',
+      '把 DELETE 改成 SELECT 就好，計畫完全一樣',
+      '加上 WHERE 1 = 0',
+    ],
+    answer: 1,
+    explain: 'EXPLAIN ANALYZE 會真的執行，包在交易裡再 ROLLBACK 才安全。只寫 EXPLAIN（沒有 ANALYZE）則只估算、不執行。',
+  },
+  {
+    id: 'pgidx-4',
+    note: '/database/postgresql-index-explain',
+    q: '下列哪一個欄位「不會」自動有索引？',
+    options: ['PRIMARY KEY', 'UNIQUE 欄位', '外鍵欄位（REFERENCES）', '以上都會自動建立'],
+    answer: 2,
+    explain: '外鍵只檢查資料正確性，不會幫你建索引。JOIN 和刪除父表資料時都會用到它，通常要自己建。',
+  },
+  {
+    id: 'pgidx-5',
+    note: '/database/postgresql-index-explain',
+    q: '正式環境要在很大的表上加索引，用 CREATE INDEX CONCURRENTLY 的原因是？',
+    options: ['建得比較快', '建立期間不會擋住寫入', '索引比較小', '可以放在交易裡一起還原'],
+    answer: 1,
+    explain: '它比較慢，但不會鎖住寫入。代價是不能放在交易裡，中途失敗還會留下 INVALID 的索引，要自己刪掉。',
+  },
+  {
+    id: 'pgidx-6',
+    note: '/database/postgresql-index-explain',
+    q: '執行計畫裡 Rows Removed by Filter: 990000、rows=12，代表什麼？',
+    options: [
+      '刪掉了 99 萬筆資料',
+      '讀了約 99 萬筆又丟掉，只留下 12 筆，適合考慮加索引',
+      '索引壞掉了',
+      '統計資料過期',
+    ],
+    answer: 1,
+    explain: '這個數字很大，表示資料庫做了很多白工。讓條件能用到索引，就能直接找到那 12 筆。',
+  },
   // ───────── VR 串流 ─────────
   {
     id: 'vr-1',
