@@ -204,6 +204,35 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'add_header 的繼承規則：內層有寫就完全不繼承外層。要嘛全部寫在同一層，要嘛內層全部重寫。',
   },
+  {
+    id: 'nginx-wrong-1',
+    note: '/pitfalls/nginx-test-wrong-site',
+    q: '同一台 nginx 有很多網站，用 curl --resolve app.example.com:443:127.0.0.1 測卻拿到別的網站，最可能的原因是？',
+    options: [
+      'nginx 先比對 listen 的位址，別的 server 區塊寫了 listen 127.0.0.1:443',
+      '--resolve 不能用在 HTTPS',
+      'DNS 的 TTL 還沒過期',
+      '憑證過期了',
+    ],
+    answer: 0,
+    explain: 'nginx 選 server 區塊時先看 listen 的位址，再看 server_name。改用伺服器對外的 IP 測，才會走和使用者一樣的路徑。',
+  },
+  {
+    id: 'nginx-wrong-2',
+    note: '/pitfalls/nginx-test-wrong-site',
+    q: '想知道這台 nginx 實際載入了哪些 server 區塊、各自聽哪個位址，用哪個指令？',
+    options: ['nginx -t', 'nginx -s reload', 'nginx -T，再過濾 listen 和 server_name', 'ss -tlnp'],
+    answer: 2,
+    explain: '-t 只檢查語法，大寫 -T 會把所有設定檔（含 include 進來的）印出來。ss 只看得到 nginx 在聽 443，看不出是哪個網站。',
+  },
+  {
+    id: 'nginx-wrong-3',
+    note: '/pitfalls/nginx-test-wrong-site',
+    q: '公司內網使用的網域 nslookup 查不到，A 記錄應該加在哪裡？',
+    options: ['公開的 DNS 服務', '負責解析內網網域的內部 DNS 伺服器', 'nginx 的 server_name', '伺服器自己的 /etc/hosts'],
+    answer: 1,
+    explain: '大家查內網網域時問的是內部 DNS，加在公開 DNS 不會被查到。/etc/hosts 只影響那一台機器，server_name 只決定 nginx 收到請求後交給誰。',
+  },
 
   // ───────── Docker ─────────
   {
@@ -279,6 +308,40 @@ export const quiz: QuizQuestion[] = [
     options: ['depends_on: [db]', 'condition: service_healthy，並幫 db 設 healthcheck', 'restart: always', 'links: [db]'],
     answer: 1,
     explain: '只寫 depends_on 只保證 db 先啟動，不保證已經準備好。搭配 healthcheck 和 service_healthy 才會等。',
+  },
+  {
+    id: 'compose-deploy-1',
+    note: '/devops/docker-compose-deploy',
+    q: '映像由 CI 建好推到 GHCR，伺服器的部署資料夾裡需要放什麼？',
+    options: ['整個原始碼 repo', 'Dockerfile 和建置工具', '只要 docker-compose.yml 和 .env', '映像匯出的 tar 檔'],
+    answer: 2,
+    explain: '建置都在 CI 做完，伺服器只要知道「跑哪個映像」（compose 檔）和「用什麼設定」（.env），映像從 GHCR 拉。',
+  },
+  {
+    id: 'compose-deploy-2',
+    note: '/devops/docker-compose-deploy',
+    q: 'compose 寫 image: ghcr.io/myname/myapp:${TAG:-latest}，新版有問題要退回上一版，怎麼做？',
+    options: [
+      'docker compose restart',
+      '把 .env 的 TAG 改成上一版的標籤，再 docker compose up -d',
+      'docker compose down -v 後重新部署',
+      '在伺服器上改原始碼再 build',
+    ],
+    answer: 1,
+    explain: '標籤決定要跑哪一版映像，改 TAG 後 up -d 會用那一版重建容器。restart 只是重啟原本的容器，不會換映像；down -v 會把資料一起刪掉。',
+  },
+  {
+    id: 'compose-deploy-3',
+    note: '/devops/docker-compose-deploy',
+    q: 'docker compose up -d 之後，ps 馬上看到 Up，接下來最該做什麼？',
+    options: [
+      '可以收工了',
+      '先 down 再 up 一次比較保險',
+      '等約 20 秒再看一次 ps，並 curl 本機的 port 確認有回應',
+      '直接把 DNS 指過來',
+    ],
+    answer: 2,
+    explain: '程式可能啟動幾秒後才崩潰，這時 ps 會變成 Restarting。狀態穩定、curl 得到預期回應，才往下一步走。',
   },
   {
     id: 'deploy-1',
@@ -463,6 +526,45 @@ export const quiz: QuizQuestion[] = [
     options: ['Keycloak 掛了', '非安全環境沒有 crypto.subtle，PKCE 算不出來', '防火牆擋住', 'Cookie 太大'],
     answer: 1,
     explain: 'crypto.subtle 只在 HTTPS 或 localhost 才存在。用內網 IP 加 http 開時是 undefined。',
+  },
+  {
+    id: 'kc-401-1',
+    note: '/pitfalls/keycloak-401-redirect-uri',
+    q: '按登入後，Keycloak 的頁面直接顯示 Invalid parameter: redirect_uri，要檢查什麼？',
+    options: [
+      'token 的 aud 有沒有包含後端',
+      '前端送出的網址和 Valid redirect URIs 是否對得上（協定、網域、port）',
+      'client secret 有沒有填對',
+      '使用者的信箱有沒有驗證',
+    ],
+    answer: 1,
+    explain: '這個錯誤發生在登入之前，和 token 無關。http / https、有沒有 port、網域打錯，差一點點就會被拒絕。',
+  },
+  {
+    id: 'kc-401-2',
+    note: '/pitfalls/keycloak-401-redirect-uri',
+    q: 'access token 解開是 { "aud": "account", "azp": "myapp" }，後端要求 aud 包含 myapp 所以回 401，該怎麼修？',
+    options: [
+      '把後端的 audience 檢查關掉',
+      '打開 client 的 Client authentication',
+      '幫 client 加 Audience mapper，然後重新登入拿新 token',
+      '把 Valid redirect URIs 改成 *',
+    ],
+    answer: 2,
+    explain: 'aud 是「這張 token 發給誰用」，缺了就補上 mapper。舊 token 的內容不會改變，所以要重新登入。關掉檢查等於接受發給別的服務的 token。',
+  },
+  {
+    id: 'kc-401-3',
+    note: '/pitfalls/keycloak-401-redirect-uri',
+    q: '登入流程出現 401，第一步要怎麼分辨是哪個環節？',
+    options: [
+      '重新啟動 Keycloak',
+      '看 Network 裡回 401 的網址是 /openid-connect/token 還是自己的 API',
+      '清除瀏覽器快取再試一次',
+      '換一個帳號登入',
+    ],
+    answer: 1,
+    explain: '/openid-connect/token 回 401 是 Keycloak 拒絕換 token（Client authentication）；自己的 API 回 401 是後端驗 token 沒過（audience、issuer）。',
   },
 
   // ───────── TypeScript ─────────
