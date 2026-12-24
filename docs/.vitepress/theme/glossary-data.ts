@@ -962,6 +962,17 @@ export const glossary: GlossaryTerm[] = [
     link: '/database/postgresql-transactions-locks',
   },
   {
+    id: 'pitr',
+    term: 'PITR',
+    full: 'Point-in-Time Recovery',
+    zh: '還原到指定時間點',
+    group: '資料庫',
+    what: '持續保存資料庫的每一筆變更紀錄（WAL），搭配一份完整備份，就能還原到任何一個時間點，例如「誤刪資料的前一秒」。',
+    uses: ['每天一次 pg_dump 會丟掉最多一天的資料，不能接受時就用它', '通常靠 pgBackRest、WAL-G 等工具，或雲端資料庫內建的功能'],
+    related: ['postgresql'],
+    link: '/database/postgresql-backup-restore',
+  },
+  {
     id: 'window-function',
     term: 'window function',
     match: ['window function', '視窗函式'],

@@ -1027,6 +1027,68 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '只要有一個忘記提交的交易，ALTER TABLE 就會排隊，連一般的 SELECT 也排在它後面，整個網站停住。',
   },
+
+  // ───────── PostgreSQL 備份與還原 ─────────
+  {
+    id: 'pgbak-1',
+    note: '/database/postgresql-backup-restore',
+    q: 'cron 執行 docker compose exec db pg_dump -Fc app > app.dump，還原時卻說 not a valid archive，少了什麼？',
+    options: ['--clean', '-T（關掉終端機模擬）', '--no-owner', '-j 4'],
+    answer: 1,
+    explain: '模擬終端機時會改掉換行符號，二進位檔就壞了，而且備份當下不會報錯。exec 加 -T 才會原封不動輸出。',
+  },
+  {
+    id: 'pgbak-2',
+    note: '/database/postgresql-backup-restore',
+    q: '把備份還原到一台全新的主機，出現 role "reporter" does not exist，原因是？',
+    options: [
+      '備份檔壞了',
+      'pg_dump 不包含帳號，要另外用 pg_dumpall --globals-only 匯出',
+      'PostgreSQL 版本不同',
+      '忘了執行 ANALYZE',
+    ],
+    answer: 1,
+    explain: '帳號是整台伺服器共用的，不屬於任何一個資料庫。還原前要先建好帳號，或用 --no-owner、--no-acl 忽略。',
+  },
+  {
+    id: 'pgbak-3',
+    note: '/database/postgresql-backup-restore',
+    q: '正式資料庫有資料被誤刪，手上有昨天的備份，最穩當的第一步是？',
+    options: [
+      '直接用 --clean 還原到正式資料庫',
+      '還原到另一個新資料庫，確認內容後再把需要的資料搬回去',
+      '先刪掉正式資料庫再還原',
+      '重新啟動資料庫',
+    ],
+    answer: 1,
+    explain: '直接還原會把昨天到現在的新資料一起蓋掉。倒進新的資料庫可以先檢查，也能只搬回被刪的那幾筆。',
+  },
+  {
+    id: 'pgbak-4',
+    note: '/database/postgresql-backup-restore',
+    q: '每天凌晨 3 點跑一次 pg_dump，下午 5 點硬碟壞掉，會怎樣？',
+    options: [
+      '沒有任何損失',
+      '3 點到 5 點之間約 14 小時的資料會遺失',
+      '只會遺失最後幾秒',
+      '備份檔也無法使用',
+    ],
+    answer: 1,
+    explain: 'pg_dump 只能回到備份那一刻。不能接受的話就要做連續歸檔（PITR）。另外，備份如果放在同一顆硬碟上，會一起消失。',
+  },
+  {
+    id: 'pgbak-5',
+    note: '/database/postgresql-backup-restore',
+    q: '備份腳本為什麼要先寫到 app.dump.part，成功後才改名成 app.dump？',
+    options: [
+      '寫入速度比較快',
+      '避免 pg_dump 失敗時留下看起來正常的壞檔，還可能把舊的好備份輪替掉',
+      'pg_dump 規定的檔名格式',
+      '可以自動壓縮',
+    ],
+    answer: 1,
+    explain: '用 > 導向時，就算指令失敗也會產生檔案，可能是 0 byte。改名是最後一步，檔名正確就代表內容是完整的。',
+  },
   // ───────── VR 串流 ─────────
   {
     id: 'vr-1',
