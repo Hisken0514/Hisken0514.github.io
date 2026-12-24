@@ -134,6 +134,86 @@ export const quiz: QuizQuestion[] = [
     explain: '跨元件共用的 UI 狀態才適合。API 資料交給 TanStack Query，token 放 HttpOnly Cookie，要能分享的條件放網址。',
   },
 
+  // ───────── TanStack Query ─────────
+  {
+    id: 'rq-1',
+    note: '/frontend/tanstack-query',
+    q: "useQuery({ queryKey: ['todos'], queryFn: () => fetchTodos(status) })，切換 status 後畫面沒變，原因是？",
+    options: [
+      'staleTime 太短',
+      'queryKey 沒有包含 status，被當成同一份快取',
+      'queryFn 要寫成 async',
+      '要手動呼叫 refetch 才會執行',
+    ],
+    answer: 1,
+    explain: "queryFn 用到的變數都要放進 queryKey，寫成 ['todos', status]。key 變了才會去抓新的資料。",
+  },
+  {
+    id: 'rq-2',
+    note: '/frontend/tanstack-query',
+    q: 'staleTime 預設是 0，代表什麼？',
+    options: [
+      '資料抓到後立刻從快取刪除',
+      '資料一抓到就算過期，重新掛載、切回分頁時會在背景重抓',
+      '永遠不會重抓',
+      '每次渲染都會發請求',
+    ],
+    answer: 1,
+    explain: '過期不等於刪除，畫面會先顯示舊資料，同時在背景更新。多久沒用才清掉快取是 gcTime（預設 5 分鐘）。',
+  },
+  {
+    id: 'rq-3',
+    note: '/frontend/tanstack-query',
+    q: 'API 回 500，但 useQuery 的 isError 還是 false，最可能的原因是？',
+    options: [
+      'TanStack Query 不處理 500',
+      'queryFn 沒有檢查 res.ok 並丟出錯誤，fetch 遇到 500 不會自己失敗',
+      'retry 設成 0',
+      '少了 QueryClientProvider',
+    ],
+    answer: 1,
+    explain: 'fetch 只有連線失敗才會 reject。要自己寫 if (!res.ok) throw new Error(…)，TanStack Query 才知道失敗、才會重試。',
+  },
+  {
+    id: 'rq-4',
+    note: '/frontend/tanstack-query',
+    q: '新增一筆待辦之後，要讓所有待辦清單更新，最標準的做法是？',
+    options: [
+      'window.location.reload()',
+      "在 onSuccess 呼叫 queryClient.invalidateQueries({ queryKey: ['todos'] })",
+      '把 staleTime 設成 0',
+      '把資料存進 Zustand 再重新渲染',
+    ],
+    answer: 1,
+    explain: "所有以 ['todos'] 開頭的查詢都會標成過期，畫面上正在用的立刻重抓。",
+  },
+  {
+    id: 'rq-5',
+    note: '/frontend/tanstack-query',
+    q: '用 useEffect 把 useQuery 的 data 複製到 Zustand，主要問題是？',
+    options: [
+      'Zustand 放不下那麼多資料',
+      '同一份資料變成兩份，一份會自動更新、一份不會，遲早對不上',
+      '會多發一次請求',
+      'TypeScript 型別會錯',
+    ],
+    answer: 1,
+    explain: '別的元件需要時，用同一個 queryKey 再呼叫 useQuery 就好，不會多發請求。Zustand 只存「選了哪一筆」這種 UI 狀態。',
+  },
+  {
+    id: 'rq-6',
+    note: '/frontend/tanstack-query',
+    q: '樂觀更新的 onMutate 裡，為什麼要先 cancelQueries？',
+    options: [
+      '為了節省流量',
+      '避免進行中的重抓帶著舊資料回來，蓋掉剛剛改好的畫面',
+      '否則 mutation 不會執行',
+      '清空快取',
+    ],
+    answer: 1,
+    explain: '步驟是：取消進行中的查詢 → 留下目前資料 → 直接改快取 → 失敗就還原 → 最後 invalidate 和伺服器對一次。',
+  },
+
   // ───────── 即時通訊 ─────────
   {
     id: 'realtime-1',

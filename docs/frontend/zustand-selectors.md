@@ -190,7 +190,7 @@ return <button onClick={() => exportCsv(useUi.getState().filter)}>匯出</button
 
 | 資料 | 放哪裡 | 原因 |
 |---|---|---|
-| API 回來的清單、使用者資料 | TanStack Query | 需要快取、重新抓取、過期判斷，自己寫很容易漏 |
+| API 回來的清單、使用者資料 | [TanStack Query](/frontend/tanstack-query) | 需要快取、重新抓取、過期判斷，自己寫很容易漏 |
 | 篩選條件、分頁、目前分頁標籤 | 網址的 query string | 重新整理還在、可以分享、上一頁能用 |
 | 輸入框打到一半的內容 | `useState` 或表單套件 | 只有這個表單用 |
 | 登入 token | HttpOnly Cookie | JS 讀得到就偷得走 |
@@ -216,4 +216,5 @@ store 是模組層級的變數，在 Next.js 這類框架的伺服器上，**所
 ## 參考資料
 
 - [Zustand：Prevent re-renders with useShallow](https://zustand.docs.pmnd.rs/learn/guides/prevent-rerenders-with-use-shallow)
+- [TanStack Query：管理從 API 來的資料](/frontend/tanstack-query)
 - [TypeScript 實務應用](/languages/typescript/practical)（store 的型別寫法）
