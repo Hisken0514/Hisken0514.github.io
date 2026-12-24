@@ -492,6 +492,53 @@ export const quiz: QuizQuestion[] = [
     explain: 'key 改變時 React 會當成全新的元件，內部的 state 自動重來，不用一個一個清。',
   },
 
+  // ───────── React 渲染效能 ─────────
+  {
+    id: 'reactperf-1',
+    note: '/frontend/react-rendering-performance',
+    q: '父元件的 state 改變，子元件的 props 完全沒變，預設會發生什麼事？',
+    options: ['子元件不會重新渲染', '子元件也會跟著重新渲染', '只有第一層子元件會', '看子元件有沒有 state'],
+    answer: 1,
+    explain: 'React 預設會重跑整個子樹。要跳過得用 memo、把內容當 children 傳入，或開啟 React Compiler。',
+  },
+  {
+    id: 'reactperf-2',
+    note: '/frontend/react-rendering-performance',
+    q: '子元件用 memo() 包起來了，但傳入 onClick={() => save(id)}，還是每次重新渲染，為什麼？',
+    options: [
+      'memo 不支援函式',
+      '行內函式每次渲染都是新的，props 比較後就是「不同」',
+      'onClick 是保留字',
+      '要改用 class 元件',
+    ],
+    answer: 1,
+    explain: '用 useCallback 固定函式，或開 React Compiler 自動處理。',
+  },
+  {
+    id: 'reactperf-3',
+    note: '/frontend/react-rendering-performance',
+    q: '哪一種重新渲染，開了 React Compiler 也不會改善？',
+    options: ['props 沒變的子元件', '傳入行內函式的 memo 元件', 'Context 的 value 改變，元件只用到其中沒變的欄位', '沒寫 useMemo 的計算'],
+    answer: 2,
+    explain: 'Context 只要 value 變了，所有使用者都會重新渲染。解法是拆成多個 Context，或改用有 selector 的狀態管理。',
+  },
+  {
+    id: 'reactperf-4',
+    note: '/frontend/react-rendering-performance',
+    q: '畫面要顯示一萬筆資料，捲動很卡，最有效的做法是？',
+    options: ['每一列都包 memo', '虛擬捲動，只建立看得到的那幾十筆', '把 key 改成索引', '改用 useReducer'],
+    answer: 1,
+    explain: '一萬組 DOM 本身就很重，memo 省不掉。也可以先考慮分頁或搜尋，通常比捲一萬筆更好用。',
+  },
+  {
+    id: 'reactperf-5',
+    note: '/frontend/react-rendering-performance',
+    q: '搜尋框打字時要呼叫 API，想減少請求次數，應該用？',
+    options: ['useDeferredValue', 'debounce（停止打字一段時間再送）', 'useMemo', 'React Compiler'],
+    answer: 1,
+    explain: 'useDeferredValue 是延後本地端的重計算，不會減少請求次數。要少發請求就用 debounce。',
+  },
+
   // ───────── IaaS / PaaS / SaaS ─────────
   {
     id: 'cloud-1',
