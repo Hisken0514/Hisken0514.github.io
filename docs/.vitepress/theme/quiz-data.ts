@@ -667,6 +667,50 @@ export const quiz: QuizQuestion[] = [
     explain: '要乘上「解析度 ÷ 顯示大小」的比例，這裡是 4 倍。畫出來的線和滑鼠位置對不上，通常就是漏了這一步。',
   },
 
+  // ───────── Service Worker 與 PWA ─────────
+  {
+    id: 'sw-1',
+    note: '/frontend/service-worker-pwa',
+    q: '部署新版後，使用者一直按重新整理，還是舊的 Service Worker 在執行，原因是？',
+    options: [
+      '伺服器沒有更新',
+      '新版在等待，要所有舊分頁都關掉（或主動 skipWaiting）才會生效',
+      '瀏覽器不支援更新',
+      '要清除 Cookie',
+    ],
+    answer: 1,
+    explain: '為了避免同一個網站的分頁有新有舊，新版會停在 waiting。常見做法是顯示「有新版本」，使用者按了再切換並重新整理。',
+  },
+  {
+    id: 'sw-2',
+    note: '/frontend/service-worker-pwa',
+    q: '「有快取就用快取」的策略，適合用在哪種檔案？',
+    options: ['index.html', '檔名固定的 app.js', '檔名帶雜湊的 app-3f9a2c1b.js', 'API 回應'],
+    answer: 2,
+    explain: '帶雜湊的檔案內容永遠不變，用快取一定正確。檔名固定的檔案會一直拿到舊版，和新的 HTML 混在一起。',
+  },
+  {
+    id: 'sw-3',
+    note: '/frontend/service-worker-pwa',
+    q: '不想再用 Service Worker 了，從伺服器刪掉 sw.js 會怎樣？',
+    options: [
+      '使用者那邊會自動移除',
+      '舊的還會繼續在使用者的瀏覽器執行，要部署一個會自我解除註冊的版本',
+      '網站會無法開啟',
+      '一天後自動失效',
+    ],
+    answer: 1,
+    explain: '已經安裝的不會因為檔案消失就停止。要讓 sw.js 的內容變成「清快取、unregister」，並保留一段時間。',
+  },
+  {
+    id: 'sw-4',
+    note: '/frontend/service-worker-pwa',
+    q: '只是希望使用者能把網站加到主畫面、打開時沒有網址列，最少需要什麼？',
+    options: ['Service Worker', 'web app manifest', '上架 App Store', 'IndexedDB'],
+    answer: 1,
+    explain: '外觀由 manifest 的 display 決定。沒有離線或推播需求就不要裝 Service Worker，它會多一層要自己維護的快取。',
+  },
+
   // ───────── IaaS / PaaS / SaaS ─────────
   {
     id: 'cloud-1',
