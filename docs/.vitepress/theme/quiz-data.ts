@@ -635,6 +635,41 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: 'HTML 每次都確認有沒有新版，裡面引用的檔案網址變了就會下載新的；帶雜湊的檔案內容永遠不變，可以放心長期快取。',
   },
+  // ───────── 全螢幕 ─────────
+  {
+    id: 'fullscreen-1',
+    note: '/pitfalls/fullscreen-not-available',
+    q: 'iPhone 上想讓網頁沒有網址列、接近全螢幕，可行的做法是？',
+    options: [
+      '呼叫 requestFullscreen()',
+      '改用 iPhone 版的 Chrome',
+      '加上 web app manifest，請使用者加入主畫面再打開',
+      '把 body 設成 height: 100vh',
+    ],
+    answer: 2,
+    explain: 'iPhone 沒有 Fullscreen API，換瀏覽器也一樣。從主畫面打開時會依 manifest 的 display 顯示，沒有網址列。',
+  },
+  {
+    id: 'fullscreen-2',
+    note: '/pitfalls/fullscreen-not-available',
+    q: '頁面一載入就呼叫 requestFullscreen()，得到 Permissions check failed，原因是？',
+    options: ['沒有用 HTTPS', '必須由使用者的點擊等操作直接觸發', '元素還沒載入完成', '螢幕解析度太低'],
+    answer: 1,
+    explain: '瀏覽器不允許網頁自己進入全螢幕，避免被拿來假冒系統畫面。要放在 click 之類的事件裡呼叫。',
+  },
+  {
+    id: 'fullscreen-3',
+    note: '/pitfalls/fullscreen-not-available',
+    q: '判斷裝置能不能用全螢幕，最好的方式是？',
+    options: [
+      '檢查 User-Agent 有沒有 iPhone',
+      '檢查 document.fullscreenEnabled 和 requestFullscreen 是否存在',
+      '檢查螢幕寬度',
+      '直接呼叫，失敗就算了',
+    ],
+    answer: 1,
+    explain: '功能偵測直接問瀏覽器支不支援，不會因為新裝置、新版本而判斷錯誤。偵測不到時要顯示替代說明。',
+  },
 
   // ───────── SSL / TLS ─────────
   {
