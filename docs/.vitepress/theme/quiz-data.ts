@@ -375,6 +375,58 @@ export const quiz: QuizQuestion[] = [
     explain: '瀏覽器帶 If-None-Match 去問，伺服器比對 ETag 相同就回 304，不附內容，省下傳輸量。',
   },
 
+  // ───────── HTTP 方法與狀態碼 ─────────
+  {
+    id: 'http-1',
+    note: '/frontend/http-methods-status',
+    q: '使用者已經登入，但打開沒有權限的管理頁，API 應該回？',
+    options: ['401', '403', '400', '500'],
+    answer: 1,
+    explain: '401 是「不知道你是誰」，403 是「知道你是誰，但不准」。403 不要導去登入頁，不然會變成無限循環。',
+  },
+  {
+    id: 'http-2',
+    note: '/frontend/http-methods-status',
+    q: '送出 POST 新增訂單，等不到回應就逾時了，前端直接自動重送有什麼風險？',
+    options: [
+      '沒有風險',
+      '伺服器可能其實已經處理了，重送會變成兩筆訂單',
+      '瀏覽器會擋下來',
+      'POST 不能送兩次',
+    ],
+    answer: 1,
+    explain: 'POST 不是冪等的。要安全重試，就帶一個每次操作固定的 Idempotency-Key，讓後端認出重複的請求。',
+  },
+  {
+    id: 'http-3',
+    note: '/frontend/http-methods-status',
+    q: '前端對 http://api.example.com 送 POST，伺服器用 301 轉到 https，後端會收到什麼？',
+    options: ['一樣的 POST 和內容', '變成 GET，而且內容不見了', '收到兩次 POST', '什麼都收不到'],
+    answer: 1,
+    explain: '301、302 轉址後，POST 會變成 GET。要保留方法和內容得用 307 / 308，更好的做法是前端直接寫 https。',
+  },
+  {
+    id: 'http-4',
+    note: '/frontend/http-methods-status',
+    q: 'JSON 格式正確，但 email 欄位的內容不是有效信箱，最適合回哪個狀態碼？',
+    options: ['200 加上 success: false', '422，附上欄位錯誤', '500', '404'],
+    answer: 1,
+    explain: '422 是「看得懂，但內容不合規則」（用 400 也常見）。回 200 會讓監控和重試機制都以為成功了。',
+  },
+  {
+    id: 'http-5',
+    note: '/frontend/http-methods-status',
+    q: 'API 回 502，但應用程式的 log 裡找不到這個請求，為什麼？',
+    options: [
+      'log 等級設太低',
+      '502 是 nginx 回的，請求可能根本沒到應用程式',
+      '前端快取了舊的回應',
+      '資料庫滿了',
+    ],
+    answer: 1,
+    explain: '502、504 是代理伺服器回的。先確認後端有沒有啟動、port 對不對，再看 nginx 的 error.log。',
+  },
+
   // ───────── IaaS / PaaS / SaaS ─────────
   {
     id: 'cloud-1',

@@ -387,6 +387,18 @@ export const glossary: GlossaryTerm[] = [
     link: '/frontend/http-caching',
   },
   {
+    id: 'idempotent',
+    term: '冪等',
+    match: ['冪等', 'idempotent'],
+    full: 'Idempotent',
+    group: '前端',
+    what: '同一個操作做一次和做很多次，最後的結果都一樣。例如「把狀態設成已付款」是冪等的，「餘額加 100」不是。',
+    uses: ['網路逾時後能不能放心重送，就看是不是冪等', 'GET、PUT、DELETE 是，POST 不是', '訊息佇列、webhook 可能重複送達，處理程式要做成冪等'],
+    example: "headers: { 'Idempotency-Key': crypto.randomUUID() }",
+    related: ['exponential-backoff'],
+    link: '/frontend/http-methods-status',
+  },
+  {
     id: 'cdn',
     term: 'CDN',
     full: 'Content Delivery Network',
