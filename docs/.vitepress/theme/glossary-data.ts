@@ -931,6 +931,18 @@ export const glossary: GlossaryTerm[] = [
     link: '/devops/github-actions',
   },
   {
+    id: 'cidr',
+    term: '網段',
+    match: ['網段', 'CIDR'],
+    full: 'CIDR',
+    group: '部署與維運',
+    what: '一段連續的 IP 位址，用「起點 / 固定的位數」表示。斜線後面的數字越大，範圍越小。',
+    uses: ['防火牆規則：只允許某個網段連進來', 'Docker 每個網路會占用一段，不能和公司內網重疊'],
+    example: '10.201.0.0/16  → 10.201.0.0 ～ 10.201.255.255（65536 個）\n10.201.5.0/24  → 10.201.5.0 ～ 10.201.5.255（256 個）\n10.201.5.7/32  → 只有這一個',
+    related: ['docker-compose', 'reverse-proxy'],
+    link: '/devops/docker-networking',
+  },
+  {
     id: 'sso',
     term: 'SSO',
     full: 'Single Sign-On',
