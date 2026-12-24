@@ -730,6 +730,46 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '起始大小是 0%，再去分剩餘空間。如果容器沒有固定高度，就沒有「剩餘空間」可以分，這是很多高度問題的來源。',
   },
+  // ───────── COOP / COEP ─────────
+  {
+    id: 'coi-1',
+    note: '/pitfalls/github-pages-coop-coep',
+    q: 'SharedArrayBuffer is not defined，但瀏覽器明明支援，原因是？',
+    options: [
+      '要先 import 才能用',
+      '頁面沒有跨來源隔離，缺少 COOP、COEP 標頭',
+      '只有 Worker 裡才能用',
+      '要在 WASM 裡宣告',
+    ],
+    answer: 1,
+    explain: '為了防 Spectre 這類攻擊，瀏覽器只在 crossOriginIsolated 為 true 的頁面開放 SharedArrayBuffer。',
+  },
+  {
+    id: 'coi-2',
+    note: '/pitfalls/github-pages-coop-coep',
+    q: 'GitHub Pages 不能自訂回應標頭，為什麼 Service Worker 可以解決？',
+    options: [
+      'Service Worker 會修改 GitHub 的設定',
+      '它能攔截頁面的請求，自己組出帶有標頭的回應',
+      'Service Worker 裡不需要 SharedArrayBuffer',
+      '它會關掉瀏覽器的安全限制',
+    ],
+    answer: 1,
+    explain: '頁面本身要從 Service Worker 拿到才算數，所以第一次造訪註冊之後，還要重新整理一次。',
+  },
+  {
+    id: 'coi-3',
+    note: '/pitfalls/github-pages-coop-coep',
+    q: '加上 COEP: require-corp 之後，頁面上別人網站的圖片都破了，為什麼？',
+    options: [
+      '圖片格式不支援',
+      '跨來源的資源要明確同意被嵌入（CORP 或 CORS），否則會被擋',
+      'Service Worker 不能處理圖片',
+      'HTTPS 憑證有問題',
+    ],
+    answer: 1,
+    explain: '最省事的做法是把資源放在自己的網站。對方支援 CORS 的話，加上 crossorigin 屬性也可以。',
+  },
 
   // ───────── SSL / TLS ─────────
   {
