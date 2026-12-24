@@ -581,6 +581,53 @@ export const quiz: QuizQuestion[] = [
     explain: '加上 signal: AbortSignal.timeout(5000)，時間到會丟出 TimeoutError，而且真的中斷連線。',
   },
 
+  // ───────── CSS 版面 ─────────
+  {
+    id: 'css-1',
+    note: '/frontend/css-layout',
+    q: 'flex 子元素設了 flex: 1 和 text-overflow: ellipsis，長檔名還是把版面撐破，少了什麼？',
+    options: ['width: 100%', 'min-width: 0', 'display: block', 'flex-wrap: wrap'],
+    answer: 1,
+    explain: 'flex 子元素預設不能比內容窄（min-width: auto）。加上 min-width: 0 才會縮小，出現「…」。',
+  },
+  {
+    id: 'css-2',
+    note: '/frontend/css-layout',
+    q: 'grid-template-columns: 1fr 1fr，左邊放了很長的程式碼，結果左右不等寬，要怎麼寫才會真的等分？',
+    options: ['50% 50%', 'repeat(2, minmax(0, 1fr))', 'auto auto', '1fr 2fr'],
+    answer: 1,
+    explain: '1fr 等於 minmax(auto, 1fr)，下限是內容寬度。寫成 minmax(0, 1fr) 才允許縮小。50% 加上 gap 之後會超出容器。',
+  },
+  {
+    id: 'css-3',
+    note: '/frontend/css-layout',
+    q: '手機上用 height: 100vh 做全高版面，底部的按鈕被擋住，要改用？',
+    options: ['100%', '100dvh', '100vw', '100vmin'],
+    answer: 1,
+    explain: '100vh 是網址列收起時的高度，網址列還在時就超出畫面。dvh 會跟著目前的可視高度變化。',
+  },
+  {
+    id: 'css-4',
+    note: '/frontend/css-layout',
+    q: '同一張卡片在寬的主欄要橫排、在窄的側欄要直排，最適合用？',
+    options: ['@media (min-width: …)', '@container (min-width: …)', 'JavaScript 偵測視窗寬度', '寫兩個不同的元件'],
+    answer: 1,
+    explain: '同一個視窗寬度下，兩張卡片的容器寬度不同，media query 分不出來。container query 看的是容器的寬度。',
+  },
+  {
+    id: 'css-5',
+    note: '/frontend/css-layout',
+    q: '標題固定、內容自己捲動，寫了 .main { flex: 1; overflow: auto } 還是整頁一起捲，最先檢查？',
+    options: [
+      '每一層外層有沒有明確高度、能不能縮小（height、min-height: 0）',
+      '有沒有加 z-index',
+      '內容是不是圖片',
+      '要不要改用 table',
+    ],
+    answer: 0,
+    explain: '高度要從最外層（例如 100dvh）一路傳下來，中間任何一層被內容撐開，捲軸就會跑到外面去。',
+  },
+
   // ───────── IaaS / PaaS / SaaS ─────────
   {
     id: 'cloud-1',
