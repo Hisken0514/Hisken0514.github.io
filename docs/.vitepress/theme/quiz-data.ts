@@ -832,6 +832,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'GRANT … ON ALL TABLES 只影響執行當下已經存在的表。未來的表要靠 ALTER DEFAULT PRIVILEGES。',
   },
+
+  // ───────── PostgreSQL 資料型別 ─────────
+  {
+    id: 'pgtype-1',
+    note: '/database/postgresql-data-types',
+    q: '存金額應該用哪個型別？',
+    options: ['double precision', 'real', 'numeric(12,2)', 'text'],
+    answer: 2,
+    explain: '浮點數有誤差，0.1 加 10 次不會剛好等於 1。numeric 是精準的十進位，加總、對帳才不會差。',
+  },
+  {
+    id: 'pgtype-2',
+    note: '/database/postgresql-data-types',
+    q: '關於 timestamptz，哪個說法正確？',
+    options: [
+      '它會把原本輸入的時區一起存起來',
+      '它存的是一個確定的時間點，讀取時依連線的時區設定顯示',
+      '它比 timestamp 多占 4 bytes',
+      '只能存 UTC 時間，輸入台灣時間會報錯',
+    ],
+    answer: 1,
+    explain: '輸入時換算成 UTC 儲存，原本的時區不會保留，讀出來再換算成連線的時區。大小和 timestamp 一樣是 8 bytes。',
+  },
+  {
+    id: 'pgtype-3',
+    note: '/database/postgresql-data-types',
+    q: '資料庫時區是 UTC，用 created_at::date 統計每日訂單，台灣早上 7:30 的訂單會算在哪一天？',
+    options: ['當天', '前一天', '後一天', '會報錯'],
+    answer: 1,
+    explain: '台灣 7:30 是 UTC 前一天的 23:30。要先 created_at AT TIME ZONE \'Asia/Taipei\' 再轉成 date。',
+  },
+  {
+    id: 'pgtype-4',
+    note: '/database/postgresql-data-types',
+    q: "Node.js 用 pg 查 SELECT count(*) AS count，rows[0].count + 1 得到 '11'，為什麼？",
+    options: [
+      'count(*) 是 bigint，pg 會用字串回傳',
+      '資料庫裡真的有 10 筆',
+      'count 是保留字',
+      'pg 把所有數字都轉成字串',
+    ],
+    answer: 0,
+    explain: 'JS 的 number 放不下所有 bigint，所以 pg 回傳字串；numeric 也一樣。integer 則會是 number。在 SQL 寫 count(*)::int 或在 JS 用 Number() 轉換。',
+  },
+  {
+    id: 'pgtype-5',
+    note: '/database/postgresql-data-types',
+    q: "attrs 是 jsonb，想拿來和文字 'red' 比對，要用哪個寫法？",
+    options: ["attrs->'color' = 'red'", "attrs->>'color' = 'red'", "attrs.color = 'red'", "attrs['color'] == 'red'"],
+    answer: 1,
+    explain: "->> 取出來是 text；-> 取出來還是 jsonb，會是帶雙引號的 \"red\"。要比數字還得再轉型，例如 (attrs->>'stock')::int。",
+  },
+  {
+    id: 'pgtype-6',
+    note: '/database/postgresql-data-types',
+    q: 'GENERATED ALWAYS AS IDENTITY 相較於 bigserial，最大的好處是？',
+    options: [
+      '數字比較不容易被猜到',
+      '占用空間比較小',
+      '不允許隨便手動指定 ID，避免計數器和資料對不起來',
+      '編號保證連續不跳號',
+    ],
+    answer: 2,
+    explain: 'bigserial 允許手動塞 ID，但計數器不會跟著前進，之後自動編號就撞號。兩者都不保證連號，交易失敗也會消耗號碼。',
+  },
   // ───────── VR 串流 ─────────
   {
     id: 'vr-1',
