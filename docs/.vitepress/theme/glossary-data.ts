@@ -867,6 +867,30 @@ export const glossary: GlossaryTerm[] = [
     related: ['typescript'],
     link: '/languages/typescript/practical',
   },
+  // ───────── 資料庫 ─────────
+  {
+    id: 'window-function',
+    term: 'window function',
+    match: ['window function', '視窗函式'],
+    zh: '視窗函式',
+    group: '資料庫',
+    what: 'SQL 裡帶 OVER (…) 的函式：依照指定的範圍計算，但不會像 GROUP BY 那樣把多列壓成一列，每一列都還在，只是多算出一欄。',
+    uses: ['每組取最新一筆：ROW_NUMBER() 再篩 rn = 1', '排名（RANK）、累計（SUM … OVER）、和前一列比較（LAG）', '明細和總計放在同一個查詢結果'],
+    example: 'SELECT id, amount,\n       SUM(amount) OVER (PARTITION BY customer_id) AS total\nFROM orders',
+    related: ['cte'],
+    link: '/database/sql-basics',
+  },
+  {
+    id: 'cte',
+    term: 'CTE',
+    full: 'Common Table Expression',
+    group: '資料庫',
+    what: '用 WITH 幫一段查詢取名字，後面可以像資料表一樣使用。把複雜的查詢拆成幾個步驟，由上往下讀。',
+    uses: ['取代一層包一層的子查詢', '同一段結果要用好幾次', 'WITH RECURSIVE 可以查樹狀資料（部門、留言串）'],
+    example: 'WITH paid AS (\n  SELECT customer_id, SUM(amount) AS total\n  FROM orders GROUP BY customer_id\n)\nSELECT * FROM paid WHERE total > 1000',
+    related: ['window-function'],
+    link: '/database/sql-basics',
+  },
   // ───────── VR 與串流 ─────────
   {
     id: 'webxr',
