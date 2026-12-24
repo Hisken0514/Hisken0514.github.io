@@ -496,6 +496,45 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'Docker 映像名稱只能小寫，要寫成 ghcr.io/myname/myapp。私有映像另外還要先 docker login。',
   },
+  {
+    id: 'bind-1',
+    note: '/pitfalls/docker-bind-mount-missing-file',
+    q: 'compose 寫 - ./nginx.conf:/etc/nginx/nginx.conf，但主機上沒有 nginx.conf，會發生什麼事？',
+    options: [
+      'Docker 從映像複製一份預設的 nginx.conf 出來',
+      'Docker 在主機建立一個叫 nginx.conf 的空資料夾，容器啟動失敗',
+      '略過這一行，容器正常啟動',
+      'Docker 建立一個空的檔案',
+    ],
+    answer: 1,
+    explain: '短寫法會自動建立不存在的主機路徑，而且一律建成資料夾。資料夾掛不到檔案上，就出現 Are you trying to mount a directory onto a file。',
+  },
+  {
+    id: 'bind-2',
+    note: '/pitfalls/docker-bind-mount-missing-file',
+    q: '希望「主機上的檔案不存在就直接報錯，不要亂建資料夾」，compose 要怎麼寫？',
+    options: [
+      '在路徑後面加 :ro',
+      '用長寫法 type: bind，並設定 bind.create_host_path: false',
+      '加上 depends_on',
+      '把 volumes 改成 configs 以外沒有辦法',
+    ],
+    answer: 1,
+    explain: '長寫法預設一樣會自動建立，要明確關掉 create_host_path。:ro 只是讓容器不能寫入，和建立無關。',
+  },
+  {
+    id: 'bind-3',
+    note: '/pitfalls/docker-bind-mount-missing-file',
+    q: '用 sed -i 改了掛載進容器的單一設定檔，主機上內容是新的，容器裡卻還是舊的，為什麼？',
+    options: [
+      'Docker 有快取，要等幾分鐘',
+      'sed -i 是建一個新檔案換掉舊的，容器仍抓著原本那個檔案',
+      '因為掛載時加了 :ro',
+      '要重新建置映像才會更新',
+    ],
+    answer: 1,
+    explain: '掛單一檔案時，容器綁定的是當時那個檔案（inode）。重啟容器會重新綁定；常改的設定建議改成掛整個資料夾。',
+  },
 
   // ───────── SSL / TLS ─────────
   {
