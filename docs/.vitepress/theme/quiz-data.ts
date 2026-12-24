@@ -539,6 +539,48 @@ export const quiz: QuizQuestion[] = [
     explain: 'useDeferredValue 是延後本地端的重計算，不會減少請求次數。要少發請求就用 debounce。',
   },
 
+  // ───────── 事件迴圈與 async ─────────
+  {
+    id: 'eventloop-1',
+    note: '/frontend/event-loop-async',
+    q: "console.log('A'); setTimeout(() => console.log('B'), 0); Promise.resolve().then(() => console.log('C')); console.log('D') 的輸出順序是？",
+    options: ['A B C D', 'A D B C', 'A D C B', 'A C D B'],
+    answer: 2,
+    explain: '同步的先跑完（A、D），接著微任務（then 的 C），最後才是下一個任務（setTimeout 的 B）。',
+  },
+  {
+    id: 'eventloop-2',
+    note: '/frontend/event-loop-async',
+    q: '把一段要算 3 秒的 for 迴圈放進 async 函式，畫面會怎樣？',
+    options: ['不會卡，因為是 async', '一樣會卡 3 秒', '自動搬到背景執行緒', '只有第一次會卡'],
+    answer: 1,
+    explain: 'async 不會讓同步的計算變成背景執行。要切成小段用 setTimeout 讓出執行緒，或搬到 Web Worker。',
+  },
+  {
+    id: 'eventloop-3',
+    note: '/frontend/event-loop-async',
+    q: '同時抓三個互不相干的 API，其中一個失敗時，仍想顯示另外兩個的結果，要用？',
+    options: ['Promise.all', 'Promise.allSettled', 'Promise.race', '三個 await 依序寫'],
+    answer: 1,
+    explain: 'Promise.all 只要一個失敗就整個失敗。allSettled 會等全部結束，每一個都告訴你成功或失敗。',
+  },
+  {
+    id: 'eventloop-4',
+    note: '/frontend/event-loop-async',
+    q: 'items.forEach(async (item) => { await save(item) }); console.log("完成")，會發生什麼事？',
+    options: ['全部存完才印「完成」', '「完成」先印出來，forEach 不會等待', '語法錯誤', '只會存第一筆'],
+    answer: 1,
+    explain: 'forEach 不理會回傳的 Promise。要依序用 for…of 加 await，要同時用 await Promise.all(items.map(…))。',
+  },
+  {
+    id: 'eventloop-5',
+    note: '/frontend/event-loop-async',
+    q: 'fetch 的伺服器一直不回應，預設多久會逾時？',
+    options: ['5 秒', '30 秒', '沒有預設的逾時，要自己加 AbortSignal.timeout()', '1 分鐘'],
+    answer: 2,
+    explain: '加上 signal: AbortSignal.timeout(5000)，時間到會丟出 TimeoutError，而且真的中斷連線。',
+  },
+
   // ───────── IaaS / PaaS / SaaS ─────────
   {
     id: 'cloud-1',
