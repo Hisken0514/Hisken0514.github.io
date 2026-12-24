@@ -132,4 +132,5 @@ box.addEventListener('click', (e) => {
 ## 參考資料
 
 - MDN browser-compat-data 8.1.14：`api.Element.setPointerCapture`、`css.properties.touch-action`（目前的瀏覽器都支援）
+- [Pointer Events：滑鼠、觸控、筆用同一套程式](/frontend/pointer-events)
 - [Rust + WASM 3D 場景檢視器的設計原理](/wasm/rust-wasm-3d-viewer)（3D 場景裡怎麼判斷點到什麼）

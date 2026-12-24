@@ -628,6 +628,45 @@ export const quiz: QuizQuestion[] = [
     explain: '高度要從最外層（例如 100dvh）一路傳下來，中間任何一層被內容撐開，捲軸就會跑到外面去。',
   },
 
+  // ───────── Pointer Events ─────────
+  {
+    id: 'pointer-1',
+    note: '/frontend/pointer-events',
+    q: '在畫布上實作單指拖曳，手機上滑一下就中斷，還會捲動頁面，要加什麼？',
+    options: [
+      '在 pointermove 呼叫 preventDefault()',
+      '在 CSS 設定 touch-action: none',
+      '改用 mousemove',
+      '加上 z-index',
+    ],
+    answer: 1,
+    explain: '手勢要由誰處理，必須在觸碰之前就用 CSS 宣告。等到 pointermove 才 preventDefault 已經來不及了。',
+  },
+  {
+    id: 'pointer-2',
+    note: '/frontend/pointer-events',
+    q: '要支援雙指縮放，怎麼分辨兩根手指？',
+    options: ['用 e.target', '用 e.pointerId，並記住每一個的位置', '用 e.button', '看事件的先後順序'],
+    answer: 1,
+    explain: '每根手指有自己的 pointerId。用 Map 記住目前按著的所有手指，兩根時計算距離的變化就是縮放倍率。',
+  },
+  {
+    id: 'pointer-3',
+    note: '/frontend/pointer-events',
+    q: '畫面上的「刪除」按鈕，應該監聽哪個事件？',
+    options: ['pointerdown', 'touchstart', 'click', 'mouseup'],
+    answer: 2,
+    explain: '單純的點擊用 click，鍵盤 Enter、空白鍵和螢幕報讀軟體都能觸發。pointerdown 一碰到就執行，連反悔滑開的機會都沒有。',
+  },
+  {
+    id: 'pointer-4',
+    note: '/frontend/pointer-events',
+    q: '800×400 的 canvas 用 CSS 顯示成 200×100，使用者點在顯示位置 (50, 25)，對應的 canvas 座標是？',
+    options: ['(50, 25)', '(200, 100)', '(12, 6)', '(400, 200)'],
+    answer: 1,
+    explain: '要乘上「解析度 ÷ 顯示大小」的比例，這裡是 4 倍。畫出來的線和滑鼠位置對不上，通常就是漏了這一步。',
+  },
+
   // ───────── IaaS / PaaS / SaaS ─────────
   {
     id: 'cloud-1',
