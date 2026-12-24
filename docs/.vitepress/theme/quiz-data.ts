@@ -770,6 +770,68 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: 'RANK 同分同名次，後面會跳號：1、2、2、4。DENSE_RANK 不跳號，會是 3；ROW_NUMBER 則一定是 1、2、3、4。',
   },
+
+  // ───────── PostgreSQL 入門 ─────────
+  {
+    id: 'pg-1',
+    note: '/database/postgresql-docker-psql',
+    q: '改了 .env 裡的 POSTGRES_PASSWORD 再 docker compose up -d，結果還是只能用舊密碼連，為什麼？',
+    options: [
+      'Compose 沒有讀到 .env',
+      '環境變數只在資料夾是空的（第一次初始化）時才會套用',
+      '要等快取過期',
+      'psql 記住了舊密碼',
+    ],
+    answer: 1,
+    explain: '密碼存在資料庫裡，環境變數只負責第一次建立。要改密碼就進資料庫執行 ALTER ROLE … PASSWORD。initdb.d 的腳本也是同樣的道理。',
+  },
+  {
+    id: 'pg-2',
+    note: '/database/postgresql-docker-psql',
+    q: '把映像從 postgres:17 直接改成 postgres:18，資料庫起不來，正確的觀念是？',
+    options: [
+      '資料已經壞了，只能從備份還原',
+      '大版本的資料格式不同，要先匯出再匯入，或用 pg_upgrade',
+      '重新 pull 一次就好',
+      '把 volume 刪掉就會自動升級',
+    ],
+    answer: 1,
+    explain: '小版本可以直接換映像，大版本不行。資料沒壞，標籤改回原本的大版本就能啟動。18 的 volume 掛載點也改成 /var/lib/postgresql，要一起調整。',
+  },
+  {
+    id: 'pg-3',
+    note: '/database/postgresql-docker-psql',
+    q: 'CI 用 psql -f migration.sql 執行，中間有一句 SQL 出錯，但 CI 顯示成功，要怎麼修？',
+    options: [
+      '改用 cat migration.sql | psql',
+      '加上 -v ON_ERROR_STOP=1，再加 -1 包成一個交易',
+      '每句 SQL 後面加兩個分號',
+      '加上 --csv',
+    ],
+    answer: 1,
+    explain: 'psql 預設遇到錯誤會繼續執行，結束碼仍是 0。ON_ERROR_STOP 讓它停下來並回傳 3，-1 則確保失敗時全部還原。',
+  },
+  {
+    id: 'pg-4',
+    note: '/database/postgresql-docker-psql',
+    q: '從 app 連資料庫，出現 password authentication failed for user "app"，除了密碼錯，還可能是？',
+    options: ['資料庫還沒啟動', 'app 這個帳號根本不存在', 'port 沒有開', '連線數用完'],
+    answer: 1,
+    explain: '為了不透露帳號是否存在，兩種情況回給用戶端的訊息一樣，真正原因要看伺服器的 log。沒啟動或 port 沒開會是 Connection refused。',
+  },
+  {
+    id: 'pg-5',
+    note: '/database/postgresql-docker-psql',
+    q: '給唯讀帳號執行過 GRANT SELECT ON ALL TABLES，隔天新增的資料表卻讀不到，少做了什麼？',
+    options: [
+      '重新啟動資料庫',
+      'ALTER DEFAULT PRIVILEGES，讓以後新建的表也自動授權',
+      '把帳號改成超級使用者',
+      '執行 VACUUM',
+    ],
+    answer: 1,
+    explain: 'GRANT … ON ALL TABLES 只影響執行當下已經存在的表。未來的表要靠 ALTER DEFAULT PRIVILEGES。',
+  },
   // ───────── VR 串流 ─────────
   {
     id: 'vr-1',

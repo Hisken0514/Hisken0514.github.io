@@ -869,6 +869,17 @@ export const glossary: GlossaryTerm[] = [
   },
   // ───────── 資料庫 ─────────
   {
+    id: 'postgresql',
+    term: 'PostgreSQL',
+    match: ['PostgreSQL', 'Postgres'],
+    group: '資料庫',
+    what: '開源的關聯式資料庫，用 SQL 查詢，支援交易、外鍵、JSON、全文檢索和很多擴充套件，常當成網站後端的主要資料庫。',
+    uses: ['存正式資料：使用者、訂單、設定', '搭配 Redis：PostgreSQL 存正式資料，Redis 放快取', '每年一個大版本，各支援 5 年；大版本之間不能直接換映像'],
+    example: 'docker compose exec db psql -U app -d app',
+    related: ['redis', 'docker-compose', 'docker-volume'],
+    link: '/database/postgresql-docker-psql',
+  },
+  {
     id: 'window-function',
     term: 'window function',
     match: ['window function', '視窗函式'],
