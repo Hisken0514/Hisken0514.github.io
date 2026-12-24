@@ -742,6 +742,40 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '/openid-connect/token 回 401 是 Keycloak 拒絕換 token（Client authentication）；自己的 API 回 401 是後端驗 token 沒過（audience、issuer）。',
   },
+  {
+    id: 'oauth-disc-1',
+    note: '/pitfalls/auth-middleware-blocks-oauth-discovery',
+    q: '用戶端抓 /.well-known/oauth-authorization-server，狀態碼是 200，卻說 Unexpected token \'<\' is not valid JSON，最可能是？',
+    options: [
+      '伺服器的 JSON 格式寫錯',
+      '被登入檢查導到登入頁，拿到的是 HTML',
+      'TLS 憑證過期',
+      '用戶端版本太舊',
+    ],
+    answer: 1,
+    explain: 'fetch 會自動跟著 302 走，最後拿到登入頁的 200。用 curl -i 不跟轉址，就會看到真正的 302 和 Location。',
+  },
+  {
+    id: 'oauth-disc-2',
+    note: '/pitfalls/auth-middleware-blocks-oauth-discovery',
+    q: '沒有登入的程式呼叫 /api/me，伺服器最適合回什麼？',
+    options: ['302 導去登入頁', '200 加上空的物件', '401 加上 JSON 錯誤', '404'],
+    answer: 2,
+    explain: '導頁是給瀏覽器看的。程式需要明確的 401，才知道要重新登入或去取得 token。',
+  },
+  {
+    id: 'oauth-disc-3',
+    note: '/pitfalls/auth-middleware-blocks-oauth-discovery',
+    q: 'nginx 設定 location ~ /\\. { deny all; } 會有什麼副作用？',
+    options: [
+      '沒有副作用',
+      '/.well-known 也被擋掉，discovery 和憑證自動續期都會失敗',
+      '所有含有副檔名的檔案都會被擋',
+      '首頁會變成 404',
+    ],
+    answer: 1,
+    explain: '這條規則擋掉所有點開頭的路徑。要排除 well-known：location ~ /\\.(?!well-known) { deny all; }。',
+  },
 
   // ───────── TypeScript ─────────
   {
