@@ -103,8 +103,8 @@ document.addEventListener('fullscreenchange', () => {
 
 ```json
 {
-  "name": "倉儲配置檢視器",
-  "short_name": "配置檢視",
+  "name": "3D 場景檢視器",
+  "short_name": "3D 檢視",
   "start_url": "./",
   "display": "fullscreen",
   "background_color": "#ffffff",
