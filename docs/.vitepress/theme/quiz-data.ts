@@ -670,6 +670,36 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '功能偵測直接問瀏覽器支不支援，不會因為新裝置、新版本而判斷錯誤。偵測不到時要顯示替代說明。',
   },
+  // ───────── 拖曳與點擊 ─────────
+  {
+    id: 'drag-click-1',
+    note: '/pitfalls/click-dead-after-drag',
+    q: '使用者拖曳物件後放開，瀏覽器還會送出 click 事件嗎？',
+    options: ['不會，移動過就不算點擊', '會，所以要自己判斷並忽略拖曳後的那次 click', '只有觸控裝置會', '只有滑鼠右鍵會'],
+    answer: 1,
+    explain: '只要按下和放開在同一個元素裡，中間移動多少都會有 click。問題常出在自己寫的「忽略」邏輯沒有重設。',
+  },
+  {
+    id: 'drag-click-2',
+    note: '/pitfalls/click-dead-after-drag',
+    q: '父層在 pointerdown 就呼叫 setPointerCapture，會有什麼副作用？',
+    options: [
+      '拖曳會變慢',
+      '裡面按鈕的 click 會改送給父層，按鈕點不到',
+      '頁面無法捲動',
+      '沒有副作用',
+    ],
+    answer: 1,
+    explain: 'capture 之後，後續的指標事件和 click 都會送到 capture 的元素。改成移動超過門檻、確定是拖曳時才 capture。',
+  },
+  {
+    id: 'drag-click-3',
+    note: '/pitfalls/click-dead-after-drag',
+    q: '手機上滑動到一半，拖曳狀態就卡住，因為沒有收到 pointerup，實際收到的是？',
+    options: ['touchend', 'pointercancel', 'mouseup', 'blur'],
+    answer: 1,
+    explain: '瀏覽器決定用這個手勢捲動頁面時會送 pointercancel，之後不會有 pointerup。兩個都要處理，並在拖曳區域設 touch-action: none。',
+  },
 
   // ───────── SSL / TLS ─────────
   {
