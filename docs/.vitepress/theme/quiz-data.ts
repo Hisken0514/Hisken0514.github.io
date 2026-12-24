@@ -957,6 +957,76 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '這個數字很大，表示資料庫做了很多白工。讓條件能用到索引，就能直接找到那 12 筆。',
   },
+
+  // ───────── PostgreSQL 交易與鎖 ─────────
+  {
+    id: 'pgtx-1',
+    note: '/database/postgresql-transactions-locks',
+    q: '兩個請求同時扣同一個商品的庫存，程式是「先 SELECT 讀庫存、減 1、再 UPDATE 寫回」，包在交易裡就安全了嗎？',
+    options: [
+      '安全，交易會自動排隊',
+      '不安全，兩邊可能讀到同一個值，後寫的蓋掉先寫的',
+      '安全，只要用 READ COMMITTED',
+      '不安全，因為 SELECT 不能放在交易裡',
+    ],
+    answer: 1,
+    explain: '預設隔離等級不會擋住這種情況。改成 UPDATE … SET stock = stock - 1 WHERE stock >= 1，或先用 SELECT … FOR UPDATE 鎖住。',
+  },
+  {
+    id: 'pgtx-2',
+    note: '/database/postgresql-transactions-locks',
+    q: 'log 出現一大串 current transaction is aborted, commands ignored until end of transaction block，應該先看什麼？',
+    options: ['最後一個錯誤', '這串訊息之前的第一個錯誤', '資料庫的硬碟空間', '連線數'],
+    answer: 1,
+    explain: '交易裡只要一句失敗，後面全部都會回這個訊息。真正的原因是最前面那一個錯誤。',
+  },
+  {
+    id: 'pgtx-3',
+    note: '/database/postgresql-transactions-locks',
+    q: 'A 用 SELECT … FOR UPDATE 鎖住一筆資料還沒提交，B 對同一筆執行一般的 SELECT，會怎樣？',
+    options: ['等到 A 提交才有結果', '立刻讀到修改前的值', '回傳空的結果', '發生死結'],
+    answer: 1,
+    explain: '列的鎖只擋「要修改或也要加鎖」的人，不擋一般讀取。B 如果也用 FOR UPDATE，才會排隊等。',
+  },
+  {
+    id: 'pgtx-4',
+    note: '/database/postgresql-transactions-locks',
+    q: '轉帳時常出現 deadlock detected，最根本的解法是？',
+    options: [
+      '把 deadlock_timeout 調長',
+      '失敗就一直重跑',
+      '所有程式都照同樣的順序（例如依 id）加鎖',
+      '不要使用交易',
+    ],
+    answer: 2,
+    explain: '死結是因為兩邊加鎖的順序相反。順序一致就不會互相等待；重跑只是最後一道防線。',
+  },
+  {
+    id: 'pgtx-5',
+    note: '/database/postgresql-transactions-locks',
+    q: "用 node-postgres 寫 await pool.query('BEGIN')、await pool.query('UPDATE …')、await pool.query('COMMIT')，有什麼問題？",
+    options: [
+      '沒有問題',
+      '每次可能拿到不同的連線，交易其實沒有包住 UPDATE',
+      'pool 不支援 BEGIN',
+      'UPDATE 會執行兩次',
+    ],
+    answer: 1,
+    explain: '交易綁在一條連線上。要先 pool.connect() 拿到連線，BEGIN 到 COMMIT 都用同一條，最後 release()。',
+  },
+  {
+    id: 'pgtx-6',
+    note: '/database/postgresql-transactions-locks',
+    q: '正式環境跑 ALTER TABLE 時，為什麼要先設定 lock_timeout？',
+    options: [
+      '讓 ALTER TABLE 跑得比較快',
+      '它等鎖的時候，後面所有查詢都會跟著排隊；等不到就先放棄',
+      '避免資料遺失',
+      '沒有設定就不能執行 ALTER TABLE',
+    ],
+    answer: 1,
+    explain: '只要有一個忘記提交的交易，ALTER TABLE 就會排隊，連一般的 SELECT 也排在它後面，整個網站停住。',
+  },
   // ───────── VR 串流 ─────────
   {
     id: 'vr-1',
