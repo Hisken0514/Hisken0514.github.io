@@ -535,6 +535,41 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '掛單一檔案時，容器綁定的是當時那個檔案（inode）。重啟容器會重新綁定；常改的設定建議改成掛整個資料夾。',
   },
+  // ───────── pnpm build script ─────────
+  {
+    id: 'pnpm-build-1',
+    note: '/pitfalls/pnpm-ignored-build-scripts',
+    q: 'pnpm 為什麼預設不執行相依套件的 postinstall 腳本？',
+    options: ['為了加快安裝', '腳本會在安裝時執行任意程式，是供應鏈攻擊常用的手法', '因為 Docker 不支援', '避免佔用硬碟空間'],
+    answer: 1,
+    explain: '裝套件就等於讓別人的程式在你的電腦上跑。改成預設不執行，只允許審查過的套件。',
+  },
+  {
+    id: 'pnpm-build-2',
+    note: '/pitfalls/pnpm-ignored-build-scripts',
+    q: '本機 pnpm install 正常，Docker 建置卻出現 ERR_PNPM_IGNORED_BUILDS，最該先檢查什麼？',
+    options: [
+      'Docker 的記憶體夠不夠',
+      'Dockerfile 有沒有把 pnpm-workspace.yaml 一起 COPY 進去',
+      'node_modules 有沒有加進 .dockerignore',
+      '有沒有開 --no-cache',
+    ],
+    answer: 1,
+    explain: '允許清單寫在 pnpm-workspace.yaml，只複製 package.json 和 lockfile 的話，容器裡就等於沒有設定。另外也檢查容器裡的 pnpm 版本。',
+  },
+  {
+    id: 'pnpm-build-3',
+    note: '/pitfalls/pnpm-ignored-build-scripts',
+    q: '專案升級到 pnpm 11 之後，package.json 裡的 pnpm.onlyBuiltDependencies 失效，應該改成？',
+    options: [
+      '搬到 .npmrc',
+      'pnpm-workspace.yaml 的 allowBuilds，寫成 套件名: true',
+      '改名成 allowedBuilds 放在 package.json',
+      '設定 dangerouslyAllowAllBuilds: true',
+    ],
+    answer: 1,
+    explain: 'v11 不再讀 package.json 的 pnpm 欄位，onlyBuiltDependencies 也被 allowBuilds 取代。全部允許等於關掉保護，不建議。',
+  },
 
   // ───────── SSL / TLS ─────────
   {
