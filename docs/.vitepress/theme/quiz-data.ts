@@ -427,6 +427,71 @@ export const quiz: QuizQuestion[] = [
     explain: '502、504 是代理伺服器回的。先確認後端有沒有啟動、port 對不對，再看 nginx 的 error.log。',
   },
 
+  // ───────── React hooks ─────────
+  {
+    id: 'hooks-1',
+    note: '/frontend/react-hooks-useeffect',
+    q: 'count 目前是 0，在同一個事件裡連續呼叫三次 setCount(count + 1)，最後 count 是？',
+    options: ['0', '1', '3', '會報錯'],
+    answer: 1,
+    explain: '這次渲染裡的 count 固定是 0，三次都是「設成 1」。要用 setCount((c) => c + 1) 才會累加。',
+  },
+  {
+    id: 'hooks-2',
+    note: '/frontend/react-hooks-useeffect',
+    q: '開發時 useEffect 執行了兩次（執行 → 清除 → 執行），正確的處理是？',
+    options: [
+      '用 useRef 記住已經執行過，擋掉第二次',
+      '把 StrictMode 拿掉',
+      '補上清除函式，讓執行兩次的結果和一次相同',
+      '把相依陣列改成空的',
+    ],
+    answer: 2,
+    explain: 'StrictMode 只在開發模式多跑一次，就是為了找出沒寫好清除的 effect。正式環境只會執行一次。',
+  },
+  {
+    id: 'hooks-3',
+    note: '/frontend/react-hooks-useeffect',
+    q: 'useEffect(() => { const t = setInterval(() => console.log(count), 1000); return () => clearInterval(t) }, [])，count 增加後會印出什麼？',
+    options: ['最新的 count', '永遠是第一次渲染的值', 'undefined', '每次加 1'],
+    answer: 1,
+    explain: '相依陣列是空的，effect 只執行一次，裡面的 count 停在當時的值（stale closure）。把 count 寫進相依，或用 useEffectEvent。',
+  },
+  {
+    id: 'hooks-4',
+    note: '/frontend/react-hooks-useeffect',
+    q: '想顯示「已完成的項目數量」，items 是 state，最好的寫法是？',
+    options: [
+      '另開一個 state，用 useEffect 監聽 items 來更新',
+      '渲染時直接算 items.filter((i) => i.done).length',
+      '存到 localStorage',
+      '用 useRef 記住數量',
+    ],
+    answer: 1,
+    explain: '可以從現有資料算出來的，不要存成另一個 state。用 effect 同步會多渲染一次，也容易對不上。',
+  },
+  {
+    id: 'hooks-5',
+    note: '/frontend/react-hooks-useeffect',
+    q: '搜尋框快速輸入 a、ab，畫面最後卻顯示 a 的結果，原因是？',
+    options: [
+      '後端回傳錯誤',
+      'a 的回應比較晚到，蓋掉了 ab 的結果',
+      'useState 是非同步的',
+      '少了 key',
+    ],
+    answer: 1,
+    explain: '在清除函式呼叫 abort() 取消舊的請求（或用旗標忽略）。TanStack Query 會依 queryKey 自動處理這件事。',
+  },
+  {
+    id: 'hooks-6',
+    note: '/frontend/react-hooks-useeffect',
+    q: '編輯表單從使用者 1 切到使用者 2，輸入框還留著使用者 1 的內容，最簡單的解法是？',
+    options: ['用 useEffect 監聽 userId 逐欄清空', '在元件加上 key={userId}', '重新整理頁面', '把 state 改放 Zustand'],
+    answer: 1,
+    explain: 'key 改變時 React 會當成全新的元件，內部的 state 自動重來，不用一個一個清。',
+  },
+
   // ───────── IaaS / PaaS / SaaS ─────────
   {
     id: 'cloud-1',

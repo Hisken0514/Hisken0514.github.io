@@ -399,6 +399,18 @@ export const glossary: GlossaryTerm[] = [
     link: '/frontend/http-methods-status',
   },
   {
+    id: 'stale-closure',
+    term: 'stale closure',
+    match: ['stale closure', '過期的閉包'],
+    zh: '過期的閉包',
+    group: '前端',
+    what: '函式記住的是「建立當時」的變數值。之後變數更新了，這個函式裡看到的還是舊的。',
+    uses: ['useEffect 漏寫相依時，計時器、監聽函式一直讀到舊的 state', '解法：補上相依、用 setState 的函式寫法，或 useEffectEvent'],
+    example: 'useEffect(() => {\n  const t = setInterval(() => console.log(count), 1000)  // 永遠是舊的 count\n  return () => clearInterval(t)\n}, [])',
+    related: ['zustand'],
+    link: '/frontend/react-hooks-useeffect',
+  },
+  {
     id: 'cdn',
     term: 'CDN',
     full: 'Content Delivery Network',
