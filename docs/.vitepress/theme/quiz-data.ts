@@ -1265,6 +1265,46 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '用 > 導向時，就算指令失敗也會產生檔案，可能是 0 byte。改名是最後一步，檔名正確就代表內容是完整的。',
   },
+  // ───────── EF Core 改主鍵 ─────────
+  {
+    id: 'efpk-1',
+    note: '/pitfalls/efcore-alter-primary-key',
+    q: '用 EF Core 把主鍵從 int 改成 string，migration 正確的順序是？',
+    options: [
+      '直接 AlterColumn 就好',
+      '拆外鍵 → 拆主鍵 → 改型別 → 裝回主鍵 → 裝回外鍵',
+      '拆主鍵 → 拆外鍵 → 改型別 → 裝回外鍵 → 裝回主鍵',
+      '先改外鍵欄位，再改主鍵欄位，不用拆約束',
+    ],
+    answer: 1,
+    explain: '外鍵依賴主鍵，所以外鍵先拆、最後裝。兩邊的欄位型別要一起改，否則外鍵裝不回去。',
+  },
+  {
+    id: 'efpk-2',
+    note: '/pitfalls/efcore-alter-primary-key',
+    q: '開發資料庫套用 migration 都正常，全新的資料庫卻失敗，最好的預防方式是？',
+    options: [
+      '部署前先手動改好正式資料庫',
+      'CI 用空的資料庫，從第一個 migration 跑到最新',
+      '每次都刪掉 Migrations 資料夾重新產生',
+      '把 __EFMigrationsHistory 清空',
+    ],
+    answer: 1,
+    explain: '開發資料庫是一路累積出來的，可能有手動改過的痕跡。只有從零開始跑，才能確定所有 migration 真的接得起來。',
+  },
+  {
+    id: 'efpk-3',
+    note: '/pitfalls/efcore-alter-primary-key',
+    q: '某個 migration 已經在正式環境成功套用，現在發現最終的結構要調整，應該怎麼做？',
+    options: [
+      '直接修改那個 migration 檔案再部署',
+      '刪掉那個 migration，重新產生',
+      '保留它，另外新增一個 migration 來修正',
+      '手動改正式資料庫，不用動程式',
+    ],
+    answer: 2,
+    explain: '已經套用過的不會再跑第二次，改檔案對正式環境沒有效果，還會讓新舊環境的結構不一致。',
+  },
   // ───────── VR 串流 ─────────
   {
     id: 'vr-1',
