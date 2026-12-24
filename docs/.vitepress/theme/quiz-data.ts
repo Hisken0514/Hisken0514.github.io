@@ -711,6 +711,63 @@ export const quiz: QuizQuestion[] = [
     explain: '外觀由 manifest 的 display 決定。沒有離線或推播需求就不要裝 Service Worker，它會多一層要自己維護的快取。',
   },
 
+  // ───────── Next.js ─────────
+  {
+    id: 'nextjs-1',
+    note: '/frontend/nextjs-app-router',
+    q: '頁面顯示的新聞不管怎麼重新整理都是舊的，build 輸出那一頁前面是 ○，代表？',
+    options: [
+      '頁面壞掉了',
+      '這一頁在建置時就產生好，所有人看到同一份',
+      '每次請求都會重新執行',
+      '瀏覽器快取沒清',
+    ],
+    answer: 1,
+    explain: '○ 是靜態。要即時的資料，改成動態（ƒ）、設 revalidate，或在 Cache Components 模式用 Suspense 包起來。',
+  },
+  {
+    id: 'nextjs-2',
+    note: '/frontend/nextjs-app-router',
+    q: '哪一種情況需要在檔案最上面寫 use client？',
+    options: ['從資料庫讀取資料', '用到 useState 和 onClick', '使用 async / await 抓資料', '使用 API 金鑰'],
+    answer: 1,
+    explain: '元件預設在伺服器執行，可以直接讀資料庫、用金鑰。需要互動或瀏覽器 API 的小塊才標成 use client。',
+  },
+  {
+    id: 'nextjs-3',
+    note: '/frontend/nextjs-app-router',
+    q: '已經在 proxy.ts 檢查登入了，為什麼頁面和 Server Action 裡還要再檢查一次？',
+    options: [
+      '為了讓程式比較整齊',
+      'matcher 可能漏掉路徑，而且 Server Action 是任何人都能直接呼叫的端點',
+      'proxy 不能讀 Cookie',
+      'Next.js 規定一定要寫兩次',
+    ],
+    answer: 1,
+    explain: 'proxy 適合做快速導頁。真正的權限檢查要放在存取資料的地方，才不會因為改了路徑就失去保護。',
+  },
+  {
+    id: 'nextjs-4',
+    note: '/frontend/nextjs-app-router',
+    q: '同一個 Docker 映像部署到正式環境，改了 .env 的 NEXT_PUBLIC_API_URL 卻沒有作用，為什麼？',
+    options: [
+      '要重新啟動瀏覽器',
+      'NEXT_PUBLIC_ 的值在建置時就寫進 JS 了',
+      '.env 檔名錯誤',
+      'Docker 不支援環境變數',
+    ],
+    answer: 1,
+    explain: '前端改用相對路徑 /api/…，再用 rewrites 或 nginx 轉到後端，就不需要把網址寫進前端。',
+  },
+  {
+    id: 'nextjs-5',
+    note: '/frontend/nextjs-app-router',
+    q: '用 output: standalone 做的映像，頁面出得來但沒有樣式，JS 都是 404，少了什麼？',
+    options: ['node_modules', '把 .next/static（和 public）複製進最後的映像', 'EXPOSE 3000', 'npm install'],
+    answer: 1,
+    explain: 'standalone 不包含靜態檔，要另外 COPY .next/static 和 public。',
+  },
+
   // ───────── IaaS / PaaS / SaaS ─────────
   {
     id: 'cloud-1',

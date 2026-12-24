@@ -464,6 +464,16 @@ export const glossary: GlossaryTerm[] = [
     link: '/frontend/service-worker-pwa',
   },
   {
+    id: 'server-component',
+    term: 'Server Component',
+    match: ['Server Component', 'Server Components'],
+    group: '前端',
+    what: '只在伺服器執行的 React 元件，可以直接讀資料庫、用金鑰，程式碼不會送到瀏覽器。',
+    uses: ['Next.js App Router 的預設', '需要 useState、onClick 的部分才用 use client 標成 Client Component'],
+    related: ['ssr', 'hydration'],
+    link: '/frontend/nextjs-app-router',
+  },
+  {
     id: 'cdn',
     term: 'CDN',
     full: 'Content Delivery Network',
