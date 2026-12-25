@@ -3803,6 +3803,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '寫成 `#version 300 es，反引號後面要馬上接，中間不能有換行或空白行。',
   },
+  {
+    id: 'ort-1',
+    note: '/wasm/onnxruntime-web',
+    q: '載入模型時出現 expected magic word 00 61 73 6d, found 3c 21 64 6f。這代表什麼？',
+    options: [
+      '模型的版本太舊',
+      '拿到的檔案其實是 HTML，.wasm 的路徑錯了',
+      '瀏覽器不支援 WASM',
+      '記憶體不足',
+    ],
+    answer: 1,
+    explain: '3c 21 64 6f 是 <!do 的編碼，也就是 <!doctype html>。伺服器找不到檔案，回傳了首頁。',
+  },
+  {
+    id: 'ort-2',
+    note: '/wasm/onnxruntime-web',
+    q: '偵測得到物件，但是框全部往上偏、而且太小。最可能漏了什麼？',
+    options: [
+      'NMS 的門檻太低',
+      '沒有把 letterbox 的位移和縮放換算回原圖',
+      '模型訓練得不夠久',
+      '顏色順序錯了',
+    ],
+    answer: 1,
+    explain: '模型看到的是縮放並補邊之後的圖，輸出的座標要先減掉 dx、dy，再除以 scale。',
+  },
+  {
+    id: 'ort-3',
+    note: '/wasm/onnxruntime-web',
+    q: '即時辨識相機畫面，越跑延遲越嚴重，最後分頁當掉。最可能的原因是？',
+    options: [
+      '相機解析度太低',
+      '推論比相機慢，沒有跳過來不及處理的畫面，圖片一直排隊',
+      '沒有用 HTTPS',
+      '模型的類別太多',
+    ],
+    answer: 1,
+    explain: '用一個 busy 旗標，上一張做完才送下一張。用 WebGPU 時也要記得對輸出呼叫 dispose()。',
+  },
+  {
+    id: 'ort-4',
+    note: '/wasm/onnxruntime-web',
+    q: '同一個模型在 Python 很準，搬到瀏覽器後分數都很低，也沒有錯誤訊息。先檢查什麼？',
+    options: [
+      '瀏覽器的版本',
+      '前處理是否和訓練時一樣：排列、數值範圍、顏色順序、縮放方式',
+      '是不是要換成 WebGPU',
+      '重新訓練模型',
+    ],
+    answer: 1,
+    explain: '把兩邊輸入的前幾個數字印出來比對，最快找到差在哪。',
+  },
+  {
+    id: 'ort-5',
+    note: '/wasm/onnxruntime-web',
+    q: '為什麼測量 WebGPU 的速度時，要等 getData() 完成才停止計時？',
+    options: [
+      '因為 getData 會讓 GPU 變快',
+      '不等的話，只量到把指令送出去的時間，GPU 其實還在算',
+      '不然結果會是錯的',
+      '瀏覽器規定的',
+    ],
+    answer: 1,
+    explain: 'GPU 的工作是非同步的。第一次執行還要編譯 shader，也不要算進去。',
+  },
 ]
 
 export const quizByNote = (path: string) => quiz.filter((q) => q.note === path)
