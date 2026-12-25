@@ -1276,6 +1276,46 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '上次按「刪除」留下的 ok 不會自動消失。這次用 close() 關閉時，close 事件讀到的還是 ok，就會多執行一次刪除。',
   },
+  {
+    id: 'file-1',
+    note: '/frontend/file-upload-download',
+    q: '用 fetch 送 FormData，伺服器回「Multipart: Boundary not found」。最可能的原因？',
+    options: ['檔案太大', '自己設定了 Content-Type: multipart/form-data', '伺服器沒有安裝 multer', '檔名有中文'],
+    answer: 1,
+    explain: 'multipart 需要一個分隔字串 boundary，瀏覽器會自動產生並寫進 Content-Type。自己設定就把它蓋掉了。把那一行刪掉就好，共用的 fetch 函式也要檢查。',
+  },
+  {
+    id: 'file-2',
+    note: '/frontend/file-upload-download',
+    q: '前端檢查了 file.type === \'image/png\' 才上傳。伺服器還需要檢查嗎？',
+    options: ['不用，瀏覽器會讀內容判斷類型', '不用，只要檔名是 .png 就好', '要，但只需要檢查大小', '要，瀏覽器只看副檔名，而且前端的檢查可以繞過'],
+    answer: 3,
+    explain: '把文字檔改名成 fake.png，file.type 就會是 image/png。伺服器要看檔案開頭的內容，並重新產生檔名、限制大小。',
+  },
+  {
+    id: 'file-3',
+    note: '/frontend/file-upload-download',
+    q: '圖片放在 CDN（不同網域），<a href="https://cdn.example.com/a.jpg" download="照片.jpg"> 按下去會怎樣？',
+    options: ['在分頁裡直接打開圖片', '下載成「照片.jpg」', '下載成「a.jpg」', '瀏覽器丟出 CORS 錯誤'],
+    answer: 0,
+    explain: 'download 屬性只對同一個來源有效，跨來源時會被忽略，變成一般的連結。要讓它下載，由 CDN 或伺服器回應 Content-Disposition: attachment。',
+  },
+  {
+    id: 'file-4',
+    note: '/frontend/file-upload-download',
+    q: '用簽名網址讓瀏覽器直接上傳到 S3。上傳完成後，後端還該做什麼？',
+    options: ['什麼都不用做', '把簽名網址存進資料庫給之後下載用', '向 S3 確認檔案存在、大小正確，再標成完成', '重新下載一次再上傳'],
+    answer: 2,
+    explain: '「傳好了」是瀏覽器說的，不一定是真的。後端要自己查一次。簽名網址有時效，存起來也會過期，要存的是檔案的 key。',
+  },
+  {
+    id: 'file-5',
+    note: '/frontend/file-upload-download',
+    q: '上傳進度條到 100% 時，介面應該顯示什麼？',
+    options: ['「上傳完成」', '「處理中」，等伺服器回應後才顯示完成', '「請重新整理頁面」', '把進度條歸零'],
+    answer: 1,
+    explain: '100% 只表示瀏覽器把資料送完了，伺服器可能還在存檔或檢查，也可能最後回 413 或 500。要等 onload 而且狀態碼正確才算完成。',
+  },
 
   // ───────── IaaS / PaaS / SaaS ─────────
   {

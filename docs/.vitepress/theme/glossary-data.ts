@@ -924,6 +924,17 @@ export const glossary: GlossaryTerm[] = [
     related: ['public-cloud', 'iaas'],
     link: '/tools/iaas-paas-saas',
   },
+  {
+    id: 'presigned-url',
+    term: '簽名網址',
+    match: ['簽名網址', 'presigned URL'],
+    full: 'Presigned URL',
+    group: '雲端服務',
+    what: '伺服器用金鑰簽過、有時效的網址，拿到的人在期限內可以直接上傳或下載指定的檔案，不用知道金鑰。',
+    uses: ['瀏覽器直接上傳大檔案到 S3，不經過自己的伺服器', '讓登入的使用者下載私人檔案'],
+    example: "const url = await getSignedUrl(s3, new GetObjectCommand({ Bucket, Key }), { expiresIn: 60 })",
+    link: '/frontend/file-upload-download',
+  },
   // ───────── 部署與維運 ─────────
   {
     id: 'nginx',

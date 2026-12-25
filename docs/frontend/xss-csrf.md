@@ -115,6 +115,8 @@ DOMPurify 之後：  <img src="x"> <a>x</a>
 
 ## 五、使用者上傳的檔案：小心 SVG
 
+上傳的完整做法見[檔案上傳與下載](/frontend/file-upload-download)，這裡只講和 XSS 有關的部分。
+
 SVG 是 XML，裡面可以放 `<script>`。
 
 | 怎麼打開 | script 會執行嗎 |
