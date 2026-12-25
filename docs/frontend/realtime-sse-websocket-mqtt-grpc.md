@@ -72,6 +72,8 @@ nginx 預設會先把回應存起來再送，前端會等很久才一次收到�
 
 ## 三、WebSocket
 
+> 心跳、重連、登入驗證、多台伺服器的完整寫法見 [WebSocket 實作](/frontend/websocket-practical)。
+
 **回傳方式**：直接在 TCP 通道上傳輸資料訊框（Data Frames），沒有 HTTP 標頭。
 
 **回傳格式**：可以是純文字（通常是 JSON），也可以是純二進位（Binary / Blob）。

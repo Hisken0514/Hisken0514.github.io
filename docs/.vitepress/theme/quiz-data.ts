@@ -1316,6 +1316,46 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '100% 只表示瀏覽器把資料送完了，伺服器可能還在存檔或檢查，也可能最後回 413 或 500。要等 onload 而且狀態碼正確才算完成。',
   },
+  {
+    id: 'ws-1',
+    note: '/frontend/websocket-practical',
+    q: '筆電闔上 10 分鐘再打開，網頁顯示「已連線」，但收不到任何新訊息。為什麼？',
+    options: ['WebSocket 每 10 分鐘要重新登入', '連線早就斷了，但瀏覽器沒收到通知，readyState 還是 OPEN', '伺服器把訊息暫停了', '瀏覽器的快取沒有更新'],
+    answer: 1,
+    explain: '網路突然消失時，沒有人通知瀏覽器「連線結束了」，send() 也不會報錯。要用心跳：太久沒收到任何訊息，就當作斷線並重連。',
+  },
+  {
+    id: 'ws-2',
+    note: '/frontend/websocket-practical',
+    q: '登入過期時，為什麼要先接受 WebSocket 連線再用 4401 關閉，而不是直接回 HTTP 401？',
+    options: ['WebSocket 不允許回傳 401', '這樣比較省流量', '前端看不到連線階段的狀態碼，只會拿到 1006，分不出原因', '4401 會自動更新 token'],
+    answer: 2,
+    explain: '連線失敗時，瀏覽器只給 JS 代碼 1006。用自訂的關閉代碼，前端才知道是要請使用者登入，還是繼續重連。',
+  },
+  {
+    id: 'ws-3',
+    note: '/frontend/websocket-practical',
+    q: 'Node 的 ws 伺服器設了 maxPayload，但沒有寫 ws.on(\'error\')。有人送出一則超大的訊息，會發生什麼事？',
+    options: ['整個伺服器程序結束，所有人斷線', '只有那個人的連線被關閉', '訊息被自動截斷', '伺服器回傳 413'],
+    answer: 0,
+    explain: 'ws 會發出 error 事件，Node 裡沒有人處理的 error 事件會讓程序直接結束。每一條連線都要加上 error 的處理。',
+  },
+  {
+    id: 'ws-4',
+    note: '/frontend/websocket-practical',
+    q: '伺服器從一台變成兩台後，聊天室有些人看不到別人的訊息。怎麼解決？',
+    options: ['把 nginx 的逾時調長', '讓前端同時連兩台', '增加心跳的頻率', '用 Redis Pub/Sub 讓兩台互相轉送訊息'],
+    answer: 3,
+    explain: '每一台只認得連到自己的使用者。收到訊息先發布到 Redis，每一台都訂閱，再各自轉給自己的使用者。',
+  },
+  {
+    id: 'ws-5',
+    note: '/frontend/websocket-practical',
+    q: '伺服器每秒推 60 張畫面，某個使用者的網路很慢。最好的處理方式是？',
+    options: ['繼續 send()，瀏覽器會自己處理', '檢查 bufferedAmount，堆太多就跳過這一張', '把所有人的更新頻率降低', '把畫面存進資料庫讓他慢慢讀'],
+    answer: 1,
+    explain: 'send() 不會等對方收完，資料會堆在伺服器記憶體，測試時一個人一分鐘就 73 MB。畫面只有最新的有用，跳過舊的就好。',
+  },
 
   // ───────── IaaS / PaaS / SaaS ─────────
   {

@@ -823,6 +823,17 @@ export const glossary: GlossaryTerm[] = [
     related: ['sse'],
     link: '/frontend/realtime-sse-websocket-mqtt-grpc',
   },
+  {
+    id: 'heartbeat',
+    term: '心跳',
+    zh: 'Heartbeat',
+    group: '即時通訊',
+    what: '固定時間送一則小訊息，讓兩邊知道對方還在。太久沒收到就當作斷線。',
+    uses: ['發現網路突然消失的連線', '避免 nginx 因為太久沒資料而切斷連線'],
+    example: "setInterval(() => ws.send('{\"type\":\"ping\"}'), 30_000)",
+    related: ['websocket'],
+    link: '/frontend/websocket-practical',
+  },
   // ───────── 雲端服務 ─────────
   {
     id: 'iaas',
