@@ -1422,7 +1422,7 @@ export const glossary: GlossaryTerm[] = [
     uses: ['用頭盔瀏覽器開網址就能進 VR，不用安裝 App', '要在 HTTPS（安全環境）下才能用', '參考空間用 local-floor 才有地板高度'],
     example: "const session = await navigator.xr.requestSession('immersive-vr', {\n  optionalFeatures: ['local-floor', 'hand-tracking'],\n})",
     related: ['webcodecs', 'six-dof', 'secure-context'],
-    link: '/xr/vr-web-streaming',
+    link: '/xr/webxr-basics',
   },
   {
     id: 'webcodecs',
