@@ -3678,6 +3678,66 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '伺服器不認得 .wasm，就會用預設的類型回傳。瀏覽器只接受 application/wasm 才能一邊下載一邊編譯。',
   },
+  {
+    id: 'math3d-1',
+    note: '/wasm/3d-math',
+    q: '要判斷敵人是不是在玩家前方 60° 以內，最適合用什麼？',
+    options: [
+      '外積的長度',
+      '兩個方向（長度都是 1）的內積，和 cos 60° 比較',
+      '兩點的距離',
+      '四元數相加',
+    ],
+    answer: 1,
+    explain: '長度是 1 時，內積就等於夾角的 cos。外積是用來判斷左右和求法線的。',
+  },
+  {
+    id: 'math3d-2',
+    note: '/wasm/3d-math',
+    q: '想讓物件原地自轉，結果它繞著世界中心轉大圈。最可能的原因是？',
+    options: [
+      '旋轉角度用了弧度',
+      '矩陣相乘的順序反了，應該是 位移 × 旋轉',
+      '沒有做正規化',
+      '幀率太低',
+    ],
+    answer: 1,
+    explain: 'T × R 是先轉再移，物件在原地自轉；R × T 是先移過去再轉，就會繞著原點轉。',
+  },
+  {
+    id: 'math3d-3',
+    note: '/wasm/3d-math',
+    q: '從 Unity 拿到位置 (1, 2, 3)，要在 WebXR 顯示在對應的地方。應該用？',
+    options: ['(1, 2, 3)', '(-1, 2, 3)', '(1, 2, -3)', '(1, -2, 3)'],
+    answer: 2,
+    explain: 'Unity 是左手座標、+Z 朝前，WebXR 是右手座標、−Z 朝前。位置翻 z，四元數翻 x 和 y。',
+  },
+  {
+    id: 'math3d-4',
+    note: '/wasm/3d-math',
+    q: 'x += (target - x) * 0.1 每一幀執行一次。在 120 Hz 的裝置上會怎樣？',
+    options: [
+      '和 60 Hz 完全一樣',
+      '跟得比較緊，因為一秒執行的次數變多了',
+      '會越來越慢',
+      '會超過目標再彈回來',
+    ],
+    answer: 1,
+    explain: '改成 1 − exp(−k × dt)，把這一幀經過的時間算進去，不同幀率的手感才會一樣。',
+  },
+  {
+    id: 'math3d-5',
+    note: '/wasm/3d-math',
+    q: '用 slerp 轉向時，偶爾會繞遠路轉一大圈。少做了什麼？',
+    options: [
+      '沒有把角度換成弧度',
+      '沒有檢查內積是否為負；q 和 −q 是同一個旋轉，要走近的那一邊',
+      't 應該大於 1',
+      '四元數要先轉成矩陣',
+    ],
+    answer: 1,
+    explain: '內積小於 0 時把其中一個變號，就會走最短的路。',
+  },
 ]
 
 export const quizByNote = (path: string) => quiz.filter((q) => q.note === path)
