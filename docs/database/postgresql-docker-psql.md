@@ -118,7 +118,7 @@ psql -U app -d app -Atc "SELECT count(*) FROM notes"
 | `Connection refused` | 主機在，但那個 port 沒人聽 | 資料庫還沒起來、port 沒開、在容器裡寫了 `localhost` |
 | `password authentication failed for user "app"` | 密碼錯，**或帳號根本不存在** | 真正原因只寫在伺服器的 log，看 `docker compose logs db` |
 | `database "xxx" does not exist` | 帳密對了，資料庫名稱不對 | 沒寫 `-d` 時，預設會連和帳號同名的資料庫 |
-| `too many clients already` | 連線數用完（預設上限 100） | app 有沒有用連線池、有沒有忘記關連線 |
+| `too many clients already` | 連線數用完（預設上限 100） | app 有沒有用[連線池](/database/connection-pool)、有沒有忘記關連線 |
 
 ::: tip pg_isready 通過，不代表 app 連得進去
 `pg_isready` 只檢查伺服器有沒有在接受連線，**不會**驗證帳號、密碼、資料庫名稱。
