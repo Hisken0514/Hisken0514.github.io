@@ -1550,6 +1550,16 @@ export const glossary: GlossaryTerm[] = [
     link: '/database/connection-pool',
   },
   {
+    id: 'pg-trgm',
+    term: 'pg_trgm',
+    group: '資料庫',
+    what: 'PostgreSQL 的擴充套件，把文字切成三個字一組來建索引，讓「包含某段文字」的搜尋不用掃整張表。',
+    uses: ["加速 LIKE '%關鍵字%'", '找出拼錯但很像的英文字', '注意：關鍵字少於三個字就用不到，中文常常遇到'],
+    example: 'CREATE EXTENSION pg_trgm;\nCREATE INDEX ON docs USING gin (body gin_trgm_ops);',
+    related: ['postgresql'],
+    link: '/database/chinese-search',
+  },
+  {
     id: 'window-function',
     term: 'window function',
     match: ['window function', '視窗函式'],

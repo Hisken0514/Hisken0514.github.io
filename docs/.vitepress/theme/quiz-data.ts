@@ -4722,6 +4722,38 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'CPU 同時只能做兩件事，多出來的連線只是在資料庫裡排隊、互相搶鎖。測試時 95 條比 16 條還慢，平均等待從 2 ms 變成 19 ms。',
   },
+  {
+    id: 'zhsearch-1',
+    note: '/database/chinese-search',
+    q: '建好 pg_trgm 的 GIN 索引後，搜尋「連線池」很快，搜尋「快取」卻和沒有索引一樣慢。為什麼？',
+    options: ['「快取」出現太多次', 'pg_trgm 三個字一組，兩個字的關鍵字湊不出一組', '「快取」是資料庫的保留字', '索引還沒建完'],
+    answer: 1,
+    explain: 'pg_trgm 用三個連續的字當索引的單位，關鍵字少於三個字就用不到。中文的詞大多是兩個字，所以要改用兩個字一組的索引。測試時記得用兩個字的詞。',
+  },
+  {
+    id: 'zhsearch-2',
+    note: '/database/chinese-search',
+    q: '商品名稱和編號的搜尋，要求「畫面上看得到的字就一定要搜尋得到」。資料有 50 萬筆，哪種做法最適合？',
+    options: ['用 Intl.Segmenter 斷詞後存成 tsvector', '直接用 to_tsvector(\'simple\', 名稱)', '兩個字一組的 bigram 索引，再用 ILIKE 確認', '用 embedding 找意思相近的'],
+    answer: 2,
+    explain: '斷詞的結果會隨前後文改變，同樣的字可能切法不同，就會漏掉。bigram 不管詞的邊界，只要字連在一起就找得到。embedding 找的是意思，不適合編號和名稱。',
+  },
+  {
+    id: 'zhsearch-3',
+    note: '/database/chinese-search',
+    q: '用 bigram 索引查詢時，為什麼 @> 後面還要再加 ILIKE？',
+    options: ['讓不同大小寫的字也能找到', '為了讓索引生效', '避免 SQL injection', '兩個字的組合可能分散在文章各處，要確認真的連在一起'],
+    answer: 3,
+    explain: '索引只保證「資料、料庫、庫連、連線」這幾組都出現過，不保證它們相連。先用索引把範圍縮小，再用 ILIKE 逐筆確認，又快又準。',
+  },
+  {
+    id: 'zhsearch-4',
+    note: '/database/chinese-search',
+    q: '後台搜尋的資料表目前有 8,000 筆。最好的做法是？',
+    options: ['直接用 ILIKE，不建索引', '先架 Elasticsearch，以後才不用改', '建 bigram 索引', '改用 embedding'],
+    answer: 0,
+    explain: '測試時 20 萬筆整張表掃過一遍是 0.5 秒，8,000 筆感覺不出來。索引會讓寫入變慢，搜尋引擎還要同步資料，等真的變慢再做。',
+  },
   // ───────── VR 串流 ─────────
   {
     id: 'vr-1',

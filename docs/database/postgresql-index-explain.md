@@ -188,6 +188,8 @@ CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE INDEX ON events USING gin (email gin_trgm_ops);
 ```
 
+關鍵字少於三個字時用不到這個索引，中文的詞大多是兩個字，做法見[中文搜尋](/database/chinese-search)。
+
 > 建完函式索引要跑一次 `ANALYZE`，規劃器才有「`lower(email)` 的分布」可以參考。實測同一句查詢，跑之前估 5000 筆，跑之後估 1 筆。
 
 ## 六、在正式環境建索引

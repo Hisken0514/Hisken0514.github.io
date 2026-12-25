@@ -145,7 +145,7 @@ from chunks order by embedding <=> $1 limit 5;
 
 - 資料先全部匯入，**最後才建 HNSW 索引**，會快很多
 - `vector` 的索引最多 2000 維，更大的改用 `halfvec`（最多 4000 維）
-- 中文的全文檢索要另外裝 `pg_trgm`、`pgroonga` 或中文分詞，內建的 `to_tsvector` 不會切中文
+- 內建的 `to_tsvector` 不會切中文，`pg_trgm` 對兩個字的詞沒有作用，做法見 [PostgreSQL 的中文搜尋](/database/chinese-search)
 
 ### 索引是「大概最像」，不是「一定最像」
 
