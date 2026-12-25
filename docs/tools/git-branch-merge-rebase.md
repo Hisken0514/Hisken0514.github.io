@@ -16,6 +16,8 @@ decide:
 
 # Git 分支、合併與 rebase
 
+> 改錯了要怎麼救，見 [Git 還原與救援](/tools/git-undo-recover)。
+
 ## 一、先懂一件事：分支只是一張便利貼
 
 每個 commit 是一份完整的快照，記著自己的**上一個 commit** 是誰。分支只是貼在某個 commit 上的名字，新增 commit 時會自動往前移。
@@ -231,4 +233,4 @@ git config --global fetch.prune true               # 清掉遠端已刪除的分
 ## 參考資料
 
 - 本機說明：`git help rebase`、`git help push`（Git 2.43）
-- [GitHub Actions：從推程式到自動部署](/devops/github-actions)
+- [Git 還原與救援](/tools/git-undo-recover)

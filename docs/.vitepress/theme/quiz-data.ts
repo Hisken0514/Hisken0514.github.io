@@ -858,6 +858,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'main 上只有一個新的 commit，分支原本的 commit 並不在 main 的歷史裡，所以 Git 認為還沒合併。',
   },
+  {
+    id: 'gitundo-1',
+    note: '/tools/git-undo-recover',
+    q: '不小心執行了 git reset --hard HEAD~3，三個已經 commit、還沒推的 commit 不見了。怎麼辦？',
+    options: [
+      '沒救了，重寫',
+      '用 git reflog 找到原本的編號，再 git reset --hard 回去',
+      'git pull 就會回來',
+      'git clean -fd',
+    ],
+    answer: 1,
+    explain: 'commit 還在，只是沒有分支指著它。reflog 記著分支移動的紀錄，預設至少保留 30 天。',
+  },
+  {
+    id: 'gitundo-2',
+    note: '/tools/git-undo-recover',
+    q: '有問題的 commit 已經推到 main，同事也拉下去了。要怎麼退回？',
+    options: [
+      'git reset --hard 之後 force push',
+      'git revert 那個 commit，再正常 push',
+      '在 GitHub 網頁上刪掉 commit',
+      '請大家都不要 pull',
+    ],
+    answer: 1,
+    explain: 'revert 是往前加一個相反的 commit，不改變歷史。reset 之後強制推送，會讓同事的紀錄和遠端對不起來。',
+  },
+  {
+    id: 'gitundo-3',
+    note: '/tools/git-undo-recover',
+    q: '含有 API 金鑰的 .env 被推上了公開的 repo。第一件事做什麼？',
+    options: [
+      '用 git filter-repo 改寫歷史',
+      '刪掉 repo 重建',
+      '到服務那邊把金鑰作廢，換一把新的',
+      '把 .env 加進 .gitignore',
+    ],
+    answer: 2,
+    explain: '推上去的那一刻就可能被自動掃描的程式拿走了。先讓那把金鑰失效，再慢慢處理 Git。',
+  },
+  {
+    id: 'gitundo-4',
+    note: '/tools/git-undo-recover',
+    q: '把 .env 加進 .gitignore 之後，修改它還是會出現在 git status。為什麼？',
+    options: [
+      '.gitignore 要重新開機才生效',
+      '檔案已經被追蹤，.gitignore 只對沒追蹤的檔案有用，要 git rm --cached',
+      '檔名開頭有點的檔案不能忽略',
+      '要寫成 *.env',
+    ],
+    answer: 1,
+    explain: 'git rm --cached 只會從 Git 移除，本機的檔案還在。',
+  },
+  {
+    id: 'gitundo-5',
+    note: '/tools/git-undo-recover',
+    q: '下面哪一種修改，Git 完全救不回來？',
+    options: [
+      '已經 commit，但分支被刪掉',
+      'git add 過，然後 reset --hard',
+      '只在編輯器裡改過，沒有 add，就執行了 git restore',
+      '被 commit --amend 蓋掉的 commit',
+    ],
+    answer: 2,
+    explain: 'Git 從來沒看過這份內容，沒有任何紀錄。只能看編輯器有沒有自己的歷史紀錄。',
+  },
 
   // ───────── nginx ─────────
   {
