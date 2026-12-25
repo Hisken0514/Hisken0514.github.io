@@ -263,6 +263,7 @@ CMD ["uv", "run", "--no-sync", "fastapi", "run", "main.py", "--port", "8000", "-
 - 放在 nginx 後面，要產生正確的 `https` 網址，加上 `--forwarded-allow-ips` 指定 nginx 的 IP
 - 掛在子路徑（`https://example.com/api/`）時加 `--root-path /api`，`/docs` 才會正常
 - 正式環境不想公開文件：`FastAPI(docs_url=None, redoc_url=None, openapi_url=None)`
+- 前端可以從 `/openapi.json` 產生 TypeScript 型別，見[從 OpenAPI 產生型別](/frontend/openapi-types)
 
 完整的 Dockerfile 見 [Python 專案環境](/languages/python/project-uv)。
 

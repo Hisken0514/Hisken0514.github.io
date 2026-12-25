@@ -725,6 +725,16 @@ export const glossary: GlossaryTerm[] = [
     link: '/tools/lint-format',
   },
   {
+    id: 'openapi',
+    term: 'OpenAPI',
+    match: ['OpenAPI'],
+    group: '工具',
+    what: '用 JSON 或 YAML 描述 HTTP API 的標準格式：有哪些網址、參數、回傳什麼。以前叫 Swagger。',
+    uses: ['自動產生 API 文件頁面', '產生前端的 TypeScript 型別', '匯入 Postman 等測試工具'],
+    example: 'npx openapi-typescript@7 openapi.json -o schema.d.ts',
+    link: '/frontend/openapi-types',
+  },
+  {
     id: 'github-actions',
     term: 'GitHub Actions',
     group: '工具',

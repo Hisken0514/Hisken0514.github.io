@@ -1356,6 +1356,38 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'send() 不會等對方收完，資料會堆在伺服器記憶體，測試時一個人一分鐘就 73 MB。畫面只有最新的有用，跳過舊的就好。',
   },
+  {
+    id: 'oas-1',
+    note: '/frontend/openapi-types',
+    q: 'ASP.NET Core 的 API 用 openapi-typescript 產生型別後，所有 int 都變成 number | string。該怎麼處理？',
+    options: ['前端每個地方都用 as number 轉型', '後端設定 NumberHandling = JsonNumberHandling.Strict，再重新產生', '改用 long', '手動修改產生出來的檔案'],
+    answer: 1,
+    explain: 'ASP.NET Core 預設也接受用字串寫的數字，文件就老實地寫成兩種。改成 Strict 之後就只有 number。產生的檔案不要手動改，下次產生就會被蓋掉。',
+  },
+  {
+    id: 'oas-2',
+    note: '/frontend/openapi-types',
+    q: '用產生的型別呼叫 API，created_at 的型別是 string。執行時伺服器回了一個數字，會發生什麼事？',
+    options: ['TypeScript 會在執行時丟出錯誤', 'openapi-fetch 會自動轉成字串', '沒有任何檢查，程式拿到數字，用到時才可能出錯', '請求會被瀏覽器擋下'],
+    answer: 2,
+    explain: '型別只存在於編譯的時候。重要的資料或外部的 API，要再用 Zod 在執行時檢查一次。',
+  },
+  {
+    id: 'oas-3',
+    note: '/frontend/openapi-types',
+    q: 'openapi-fetch 的回傳有 data、error、response。為什麼建議用 if (!data) 判斷失敗，而不是 if (error)？',
+    options: ['文件沒有寫錯誤內容的格式時，error 可能是 undefined', 'error 永遠是空的', 'data 的速度比較快', 'if (error) 是語法錯誤'],
+    answer: 0,
+    explain: '後端只寫了「404 找不到」而沒有描述內容時，失敗了也不一定有 error。檢查 data 有沒有值，再看 response.status 決定怎麼處理。',
+  },
+  {
+    id: 'oas-4',
+    note: '/frontend/openapi-types',
+    q: '後端想把欄位 customer 改名成 customer_name。最安全的順序是？',
+    options: ['前後端同一時間一起部署', '先改前端，再改後端', '直接改後端，前端看到錯誤再改', '先同時提供兩個欄位，前端全部換掉之後，再刪掉舊的'],
+    answer: 3,
+    explain: '使用者的瀏覽器可能還開著舊的網頁，所以就算同時部署，也有一段時間新舊並存。先加、再換、最後才刪，每一步都能正常運作。',
+  },
 
   // ───────── IaaS / PaaS / SaaS ─────────
   {
