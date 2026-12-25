@@ -241,4 +241,5 @@ if (import.meta.env.DEV) {
 
 - 範例用 iwer 2.10、three.js 0.188、Chromium 159 測試；瀏覽器支援：MDN browser-compat-data 8.1.14
 - [Quest 瀏覽器的 WebXR 地雷](/pitfalls/webxr-quest-browser)
+- [Three.js 實務](/wasm/threejs)（材質變黑、draw call、釋放記憶體）
 - [VR 網頁串流開發筆記](/xr/vr-web-streaming)

@@ -261,4 +261,5 @@ canvas.addEventListener('webglcontextrestored', () => {
 
 - 瀏覽器支援：MDN browser-compat-data 8.1.14
 - [3D 數學：向量、矩陣、四元數](/wasm/3d-math)
+- [Three.js 實務](/wasm/threejs)（光、記憶體、點選）
 - [Rust + WASM 3D 場景檢視器的設計原理](/wasm/rust-wasm-3d-viewer)

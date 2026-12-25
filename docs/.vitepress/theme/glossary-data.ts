@@ -1718,6 +1718,17 @@ export const glossary: GlossaryTerm[] = [
     link: '/wasm/onnxruntime-web',
   },
   {
+    id: 'threejs',
+    term: 'three.js',
+    match: ['three.js', 'Three.js'],
+    group: 'WASM 與 3D',
+    what: '最常用的 JavaScript 3D 函式庫，把 WebGL 的細節包成場景、相機、材質、燈光，也有載入模型和 VR 的功能。',
+    uses: ['網頁上的 3D 模型展示', 'WebXR 的 VR 網頁', '資料視覺化、小遊戲'],
+    example: "import * as THREE from 'three'\nconst scene = new THREE.Scene()",
+    related: ['webgl', 'webxr', 'shader'],
+    link: '/wasm/threejs',
+  },
+  {
     id: 'raycasting',
     term: '射線碰撞',
     zh: 'Raycasting',
