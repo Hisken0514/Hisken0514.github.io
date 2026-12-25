@@ -346,7 +346,7 @@ FROM orders;   -- 第一列沒有前一列，diff 是 NULL
 - [ ] `LEFT JOIN` 的右表條件寫在 `ON`，不是 `WHERE`？
 - [ ] 用了 `NOT IN (SELECT …)`？改成 `NOT EXISTS`
 - [ ] `<>` 有沒有漏掉 `NULL` 的列？
-- [ ] 有 `LIMIT` 就要有 `ORDER BY`，不然每次拿到的列可能不同
+- [ ] 有 `LIMIT` 就要有 `ORDER BY`，不然每次拿到的列可能不同（分頁還有其他陷阱，見[分頁](/database/pagination)）
 
 ## 參考資料
 

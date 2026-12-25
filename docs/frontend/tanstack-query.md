@@ -222,7 +222,7 @@ const toggle = useMutation({
 | `select: (data) => data.length` | 只取一部分，其他欄位變了不會重新渲染 |
 | `refetchInterval: 5000` | 每 5 秒抓一次 |
 | `retry: false` | 不要重試（例如 404 重試也沒用） |
-| `useInfiniteQuery` | 無限捲動 |
+| `useInfiniteQuery` | 無限捲動（後端怎麼寫見[分頁](/database/pagination)） |
 
 `isPending` 和 `isFetching` 的差別：
 

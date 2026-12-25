@@ -1516,6 +1516,18 @@ export const glossary: GlossaryTerm[] = [
     link: '/database/job-queue',
   },
   {
+    id: 'cursor-pagination',
+    term: '游標分頁',
+    match: ['游標分頁', 'keyset pagination'],
+    full: 'Cursor / Keyset Pagination',
+    group: '資料庫',
+    what: '記住上一頁最後一筆的位置，下一頁從那裡接著讀，而不是跳過前 N 筆。翻到多後面都一樣快，資料有新增或刪除也不會重複、漏掉。',
+    uses: ['無限捲動、載入更多', '對外的列表 API', '分批匯出整張表'],
+    example: 'SELECT id, title FROM posts\nWHERE (created_at, id) < ($1, $2)\nORDER BY created_at DESC, id DESC LIMIT 20;',
+    related: ['tanstack-query'],
+    link: '/database/pagination',
+  },
+  {
     id: 'window-function',
     term: 'window function',
     match: ['window function', '視窗函式'],
