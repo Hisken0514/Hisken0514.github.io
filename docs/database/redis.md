@@ -233,6 +233,8 @@ async function updateProduct(id: string, data: unknown) {
 | **快取穿透** | 一直查不存在的資料，每次都打到資料庫 | 不存在也快取一個空值（短 TTL） |
 | **快取擊穿** | 熱門 key 過期的瞬間，大量請求同時打到資料庫 | 用鎖讓只有一個請求去重建 |
 | **快取雪崩** | 大量 key 同時過期 | TTL 加上隨機秒數，錯開過期時間 |
+
+更新的順序、程式怎麼寫、Redis 掛掉時怎麼辦，見[快取策略](/database/caching)。
 :::
 
 ### 2. 存 Session

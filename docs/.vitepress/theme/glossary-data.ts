@@ -1704,6 +1704,17 @@ export const glossary: GlossaryTerm[] = [
     link: '/database/chinese-search',
   },
   {
+    id: 'cache-stampede',
+    term: '快取擊穿',
+    match: ['快取擊穿', 'cache stampede'],
+    full: 'Cache Stampede',
+    group: '資料庫',
+    what: '熱門的快取過期的瞬間，大量請求同時發現沒有快取，一起去查資料庫，資料庫可能因此被拖垮。',
+    uses: ['防禦：同一個 key 共用一次查詢', '防禦：先回舊的資料，背景更新'],
+    related: ['redis'],
+    link: '/database/caching',
+  },
+  {
     id: 'window-function',
     term: 'window function',
     match: ['window function', '視窗函式'],
