@@ -566,6 +566,16 @@ export const glossary: GlossaryTerm[] = [
     link: '/tools/npm-pnpm',
   },
   {
+    id: 'curl',
+    term: 'curl',
+    group: '工具',
+    what: '在終端機送出 HTTP 請求的指令，幾乎每台電腦和伺服器都有。用來測 API、看標頭、檢查網站有沒有活著。',
+    uses: ['不受 CORS 和快取影響，可以分出是後端還是瀏覽器的問題', '腳本和 CI 裡檢查部署有沒有成功'],
+    example: "curl --json '{\"name\":\"小明\"}' https://api.example.com/users",
+    related: ['cors'],
+    link: '/tools/curl',
+  },
+  {
     id: 'github-actions',
     term: 'GitHub Actions',
     group: '工具',

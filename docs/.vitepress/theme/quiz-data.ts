@@ -983,6 +983,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '等於讓別人先踩到。pnpm 的 minimumReleaseAge 預設就是 1440 分鐘，npm 要自己設定 min-release-age。',
   },
+  {
+    id: 'curl-1',
+    note: '/tools/curl',
+    q: '排程腳本用 curl -s 呼叫 API，API 回了 500，腳本卻當成成功繼續執行。怎麼修？',
+    options: [
+      '加上 -L',
+      '加上 --fail-with-body，4xx / 5xx 時 exit code 就不是 0',
+      '改用 -I',
+      '加上 -k',
+    ],
+    answer: 1,
+    explain: 'curl 只要有收到回應就是 exit 0。-f 也會失敗，但不印回應內容；--fail-with-body 兩個都有。',
+  },
+  {
+    id: 'curl-2',
+    note: '/tools/curl',
+    q: '用 curl -d \'{"name":"小明"}\' 送資料，後端說沒有收到 JSON。為什麼？',
+    options: [
+      '-d 的 Content-Type 是 application/x-www-form-urlencoded，要改用 --json',
+      'curl 不支援中文',
+      '忘了加 -X POST',
+      'JSON 要先壓縮',
+    ],
+    answer: 0,
+    explain: '內容雖然是 JSON，標頭卻說是表單。--json 會同時設好 Content-Type 和 Accept。有資料時本來就會用 POST。',
+  },
+  {
+    id: 'curl-3',
+    note: '/tools/curl',
+    q: 'DNS 還指著舊主機，想測試新主機的 HTTPS 是否正常。最準確的做法是？',
+    options: [
+      'curl -k https://新IP/',
+      "curl -H 'Host: app.example.com' https://新IP/",
+      'curl --resolve app.example.com:443:新IP https://app.example.com/',
+      '先把 DNS 切過去再測',
+    ],
+    answer: 2,
+    explain: 'TLS 要用網域名稱選憑證，發生在送出 Host 標頭之前。--resolve 只改變連到哪個 IP，其他都和真的一樣。',
+  },
+  {
+    id: 'curl-4',
+    note: '/tools/curl',
+    q: 'curl -w 印出：TLS 0.05s、首位元組 2.80s、全部 2.82s。慢在哪裡？',
+    options: [
+      'DNS 查詢',
+      '下載內容',
+      '後端處理，例如資料庫查詢',
+      'TLS 交握',
+    ],
+    answer: 2,
+    explain: '數字是累計的。連線 0.05 秒就好了，之後等了 2.75 秒才收到第一個位元組，這段時間是後端在處理。',
+  },
+  {
+    id: 'curl-5',
+    note: '/tools/curl',
+    q: '從瀏覽器用 Copy as cURL 複製的指令，貼給同事之前要先做什麼？',
+    options: [
+      '加上 --max-time',
+      '刪掉 Cookie 和 Authorization，不然對方可以直接用你的身分',
+      '改成 http',
+      '什麼都不用做',
+    ],
+    answer: 1,
+    explain: '複製出來的內容包含你的登入狀態，等於把帳號借給看到的人。',
+  },
 
   // ───────── nginx ─────────
   {
