@@ -259,7 +259,7 @@ export function useSSE<T>(url: string) {
 
 ### 連線共用（連接池）
 
-多個功能共用同一條 SSE 連線，不要每個功能各開一條。瀏覽器對同一網域的 HTTP/1.1 連線數有限制（常見是 6 條，所有分頁一起算），用完之後連一般的 API 都會卡住；伺服器開 HTTP/2 就沒有這個問題。每條連線也都佔伺服器資源。
+多個功能共用同一條 SSE 連線，不要每個功能各開一條。瀏覽器對同一網域的 HTTP/1.1 連線數有限制（常見是 6 條，所有分頁一起算），用完之後連一般的 API 都會卡住；伺服器開 HTTP/2 就沒有這個問題（怎麼開見 [HTTP/2 與 HTTP/3](/devops/http2-http3)）。每條連線也都佔伺服器資源。
 
 ```tsx
 const SSEContext = createContext<ReturnType<typeof useSSE> | null>(null)

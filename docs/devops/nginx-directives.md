@@ -96,7 +96,7 @@ http {                         # 所有 HTTP 相關設定
 | | `listen 443 ssl;` | 聽 443 並啟用 TLS |
 | | `listen 443 ssl default_server;` | 對不到網域時由這個區塊接手 |
 | | `listen [::]:443 ssl;` | IPv6 |
-| `http2` | `http2 on;` | 啟用 HTTP/2（1.25.1 以後的寫法，舊版寫在 `listen 443 ssl http2`） |
+| `http2` | `http2 on;` | 啟用 [HTTP/2](/devops/http2-http3)（1.25.1 以後的寫法，舊版寫在 `listen 443 ssl http2`） |
 | `server_name` | `server_name app.example.com;` | 負責哪個網域 |
 | | `server_name *.example.com;` | 萬用子網域 |
 | | `server_name _;` | 慣用寫法，代表「不會對到任何真實網域」，常配 `default_server` |
