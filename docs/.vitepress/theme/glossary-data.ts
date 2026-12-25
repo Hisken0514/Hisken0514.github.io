@@ -1336,6 +1336,16 @@ export const glossary: GlossaryTerm[] = [
     link: '/languages/rust/ownership',
   },
   {
+    id: 'tokio',
+    term: 'Tokio',
+    group: '程式語言',
+    what: 'Rust 最常用的非同步執行環境。Rust 語言只定義了 async / await 的寫法，實際排程、計時、網路讀寫由它負責。',
+    uses: ['寫 API 伺服器（搭配 axum）', '同時處理大量連線', '計時、逾時、訊息佇列'],
+    example: '#[tokio::main]\nasync fn main() {\n    let (a, b) = tokio::join!(load_a(), load_b());\n}',
+    related: ['ownership', 'event-loop'],
+    link: '/languages/rust/async-tokio',
+  },
+  {
     id: 'gil',
     term: 'GIL',
     full: 'Global Interpreter Lock',
