@@ -282,5 +282,6 @@ docker run --rm -it --network container:myapp-api-1 nicolaka/netshoot
 
 - [Docker：Bridge network driver](https://docs.docker.com/engine/network/drivers/bridge/)
 - [Docker：Port publishing and mapping](https://docs.docker.com/engine/network/port-publishing/)
+- [網路基礎：IP、網段、port，以及連不到時是哪一層的問題](/devops/network-basics)
 - [Docker Compose 部署流程](/devops/docker-compose-deploy)
 - [nginx 設定檔指令速查](/devops/nginx-directives)

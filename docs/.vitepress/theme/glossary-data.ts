@@ -1159,8 +1159,8 @@ export const glossary: GlossaryTerm[] = [
     what: '一段連續的 IP 位址，用「起點 / 固定的位數」表示。斜線後面的數字越大，範圍越小。',
     uses: ['防火牆規則：只允許某個網段連進來', 'Docker 每個網路會占用一段，不能和公司內網重疊'],
     example: '10.201.0.0/16  → 10.201.0.0 ～ 10.201.255.255（65536 個）\n10.201.5.0/24  → 10.201.5.0 ～ 10.201.5.255（256 個）\n10.201.5.7/32  → 只有這一個',
-    related: ['docker-compose', 'reverse-proxy'],
-    link: '/devops/docker-networking',
+    related: ['nat', 'docker-compose'],
+    link: '/devops/network-basics',
   },
   {
     id: 'exit-code',
@@ -1225,6 +1225,16 @@ export const glossary: GlossaryTerm[] = [
     example: 'histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))',
     related: ['stdout', 'request-id'],
     link: '/devops/monitoring',
+  },
+  {
+    id: 'nat',
+    term: 'NAT',
+    full: 'Network Address Translation',
+    group: '部署與維運',
+    what: '路由器把裡面很多台裝置的私有 IP，換成同一個公開 IP 再送出去。所以外面看到整間公司都是同一個 IP，也不能直接連到裡面的電腦。',
+    uses: ['理解為什麼依 IP 限流會誤擋整間公司', '家裡的伺服器要讓外面連，得在路由器設定轉發'],
+    related: ['cidr'],
+    link: '/devops/network-basics',
   },
   {
     id: 'sso',
