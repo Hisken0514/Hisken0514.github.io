@@ -2659,6 +2659,66 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '回傳 Task，呼叫的人才能 await 它、接住例外。async void 只留給 UI 框架的事件處理。',
   },
+  {
+    id: 'aspnet-1',
+    note: '/languages/csharp/aspnet-core',
+    q: '輸入的型別寫了 [Required]，也呼叫了 AddValidation()，但空的資料還是通過了，沒有任何警告。最可能的原因是？',
+    options: [
+      '[Required] 只能用在資料庫',
+      '那個 record 沒有寫 public',
+      '要另外安裝 FluentValidation',
+      '只有 GET 會檢查',
+    ],
+    answer: 1,
+    explain: '不是 public 的型別會被直接略過。寫完 API 記得送一次錯的資料，確認真的回 400。',
+  },
+  {
+    id: 'aspnet-2',
+    note: '/languages/csharp/aspnet-core',
+    q: 'Singleton 服務的建構式要求了 DbContext（Scoped）。在開發環境啟動就失敗，正式環境卻能啟動。正式環境真的沒問題嗎？',
+    options: [
+      '沒問題，正式環境會自動修正',
+      '有問題，同一個 DbContext 會被所有請求共用，只是正式環境預設不檢查',
+      '只是比較慢',
+      '只有第一個請求會失敗',
+    ],
+    answer: 1,
+    explain: '用 UseDefaultServiceProvider 開啟 ValidateScopes 和 ValidateOnBuild，讓兩邊行為一致；需要用到 Scoped 時，用 IServiceScopeFactory 自己開範圍。',
+  },
+  {
+    id: 'aspnet-3',
+    note: '/languages/csharp/aspnet-core',
+    q: '前端的 API 請求顯示 CORS 錯誤，後端 log 卻只有 401。middleware 的順序哪裡可能錯了？',
+    options: [
+      'UseStaticFiles 放太前面',
+      'UseCors 放在 UseAuthentication、UseAuthorization 之後，預檢請求被擋掉了',
+      '沒有加 UseHttpsRedirection',
+      'UseExceptionHandler 放太前面',
+    ],
+    answer: 1,
+    explain: '預檢的 OPTIONS 請求不會帶 token。UseCors 一定要在驗證之前。',
+  },
+  {
+    id: 'aspnet-4',
+    note: '/languages/csharp/aspnet-core',
+    q: '網站每隔一陣子就整個停掉，log 最後是 BackgroundService failed。為什麼一個背景工作會影響整個網站？',
+    options: [
+      '背景工作用完了所有記憶體',
+      '背景工作丟出沒接住的例外時，預設會停止整個程式',
+      '背景工作和網站共用同一個 port',
+      'Docker 的限制',
+    ],
+    answer: 1,
+    explain: '預設行為是 StopHost。在迴圈裡用 try / catch 接住，記錄下來，等下一次再試。',
+  },
+  {
+    id: 'aspnet-5',
+    note: '/languages/csharp/aspnet-core',
+    q: '要用環境變數覆蓋 appsettings.json 裡 Mail 底下的 Port，變數名稱是？',
+    options: ['Mail.Port', 'MAIL_PORT', 'Mail__Port', 'Mail/Port'],
+    answer: 2,
+    explain: '兩個底線代表一層。只寫一個底線的話，框架會當成另一個名字，不會有錯誤訊息。',
+  },
 
   // ───────── Redis ─────────
   {
