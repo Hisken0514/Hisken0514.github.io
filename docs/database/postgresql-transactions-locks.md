@@ -281,6 +281,8 @@ SELECT pg_terminate_backend(12345);   -- 不行再切斷連線
 
 `state` 是 `idle in transaction` 而且 `tx_age` 很久的，通常就是兇手。
 
+哪些 `ALTER TABLE` 是瞬間完成、哪些會重寫整張表，大表要怎麼拆步驟改，見[不停機改資料表](/database/online-schema-change)。
+
 ## 八、檢查清單
 
 - [ ] 有「先讀、再算、再寫」嗎？能不能改成一句 `UPDATE`？

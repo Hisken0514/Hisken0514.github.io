@@ -147,4 +147,5 @@ steps:
 
 - [EF Core：Managing Migrations](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/managing)
 - [SQL Server：ALTER TABLE（不能修改的欄位）](https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql?view=sql-server-ver17)
+- [不停機改資料表](/database/online-schema-change)（正式環境的大表怎麼改型別）
 - [PostgreSQL 交易與鎖](/database/postgresql-transactions-locks)（正式環境跑 `ALTER TABLE` 前先設 `lock_timeout`）

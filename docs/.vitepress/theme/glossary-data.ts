@@ -1403,6 +1403,17 @@ export const glossary: GlossaryTerm[] = [
     link: '/database/postgresql-backup-restore',
   },
   {
+    id: 'migration',
+    term: 'migration',
+    zh: '資料庫遷移',
+    group: '資料庫',
+    what: '把資料表結構的修改寫成一個個有順序的檔案，跟程式碼一起進版本控制，每個環境照順序執行，最後得到一樣的結構。',
+    uses: ['新增欄位、索引、資料表', '讓開發、測試、正式環境的結構一致', '大表要拆成幾步，避免上線時卡住'],
+    example: 'dotnet ef migrations add AddOrderNote\ndotnet ef migrations script   # 先看會執行什麼 SQL',
+    related: ['postgresql', 'deadlock'],
+    link: '/database/online-schema-change',
+  },
+  {
     id: 'window-function',
     term: 'window function',
     match: ['window function', '視窗函式'],
