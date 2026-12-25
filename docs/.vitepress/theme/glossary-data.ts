@@ -1206,6 +1206,17 @@ export const glossary: GlossaryTerm[] = [
     related: ['typescript'],
     link: '/languages/typescript/practical',
   },
+  {
+    id: 'closure',
+    term: '閉包',
+    full: 'Closure',
+    group: '程式語言',
+    what: '函式會記住它被建立時看得到的變數，就算外層的函式已經執行完了。記住的是變數本身，不是當時的值。',
+    uses: ['做出外面碰不到的私有變數', 'React 的 effect 讀到舊的 state，就是閉包造成的'],
+    example: 'function createCounter() {\n  let n = 0\n  return () => ++n\n}',
+    related: ['typescript'],
+    link: '/languages/javascript/core-concepts',
+  },
   // ───────── 資料庫 ─────────
   {
     id: 'postgresql',

@@ -2479,6 +2479,66 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: '初始值推論不出之後的型別，要用泛型明確寫出 User | null。',
   },
+  {
+    id: 'jscore-1',
+    note: '/languages/javascript/core-concepts',
+    q: 'const copy = { ...user }，接著 copy.addr.city = "高雄"。user 會怎樣？',
+    options: [
+      '不受影響，已經複製過了',
+      'user.addr.city 也變成高雄，因為展開只複製第一層',
+      '丟出錯誤',
+      'user.addr 會變成 undefined',
+    ],
+    answer: 1,
+    explain: '裡面的 addr 還是同一個物件。要改深層的欄位就一層一層展開，或用 structuredClone 整個複製。',
+  },
+  {
+    id: 'jscore-2',
+    note: '/languages/javascript/core-concepts',
+    q: '使用者把數量填成 0，畫面卻顯示預設值 10。程式最可能怎麼寫？',
+    options: ['qty ?? 10', 'qty || 10', 'qty === undefined ? 10 : qty', 'Number(qty)'],
+    answer: 1,
+    explain: '|| 會把 0、空字串都當成沒有值。?? 只有在 null 或 undefined 時才用預設值。',
+  },
+  {
+    id: 'jscore-3',
+    note: '/languages/javascript/core-concepts',
+    q: 'button.addEventListener("click", cart.add) 執行時出現 Cannot read properties of undefined。為什麼？',
+    options: [
+      'cart 還沒建立',
+      '方法被單獨拿出去呼叫，this 不再是 cart',
+      'addEventListener 不能傳類別的方法',
+      'add 要寫成 async',
+    ],
+    answer: 1,
+    explain: 'this 看的是「怎麼呼叫」。包一層 () => cart.add(…)，點前面就又是 cart 了。',
+  },
+  {
+    id: 'jscore-4',
+    note: '/languages/javascript/core-concepts',
+    q: '在 React 裡 const sorted = items.sort(…)，排序後畫面有時候怪怪的。原因是？',
+    options: [
+      'sort 是非同步的',
+      'sort 會直接改掉原本的 items（state），要用 toSorted',
+      'React 不能顯示排序過的陣列',
+      'sort 只能排數字',
+    ],
+    answer: 1,
+    explain: 'state 被直接修改，而且參照沒變，React 判斷不出有沒有更新。toSorted、toReversed、toSpliced 會回傳新的陣列。',
+  },
+  {
+    id: 'jscore-5',
+    note: '/languages/javascript/core-concepts',
+    q: 'if (list) { … } 用來判斷「陣列有沒有資料」。list 是空陣列時會怎樣？',
+    options: [
+      '不會進去，空陣列是假值',
+      '會進去，空陣列是真值，要改用 list.length > 0',
+      '丟出錯誤',
+      '看瀏覽器而定',
+    ],
+    answer: 1,
+    explain: '假值只有 false、0、0n、空字串、null、undefined、NaN。空陣列和空物件都是真值。',
+  },
 
   // ───────── Redis ─────────
   {
