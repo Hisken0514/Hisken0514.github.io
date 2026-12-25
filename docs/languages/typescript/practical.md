@@ -78,7 +78,7 @@ function Form() {
     console.log(e.target.value)
   }
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
   }
 
@@ -97,6 +97,7 @@ function Form() {
 
 ::: tip 不知道事件型別怎麼寫
 直接寫成行內函式 `onChange={(e) => ...}`，把滑鼠移到 `e` 上，編輯器會顯示型別，再複製出來。
+舊文章常見的 `React.FormEvent` 已經標示為棄用，表單送出改用 `React.SubmitEvent`。
 :::
 
 ### Hooks
@@ -173,7 +174,7 @@ import { z } from 'zod'
 const UserSchema = z.object({
   id: z.number(),
   name: z.string(),
-  email: z.string().email(),
+  email: z.email(),                 // Zod 3 的寫法是 z.string().email()
   role: z.enum(['admin', 'editor', 'viewer']),
 })
 
@@ -254,8 +255,10 @@ function label(s: Status) {
 ```ts
 const list = [1, null, 2, undefined, 3]
 
-const nums = list.filter((x): x is number => x != null)   // number[]
+const nums = list.filter((x) => x != null)   // number[]
 ```
+
+TypeScript 5.5 起會自動推論。更舊的版本要自己寫明：`list.filter((x): x is number => x != null)`。
 
 ### 表單狀態
 
@@ -342,8 +345,8 @@ declare module 'some-old-lib'
     "noUnusedParameters": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "baseUrl": ".",
-    "paths": { "@/*": ["src/*"] }
+    "types": ["vite/client"],
+    "paths": { "@/*": ["./src/*"] }
   },
   "include": ["src"]
 }
@@ -351,14 +354,26 @@ declare module 'some-old-lib'
 
 | 設定 | 作用 |
 |---|---|
-| `strict` | 開啟所有嚴格檢查（**新專案一定要開**） |
+| `strict` | 開啟所有嚴格檢查。TypeScript 6 起預設就是開的，寫出來比較清楚 |
 | `noUncheckedIndexedAccess` | `arr[0]` 的型別會帶上 `undefined`，避免取到不存在的元素 |
 | `target` | 編譯成哪個版本的 JavaScript |
 | `module` / `moduleResolution` | 模組系統；用 Vite 等打包工具時用 `bundler` |
 | `jsx` | React 17+ 用 `react-jsx` |
 | `noEmit` | 只檢查不輸出（交給 Vite / esbuild 編譯時用） |
 | `skipLibCheck` | 不檢查 `node_modules` 裡的型別，加快速度 |
+| `types` | 要載入哪些全域型別。用到 Node.js 的 `process` 就加 `"node"` |
 | `paths` | 路徑別名，`import x from '@/utils'`（打包工具也要設定） |
+
+::: warning 從舊專案升級到 TypeScript 6、7
+這些設定的行為變了，照舊文章設定會出錯：
+
+| 舊的設定 | 現在 |
+|---|---|
+| `"baseUrl": "."` | 7 已移除，出現 `TS5102`。刪掉它，`paths` 的值改成 `./` 開頭 |
+| `"moduleResolution": "node"` | 7 已移除，改用 `bundler` 或 `nodenext` |
+| `"target": "ES5"` | 7 已移除 |
+| 沒寫 `types` | 以前會自動載入全部的 `@types/*`，現在預設是空的，出現 `Cannot find name 'process'` |
+:::
 
 ### strict 開了哪些檢查
 

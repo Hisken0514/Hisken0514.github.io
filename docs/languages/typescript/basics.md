@@ -34,9 +34,11 @@ getLength(123) // ❌ 類型 'number' 的引數不可指派給類型 'string' �
 | | JavaScript | TypeScript |
 |---|---|---|
 | 型別 | 執行時才知道 | 寫的時候就檢查 |
-| 執行 | 瀏覽器、Node 直接跑 | 先編譯成 JavaScript（或由 Vite 等工具處理） |
+| 執行 | 瀏覽器、Node 直接跑 | 先編譯成 JavaScript（或由 Vite 等工具處理）；Node.js 22.18 以後可以直接 `node app.ts` |
 | 錯誤 | 使用者遇到才發現 | 編輯器紅線、建置失敗 |
 | 補全 | 有限 | 完整的自動補全和重構 |
+
+參照、閉包、`this` 這些 JavaScript 本身的觀念，見 [JavaScript 核心觀念](/languages/javascript/core-concepts)。
 
 > 重點：型別只存在於開發階段，**編譯後全部消失**。TypeScript 不會在執行時幫你檢查 API 回來的資料。
 
@@ -433,12 +435,23 @@ type Direction2 = 'UP' | 'DOWN'
 
 > 現在多數專案偏好**字串聯合型別**或 `as const` 物件，比 enum 輕量、行為更好預測。
 
+::: warning 用 Node.js 直接執行 .ts 時不能有 enum
+Node.js 只是把型別拿掉，不會真的編譯。`enum` 和下面的「參數屬性」會產生程式碼，就會出現：
+
+```
+SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]:
+TypeScript enum is not supported in strip-only mode
+```
+
+在 `tsconfig.json` 加上 `"erasableSyntaxOnly": true`，寫的時候就會提醒。
+:::
+
 ### 類別
 
 ```ts
 class Counter {
   private count = 0                 // 只有類別內部能用
-  constructor(public readonly name: string) {}   // 參數直接變成屬性
+  constructor(public readonly name: string) {}   // 參數屬性：直接變成欄位
 
   increment(): number {
     return ++this.count
