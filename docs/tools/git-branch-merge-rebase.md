@@ -52,14 +52,23 @@ git log --oneline --graph --all   # 看整張圖
 | **squash merge** | 整個分支變成 main 上的**一個** commit | 功能分支合回 main |
 | rebase 後再合併 | 每個 commit 都保留，接成一直線 | commit 整理得很乾淨時 |
 
+merge 的結果，看得出曾經有分支：
+
 ```
-# merge                          # squash
-*   5c5f426 Merge branch …       * d62d727 feat: 登入功能 (#12)
-|\                               * bbed80a docs: 說明
-| * c3c930a feat: 登入驗證       * a393c7b feat: 首頁
+*   5c5f426 Merge branch 'feat/login'
+|\
+| * c3c930a feat: 登入驗證
 | * 6bef171 feat: 登入表單
 |/
 * bbed80a docs: 說明
+```
+
+squash 的結果，一直線：
+
+```
+* d62d727 feat: 登入功能 (#12)
+* bbed80a docs: 說明
+* a393c7b feat: 首頁
 ```
 
 小團隊建議用 GitHub PR 的 **Squash and merge**：main 上一個 commit 就是一個功能，看紀錄很清楚，要退回也只要 revert 一個。

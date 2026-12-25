@@ -923,6 +923,66 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: 'Git 從來沒看過這份內容，沒有任何紀錄。只能看編輯器有沒有自己的歷史紀錄。',
   },
+  {
+    id: 'npm-1',
+    note: '/tools/npm-pnpm',
+    q: 'CI 裡應該用 npm ci 而不是 npm install，主要原因是？',
+    options: [
+      '輸出比較少',
+      '完全照 lockfile 安裝，對不上就失敗，每次結果都一樣',
+      '會自動升級到最新版',
+      '不需要網路',
+    ],
+    answer: 1,
+    explain: 'npm install 會以 package.json 為準，需要時改掉 lockfile，CI 裝到的就可能和你本機不同。',
+  },
+  {
+    id: 'npm-2',
+    note: '/tools/npm-pnpm',
+    q: '從 npm 換成 pnpm 之後，出現 Cannot find module "ms"，以前明明可以用。最可能的原因是？',
+    options: [
+      'pnpm 不支援 ms',
+      '這個套件是別的套件帶進來的，自己的 package.json 沒有寫',
+      'lockfile 壞了',
+      '要加 --legacy-peer-deps',
+    ],
+    answer: 1,
+    explain: 'npm 把所有套件攤平，沒宣告的也能 import 到（幽靈相依）。pnpm 只讓你用到有宣告的，用 pnpm add ms 補上就好。',
+  },
+  {
+    id: 'npm-3',
+    note: '/tools/npm-pnpm',
+    q: '"^0.4.2" 可以接受哪個版本？',
+    options: ['0.5.0', '1.0.0', '0.4.9', '0.3.0'],
+    answer: 2,
+    explain: '主版本是 0 時，次版本變了就當作不相容，所以只接受 0.4.x。"^1.4.2" 則可以到 1.9.0。',
+  },
+  {
+    id: 'npm-4',
+    note: '/tools/npm-pnpm',
+    q: '安裝時出現 ERESOLVE，某個套件要求 react@^18，專案是 React 19。最該先做什麼？',
+    options: [
+      '加 --force 讓它裝完',
+      '刪掉 node_modules 重試',
+      '找找看那個套件有沒有支援 React 19 的版本',
+      '把 React 移到 devDependencies',
+    ],
+    answer: 2,
+    explain: '--force 和 --legacy-peer-deps 只是跳過檢查，問題會變成執行時才出現。',
+  },
+  {
+    id: 'npm-5',
+    note: '/tools/npm-pnpm',
+    q: '為什麼「新版本發布後過一天再裝」能提高安全性？',
+    options: [
+      '套件要一天才會同步到全世界',
+      '惡意版本多半在很短的時間內就被發現並下架',
+      '隔天下載比較快',
+      'lockfile 每天會自動更新',
+    ],
+    answer: 1,
+    explain: '等於讓別人先踩到。pnpm 的 minimumReleaseAge 預設就是 1440 分鐘，npm 要自己設定 min-release-age。',
+  },
 
   // ───────── nginx ─────────
   {
