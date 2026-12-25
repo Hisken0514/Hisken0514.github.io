@@ -28,11 +28,13 @@ summary: 換 token 時 401 是 client 開了 Client authentication；登入成�
 **原因**：前端送出的 `redirect_uri`，和 client 設定的 **Valid redirect URIs** 對不上。
 常見差異：`http` / `https`、有沒有 port、網域打錯、還在用測試網址。
 
-**解法**：Valid redirect URIs 填實際網址，並用萬用字元：
+**解法**：打開瀏覽器的 Network，找到導去 Keycloak 的那個請求，把網址裡的 `redirect_uri` 解碼後原樣填進 Valid redirect URIs：
 
 ```
-https://app.example.com/*
+https://app.example.com/callback
 ```
+
+不確定程式送出什麼時，可以先用 `https://app.example.com/*` 確認流程是通的，**上線前再改成完整的網址**（原因見 [OAuth 2.0、OIDC 與 PKCE](/devops/oauth-oidc-pkce)）。
 
 Web origins 也要對（**結尾不要斜線**）：
 
@@ -93,3 +95,4 @@ OIDC_AUDIENCE=myapp
 
 - [Keycloak：Server Administration Guide（Clients）](https://www.keycloak.org/docs/latest/server_admin/#_oidc_clients)
 - [Keycloak 建立 OIDC client](/devops/keycloak-oidc-client)
+- [JWT 驗證：後端收到 token 要檢查什麼](/devops/jwt-validation)

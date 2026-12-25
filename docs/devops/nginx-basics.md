@@ -199,7 +199,7 @@ curl -s http://127.0.0.1:18000/
 
 | 錯誤 | 通常是 |
 |---|---|
-| **502** Bad Gateway | 後端沒起來，或 `proxy_pass` 的 port 寫錯 |
+| **502** Bad Gateway | 後端沒起來，或 `proxy_pass` 的 port 寫錯；nginx 也在容器裡時，可能是後端容器重建後 IP 變了（見 [Docker 網路](/devops/docker-networking)） |
 | **504** Gateway Timeout | 後端處理太久，調大 `proxy_read_timeout` |
 | **413** Request Entity Too Large | 上傳超過 `client_max_body_size` |
 | **404**（nginx 樣式的頁面） | 請求被別的 server 區塊處理了，檢查 `server_name` |
@@ -216,9 +216,14 @@ sudo tail -f /var/log/nginx/error.log      # 即時看錯誤
 sudo tail -f /var/log/nginx/access.log     # 即時看請求
 ```
 
+後端拿到的網域、https 判斷不對，產生的網址就會錯，見[用 Request.Host 組對外網址，換個環境就錯](/pitfalls/request-host-public-url)。
+
 ## 參考資料
 
 - [nginx 官方文件：Beginner's Guide](https://nginx.org/en/docs/beginners_guide.html)
 - [nginx：How nginx processes a request](https://nginx.org/en/docs/http/request_processing.html)
 - [nginx：proxy 模組](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
 - [Docker Compose 部署流程](/devops/docker-compose-deploy)
+- [nginx 設定檔指令速查](/devops/nginx-directives)
+- [nginx 測試時跑到別的網站、上傳 413、DNS 查不到](/pitfalls/nginx-test-wrong-site)
+- [curl 速查](/tools/curl)（`--resolve`、看標頭、量時間）

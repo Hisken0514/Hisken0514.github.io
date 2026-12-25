@@ -68,3 +68,5 @@ echo '<token>' | docker login ghcr.io -u <帳號> --password-stdin
 - [GitHub：使用 Container registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
 - [curl：--fail](https://curl.se/docs/manpage.html#-f)
 - [Docker Compose 部署流程](/devops/docker-compose-deploy)
+- [GitHub Actions](/devops/github-actions)（在 CI 建映像、推到 GHCR）
+- [curl 速查](/tools/curl)（`-f`、`-L`、帶標頭）

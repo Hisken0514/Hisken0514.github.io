@@ -62,7 +62,7 @@ volumes:
 ### redis-cli
 
 ```bash
-docker compose exec redis redis-cli -a "$REDIS_PASSWORD"
+docker compose exec redis redis-cli --raw -a "$REDIS_PASSWORD"   # --raw：中文才會正常顯示
 # 或本機安裝：sudo apt install redis-tools
 
 127.0.0.1:6379> PING
@@ -137,12 +137,14 @@ SUNION / SDIFF                     # 聯集 / 差集
 ```bash
 ZADD leaderboard 1500 "小明" 1200 "小華" 1800 "小美"
 ZINCRBY leaderboard 50 "小華"
-ZREVRANGE leaderboard 0 9 WITHSCORES   # 分數由高到低前 10 名
-ZRANK leaderboard "小明"               # 排名（由低到高，從 0 開始）
-ZREVRANK leaderboard "小明"            # 排名（由高到低）
-ZRANGEBYSCORE events 1765800000 +inf   # 依分數範圍（例如時間戳）
+ZRANGE leaderboard 0 9 REV WITHSCORES   # 分數由高到低前 10 名
+ZRANK leaderboard "小明"                # 排名（由低到高，從 0 開始）
+ZREVRANK leaderboard "小明"             # 排名（由高到低）
+ZRANGE events 1765800000 +inf BYSCORE   # 依分數範圍（例如時間戳）
 ZREM leaderboard "小明"
 ```
+
+舊文章常見的 `ZREVRANGE`、`ZRANGEBYSCORE` 還能用，但從 6.2 開始都可以用 `ZRANGE` 加參數代替，新程式用上面的寫法就好。
 
 ### 其他型別
 
@@ -257,11 +259,18 @@ await redis.del(`session:${sid}`)
 // 每個 IP 每分鐘最多 10 次登入
 async function checkLoginLimit(ip: string) {
   const key = `rate:login:${ip}`
-  const count = await redis.incr(key)
-  if (count === 1) await redis.expire(key, 60)   // 第一次才設過期
-  return count <= 10
+  const [, count] = await redis
+    .multi()
+    .set(key, 0, { EX: 60, NX: true })   // 還沒有計數器才建立，並設 60 秒過期
+    .incr(key)
+    .exec()
+  return Number(count) <= 10
 }
 ```
+
+::: warning 不要寫成「先 INCR，等於 1 再 EXPIRE」
+兩個指令之間程式剛好掛掉的話，計數器就永遠沒有過期時間，那個 IP 會一直被擋。放進同一個 `multi()`，要嘛都執行、要嘛都不執行。
+:::
 
 ### 4. 排行榜
 
@@ -325,11 +334,14 @@ EXEC                       # 一起執行（中間不會插入其他人的指令
 ```
 
 ```ts
-// 管線（pipeline）：多個指令一次送出，減少來回
-const results = await redis.multi()
-  .incr('a')
-  .incr('b')
-  .exec()
+// 交易：一次送出，中間不會插入其他人的指令
+const results = await redis.multi().incr('a').incr('b').exec()
+
+// 管線（pipeline）：只是為了少跑幾趟網路，不保證中間沒有別人
+await redis.multi().incr('a').incr('b').execAsPipeline()
+
+// 更簡單的寫法：同時發出的指令，node-redis 會自動合併成一次送出
+const [a, b] = await Promise.all([redis.get('a'), redis.get('b')])
 ```
 
 > Redis 的 `MULTI` 不會因為其中一個指令失敗就回滾其他指令，和 SQL 的交易不同。需要「檢查後再修改」的原子操作，用 Lua 腳本。
@@ -365,14 +377,32 @@ maxmemory-policy allkeys-lru
 | `allkeys-lfu` | 刪使用頻率最低的 |
 | `volatile-ttl` | 刪最快要過期的 |
 
-> 如果 Redis 同時存 Session 和快取，用 `volatile-lru`，並確保快取都有 TTL，避免 Session 被刪掉。
+::: warning Session 和快取不要放在同一個 Redis
+Session 也有設 TTL，所以 `volatile-lru` 一樣會刪到它：記憶體一滿，使用者就被登出。
+拿 100 個 Session 加上大量快取來測，寫滿之後 Session 只剩 3 個。
+
+`maxmemory-policy` 是整個 Redis 共用一個設定，換資料庫編號（`SELECT 1`）沒有用。要各開一個 Redis：放快取的用 `allkeys-lru`，放 Session 和佇列的用 `noeviction`，並監控記憶體用量。
+:::
 
 ## 九、安全
 
 - **不要對外開放 6379**：compose 寫 `127.0.0.1:6379:6379`，或乾脆不開 ports，只讓同網路的容器連
 - **設定密碼**：`requirepass`，或用 ACL 建立不同權限的使用者
-- **停用危險指令**：`rename-command FLUSHALL ""`、`rename-command KEYS ""`
+- **應用程式的帳號不給危險指令**：用 ACL 拿掉 `KEYS`、`FLUSHALL`、`CONFIG` 這一類
 - 跨網路連線用 TLS
+
+```bash
+# 建立給應用程式用的帳號：能讀寫資料，不能用危險指令
+# （+info 是加回來的，很多套件連線時會用到）
+ACL SETUSER app on >換成夠長的密碼 ~* &* +@all -@dangerous +info
+
+# 確認過 app 帳號連得上，再關掉預設帳號
+ACL SETUSER default off
+```
+
+用 app 帳號執行 `KEYS *` 會得到 `NOPERM this user has no permissions to run the 'keys' command`。
+`ACL SETUSER` 只改執行中的設定，重啟就不見；要寫進 `redis.conf`（`user app on ...`）或用 `aclfile`。
+舊文章教的 `rename-command` 在 `redis.conf` 裡已經標示為棄用。
 
 ::: danger 沒有密碼又對外開放的 Redis
 網路上一直有機器人在掃 6379 port。沒設密碼又對外開放，資料會被讀走、刪掉，甚至被利用來入侵主機。
@@ -399,3 +429,5 @@ CLIENT LIST                # 目前的連線
 - [Valkey 官方網站](https://valkey.io/)
 - [node-redis](https://github.com/redis/node-redis)
 - [前端儲存與 Cookie 安全 Header（Session 比較）](/frontend/storage-and-cookie-security)
+- [PostgreSQL 入門：用 Docker 執行與 psql 常用指令](/database/postgresql-docker-psql)（主要資料放這裡）
+- [TanStack Query](/frontend/tanstack-query)（前端這一層的快取）

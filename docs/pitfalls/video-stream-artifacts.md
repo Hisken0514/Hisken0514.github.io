@@ -110,3 +110,4 @@ function onPacket({ isKey, timestamp, data }) {
 - [MDN：EncodedVideoChunk](https://developer.mozilla.org/en-US/docs/Web/API/EncodedVideoChunk)
 - [NVIDIA Video Codec SDK](https://developer.nvidia.com/video-codec-sdk)
 - [VR 網頁串流開發筆記](/xr/vr-web-streaming)
+- [WebCodecs 基礎](/xr/webcodecs-basics)（關鍵幀、解碼佇列、`close()`）

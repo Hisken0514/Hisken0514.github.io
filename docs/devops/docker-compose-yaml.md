@@ -172,7 +172,11 @@ volumes:
 | 具名 volume | `db-data:/路徑` | Docker 管理的位置 | 資料庫、上傳檔案（**正式環境**） |
 | bind mount | `./本機路徑:/路徑` | 本機指定的資料夾 | 設定檔、開發時掛原始碼 |
 
-容器刪掉資料還在；**`docker compose down -v` 會連具名 volume 一起刪**。
+容器刪掉資料還在；**`docker compose down -v` 會連具名 volume 一起刪**。備份、搬移、清理的做法見 [Docker volume 的備份、還原與搬家](/devops/docker-volume-backup)。
+
+::: warning 資料庫的掛載路徑要照映像的說明
+`postgres` 映像 17 以前掛 `/var/lib/postgresql/data`，**18 以後改成 `/var/lib/postgresql`**。升級時映像標籤和這一行要一起改，見[PostgreSQL 入門](/database/postgresql-docker-psql)。
+:::
 
 ### depends_on：啟動順序
 
@@ -238,6 +242,8 @@ services:
 - ❌ 不要用 `localhost`：在容器裡 `localhost` 是容器自己
 - ❌ 不用為了容器互連開 `ports`：`ports` 是給主機和外部用的
 
+名稱怎麼解析、連不到時怎麼查，見 [Docker 網路](/devops/docker-networking)。
+
 ### 自訂網路：隔離前後端
 
 ```yaml
@@ -275,11 +281,15 @@ docker compose pull              # 拉最新映像
 docker compose ps                # 狀態
 docker compose logs -f api       # 即時看 log
 docker compose exec api sh       # 進到執行中的容器
-docker compose restart api       # 重啟服務
+docker compose restart api       # 重啟同一個容器（改過 .env 或 compose 檔不會生效）
 docker compose stop              # 停止（容器保留）
 docker compose down              # 停止並刪除容器、網路（volume 保留）
 docker compose down -v           # ⚠️ 連 volume 一起刪，資料會消失
 ```
+
+::: tip 改了設定要用 up -d，不是 restart
+環境變數、port、volume 都是**建立容器時**決定的。`docker compose up -d` 會比對設定，只重建有變動的服務；`restart` 只是把舊容器關掉再打開。
+:::
 
 ## 參考資料
 
@@ -287,3 +297,5 @@ docker compose down -v           # ⚠️ 連 volume 一起刪，資料會消失
 - [Docker：Compose 環境變數](https://docs.docker.com/compose/how-tos/environment-variables/)
 - [Dockerfile 指令速查](/devops/dockerfile)
 - [Docker Compose 部署流程](/devops/docker-compose-deploy)
+- [容器起不來怎麼查](/devops/container-debugging)
+- [Log 管理](/devops/logging)

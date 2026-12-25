@@ -98,3 +98,5 @@ nslookup app.example.com
 - [nginx：How nginx processes a request](https://nginx.org/en/docs/http/request_processing.html)
 - [nginx：client_max_body_size](https://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size)
 - [nginx 安裝與反向代理基礎](/devops/nginx-basics)
+- [DNS 與 dig 指令](/devops/dns-dig)
+- [curl 速查](/tools/curl)（`--resolve` 的用法）

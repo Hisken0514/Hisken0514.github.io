@@ -118,6 +118,8 @@ http {                         # 所有 HTTP 相關設定
 ::: warning add_header 的繼承陷阱
 內層區塊只要寫了**任何一個** `add_header`，外層的 `add_header` 就**全部不繼承**。
 在 `location` 裡加一個 Header，`server` 層設好的安全 Header 就消失了。要嘛全部寫在同一層，要嘛內層全部重寫。
+
+nginx 1.29.3 以後可以在 `http` 或 `server` 層寫 `add_header_inherit merge;`，內層就會變成「外層的加上自己的」。舊版看到這行會直接報錯，先用 `nginx -v` 確認版本。
 :::
 
 ## 五、location 區塊：依路徑處理
@@ -132,7 +134,16 @@ http {                         # 所有 HTTP 相關設定
 | `location ~* regex` | 正規表示式（不分大小寫） | `location ~* \.(jpg\|png)$` |
 | `location /path` | 一般前綴符合 | `location /api/` |
 
-**優先順序**：`=` 完全相等 → 最長的 `^~` 前綴 → 正規表示式（依寫的順序，第一個符合的）→ 最長的一般前綴。
+**優先順序**：
+
+1. `=` 完全相等：直接用
+2. 找出**最長**的前綴（`^~` 和一般前綴放在一起比）。最長的那個剛好是 `^~`，就直接用
+3. 正規表示式：依寫的順序，第一個符合的
+4. 沒有符合的正規表示式，才用第 2 步找到的前綴
+
+::: warning ^~ 只有在它是「最長前綴」時才有效
+同時有 `^~ /static/`、`/static/img/` 和 `~ \.png$` 時，請求 `/static/img/a.png` 的最長前綴是 `/static/img/`（不是 `^~`），所以最後會被 `~ \.png$` 接走。
+:::
 
 ### location 裡常用的指令
 
@@ -253,7 +264,7 @@ server {
         try_files $uri $uri/ /index.html;          # SPA 路由
     }
 
-    # 打包後的檔名帶 hash，可以快取很久
+    # 打包後的檔名帶 hash，可以快取很久（index.html 不行）
     location /assets/ {
         expires 1y;
     }
@@ -270,9 +281,12 @@ server {
 }
 ```
 
+`index.html` 要怎麼快取、更新後使用者才拿得到新版，見 [HTTP 快取](/frontend/http-caching)。前後端不同網域時的標頭寫法，見 [CORS 完整說明](/frontend/cors)。
+
 ## 參考資料
 
 - [nginx 官方：指令索引](https://nginx.org/en/docs/dirindex.html)
 - [nginx：location 比對規則](https://nginx.org/en/docs/http/ngx_http_core_module.html#location)
 - [nginx：proxy 模組](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
+- [nginx：headers 模組](https://nginx.org/en/docs/http/ngx_http_headers_module.html)（`add_header`、`expires`、`add_header_inherit`）
 - [nginx 安裝與反向代理基礎](/devops/nginx-basics)

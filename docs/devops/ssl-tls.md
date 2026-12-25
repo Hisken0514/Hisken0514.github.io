@@ -8,7 +8,7 @@ decideTitle: 決策速查：我要做什麼？
 decide:
   - { q: "看網站用的憑證", a: "openssl s_client -connect 網域:443" }
   - { q: "看憑證檔內容、到期日", a: "openssl x509 -in 檔案 -noout -dates" }
-  - { q: "確認私鑰和憑證是一對", a: "比對兩者的 modulus 雜湊" }
+  - { q: "確認私鑰和憑證是一對", a: "比對兩者公鑰的雜湊" }
   - { q: "免費憑證＋自動續期", a: "Let's Encrypt + certbot" }
   - { q: "要允許哪些 TLS 版本", a: "只開 TLSv1.2 TLSv1.3" }
 ---
@@ -151,7 +151,18 @@ sudo certbot certificates
 
 - 憑證放在 `/etc/letsencrypt/live/網域/`，`fullchain.pem` 和 `privkey.pem`
 - 安裝後會自動建立排程（systemd timer），快到期時自動續期
+- 用 `--nginx` 申請的，續期後會自動 reload nginx；用 `certonly` 申請的要自己加 `--deploy-hook "systemctl reload nginx"`，不然檔案換了，nginx 還在用舊憑證
 - 要申請**萬用憑證**必須用 **DNS 驗證**（在 DNS 加一筆 TXT 記錄）
+
+::: warning Let's Encrypt 的憑證會越來越短
+| 簽發日期 | 有效期 |
+|---|---|
+| 2027 年 2 月 10 日以前 | 90 天 |
+| 2027 年 2 月 10 日起 | 64 天 |
+| 2028 年 | 45 天 |
+
+自己寫的排程不要寫死「申請後第 60 天續期」，改成剩下三分之一效期時續期，或用支援 ARI（由 CA 告訴你什麼時候該續）的工具。新版 certbot 兩種都會自動處理。
+:::
 
 ::: tip 內網網站怎麼辦
 Let's Encrypt 要能從外部驗證網域。內網網站常見做法：
@@ -257,7 +268,7 @@ server {
 | `NET::ERR_CERT_AUTHORITY_INVALID` | 自簽或內部 CA 簽的，不被信任 | 換公開 CA 的憑證，或在電腦上安裝內部根憑證 |
 | nginx：`key values mismatch` | 私鑰和憑證不是一對 | 用上面的指令比對 |
 | `ERR_SSL_VERSION_OR_CIPHER_MISMATCH` | 雙方沒有共同支援的版本或加密套件 | 檢查 `ssl_protocols` |
-| 拿到別的網站的憑證 | 沒送 SNI，或 server_name 對不到 | curl / openssl 加 `-servername`；檢查 nginx 設定 |
+| 拿到別的網站的憑證 | 沒送 SNI，或 server_name 對不到 | openssl 加 `-servername`；curl 用 `--resolve`，不要直接連 `https://IP`；檢查 nginx 設定 |
 
 ## 參考資料
 
@@ -265,4 +276,7 @@ server {
 - [CA/Browser Forum：Ballot SC081v3](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/)
 - [Let's Encrypt：Getting Started](https://letsencrypt.org/getting-started/)
 - [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/)
+- [Let's Encrypt：64-Day Certificate Lifetimes Coming Feb 2027](https://letsencrypt.org/2026/10/07/64-day-certs)
 - [DNS 與 dig 指令](/devops/dns-dig)
+- [curl 速查](/tools/curl)
+- [GitHub Pages 部署](/tools/github-pages)（自訂網域的憑證由 GitHub 處理）

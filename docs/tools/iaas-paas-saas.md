@@ -42,6 +42,10 @@ decide:
 從下往上，供應商接手的層越多，就越接近 SaaS。你負責的範圍越小，維運負擔越輕，但彈性也越低。
 :::
 
+::: warning 用 SaaS 也有自己要負責的部分
+表格最上面那一層，供應商負責的是「軟體能正常運作」。**放進去的資料、帳號和權限、要不要開兩步驟驗證、需不需要自己另外備份**，不管用哪一種服務都還是自己的責任。
+:::
+
 ---
 
 ## 三、各自的特色與例子
@@ -55,7 +59,7 @@ decide:
 | 常見例子 | Google Compute Engine、AWS EC2、Azure Virtual Machines | Google Cloud Run、App Engine、Heroku、Vercel | Gmail、Google 雲端硬碟、Notion、Slack |
 
 ::: tip 本站的例子
-本站部署在 GitHub Pages，這屬於 PaaS 一類的託管：你只管推程式碼，建置與伺服器由平台處理。如果改成自己在 VM 上裝 Nginx 放網站，就是 IaaS。
+本站部署在 GitHub Pages，這屬於 PaaS 一類的託管：你只管推程式碼，建置與伺服器由平台處理（做法見 [GitHub Pages 部署](/tools/github-pages)）。如果改成自己在 VM 上裝 Nginx 放網站，就是 IaaS（見 [nginx 安裝與反向代理基礎](/devops/nginx-basics)）。
 :::
 
 ---
@@ -87,7 +91,7 @@ decide:
 * ✅ 優點：環境由你用映像檔決定，不受平台語言與版本限制；本機與雲端環境一致。
 * ❌ 缺點：要自己維護 Dockerfile 與映像檔；要先學容器。
 * 例子：Google Cloud Run、AWS Fargate、Azure Container Apps。
-* 適合：已經用 Docker 部署（見 Docker），想少管主機的專案。
+* 適合：已經用 Docker 部署（見 [Docker Compose 部署流程](/devops/docker-compose-deploy)），想少管主機的專案。
 
 ### FaaS（Function as a Service，Serverless）
 
@@ -95,7 +99,7 @@ decide:
 
 * ✅ 優點：自動擴充、閒置不花錢、維運最少。
 * ❌ 缺點：冷啟動會有延遲；單次執行有時間上限；不適合長時間連線（例如 WebSocket、SSE），也容易被特定平台綁住。
-* 例子：AWS Lambda、Google Cloud Functions、Cloudflare Workers。
+* 例子：AWS Lambda、Google Cloud Run functions（以前叫 Cloud Functions）、Cloudflare Workers。
 * 適合：Webhook、定時任務、流量忽高忽低的小型 API。
 
 ::: tip Serverless 不是「沒有伺服器」

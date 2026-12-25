@@ -8,7 +8,7 @@ decideTitle: 決策速查：這個欄位填什麼？
 decide:
   - { q: Client authentication, a: 關閉（SPA 是 public client） }
   - { q: 標準流程, a: 勾選 }
-  - { q: 有效的重導向 URI, a: https://網域/* }
+  - { q: 有效的重導向 URI, a: 完整的 callback 網址（測試時才用 /*） }
   - { q: 網頁來源（Web origins）, a: https://網域（結尾不要斜線） }
   - { q: 後端 API 驗 aud, a: 加 Audience mapper }
 ---
@@ -62,12 +62,16 @@ Keycloak 會把它當成「機密 client」，換 token 時要求 client secret�
 |---|---|
 | Root URL | `https://app.example.com` |
 | Home URL | `https://app.example.com` |
-| Valid redirect URIs | `https://app.example.com/*` |
-| Valid post logout redirect URIs | `https://app.example.com/*` |
+| Valid redirect URIs | `https://app.example.com/callback`（程式實際送出的那一條） |
+| Valid post logout redirect URIs | `https://app.example.com/`（登出後要回的網址） |
 | Web origins | `https://app.example.com`（**結尾不要斜線**） |
 
 - **Valid redirect URIs**：登入完可以導回哪裡。協定、網域、port 只要差一點就會出現 `Invalid redirect_uri`
 - **Web origins**：允許哪個來源用 JS 呼叫 Keycloak（CORS）。多一個斜線就對不上
+
+::: warning 正式環境不要填 `https://app.example.com/*`
+剛開始測試時用 `/*` 比較不會卡住，但上線前要改成完整的網址。萬用字元代表網站上**任何一頁**都能收到授權碼，只要其中一頁有轉址漏洞或被放進惡意程式碼，授權碼就會外流。原因和做法見 [OAuth 2.0、OIDC 與 PKCE](/devops/oauth-oidc-pkce)。
+:::
 
 ### 2-4. Audience mapper（後端要驗 audience 時一定要加）
 
@@ -116,7 +120,7 @@ OIDC_CLIENT_ID=myapp                                 # = Keycloak 的 Client ID
 OIDC_AUDIENCE=myapp                                  # = Audience mapper 加的值
 ```
 
-三個值只要有一個大小寫或斜線不同，就會在某一步失敗。
+三個值只要有一個大小寫或斜線不同，就會在某一步失敗。後端驗證的程式怎麼寫，見 [JWT 驗證](/devops/jwt-validation)。
 
 ## 五、完成後的檢查
 
@@ -137,3 +141,4 @@ OIDC_AUDIENCE=myapp                                  # = Audience mapper 加的�
 - [Keycloak：Securing applications（OIDC）](https://www.keycloak.org/docs/latest/securing_apps/)
 - [OAuth 2.0 for Browser-Based Apps](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-browser-based-apps)
 - [Docker Compose 部署流程](/devops/docker-compose-deploy)
+- [Keycloak 登入的三種錯誤](/pitfalls/keycloak-401-redirect-uri)

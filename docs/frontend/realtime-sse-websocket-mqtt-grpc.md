@@ -55,6 +55,19 @@ data: {"id": 101, "status": "completed"}
 `text/event-stream` 這個 MIME 類型至關重要。沒有它，瀏覽器無法判斷回應是否與 `EventSource` 相容，連線會直接失敗。
 :::
 
+除了 `data:`，一筆訊息還可以帶這些欄位：
+
+| 欄位 | 作用 |
+|---|---|
+| `id: 102` | 這筆的編號。斷線重連時，瀏覽器會用 `Last-Event-ID` 標頭把最後收到的編號送回來 |
+| `event: order` | 事件名稱。前端要用 `es.addEventListener('order', …)` 接，`onmessage` 收不到 |
+| `retry: 3000` | 斷線後等幾毫秒再重連 |
+| `: 註解` | 冒號開頭，前端不會收到。常用來定期送一行，避免連線閒置被中間的 proxy 切斷 |
+
+::: warning 前面有 nginx 時
+nginx 預設會先把回應存起來再送，前端會等很久才一次收到一堆。那個 `location` 要加 `proxy_buffering off;`，並把 `proxy_read_timeout` 調長，見 [nginx 設定檔指令速查](/devops/nginx-directives)。
+:::
+
 ---
 
 ## 三、WebSocket
@@ -78,7 +91,7 @@ data: {"id": 101, "status": "completed"}
 
 **回傳方式**：客戶端先訂閱某個主題（Topic），之後由代理伺服器（Broker）主動推播。
 
-**回傳格式**：一組很小的二進位標頭（僅 2–4 bytes），後面接自訂的 Payload（通常是 JSON 或字串）。
+**回傳格式**：一組很小的二進位標頭（固定標頭只有 2–5 bytes），後面接主題名稱和自訂的 Payload（通常是 JSON 或字串）。
 
 ```text
 [MQTT Packet Header: Topic="home/livingroom/temp", QoS=1, Retain=0]
@@ -174,11 +187,16 @@ QoS 0 最多送一次（不保證）、QoS 1 至少送一次（可能重複）�
 
 **回傳方式**：基於 HTTP/2。客戶端與伺服器之間傳輸的是二進位資料流，透過 Protocol Buffers 壓縮。
 
-**線路上的格式**：用 Wireshark 抓包，只會看到一串十六進位或二進位碼。
+**線路上的格式**：用 Wireshark 抓包，只會看到一串十六進位或二進位碼。下面是 `user_id = 9527`、`name = "Name"`：
 
 ```text
-\x0a\x03\x08\x97\x4a\x12\x09\x4e\x61\x6d\x65
+08 b7 4a 12 04 4e 61 6d 65
+│  └─┬─┘ │  │  └────┬────┘
+│   9527 │  長度 4  "Name"
+欄位 1   欄位 2
 ```
+
+線路上只有欄位**編號**，沒有欄位名稱，所以體積小，但沒有 `.proto` 就看不懂。
 
 **程式碼中的格式**：開發時先在 `.proto` 檔定義結構，gRPC 會自動打包成上面那串很小的二進位資料。
 
@@ -239,7 +257,7 @@ export function useSSE<T>(url: string) {
 
 ### 連線共用（連接池）
 
-多個功能共用同一條 SSE 連線，不要每個功能各開一條。瀏覽器對同一網域的 HTTP/1.1 連線數有限制，而且每條連線都佔伺服器資源。
+多個功能共用同一條 SSE 連線，不要每個功能各開一條。瀏覽器對同一網域的 HTTP/1.1 連線數有限制（常見是 6 條，所有分頁一起算），用完之後連一般的 API 都會卡住；伺服器開 HTTP/2 就沒有這個問題。每條連線也都佔伺服器資源。
 
 ```tsx
 const SSEContext = createContext<ReturnType<typeof useSSE> | null>(null)
@@ -255,6 +273,49 @@ export function useSSEContext() {
   return ctx
 }
 ```
+
+### 斷線後從哪裡接：Last-Event-ID
+
+伺服器每筆都帶 `id:`，瀏覽器自動重連時就會把最後收到的編號放在 `Last-Event-ID` 標頭送回來，後端從下一筆開始補：
+
+```js
+import http from 'node:http'
+
+http.createServer(async (req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' })
+
+  let sent = Number(req.headers['last-event-id'] ?? 0)
+  const send = (m) => {
+    if (m.id <= sent) return                              // 已經送過就跳過
+    sent = m.id
+    res.write(`id: ${m.id}\ndata: ${JSON.stringify(m)}\n\n`)
+  }
+
+  let ready = false
+  const waiting = []                                      // 查詢期間進來的新訊息先排隊
+  const unsubscribe = subscribe((m) => (ready ? send(m) : waiting.push(m)))
+  req.on('close', unsubscribe)                            // 使用者離開就停止
+
+  for (const m of await getMessagesAfter(sent)) send(m)   // 1. 補斷線期間漏掉的
+  waiting.forEach(send)                                   // 2. 送排隊的
+  ready = true                                            // 3. 之後直接送
+}).listen(3000)
+```
+
+`getMessagesAfter`（查資料庫）和 `subscribe`（訂閱新訊息）換成自己的實作。**先訂閱、再查詢**，順序反過來的話，查詢期間剛好進來的訊息就會漏掉。
+
+- 只有**瀏覽器自動重連**才會帶這個標頭。自己 `new EventSource()` 重連時不會，要改用網址參數（`/api/events?after=102`）
+- 伺服器回 `204` 代表「不要再重連了」，瀏覽器會停下來（`readyState` 變成 `CLOSED`）
+
+### EventSource 不能自訂標頭
+
+`new EventSource(url)` 沒有地方放 `Authorization`。選一種：
+
+| 做法 | 說明 |
+|---|---|
+| 用 HttpOnly Cookie 登入 | 同源會自動帶；跨網域要加 `{ withCredentials: true }`，見 [CORS 完整說明](/frontend/cors) |
+| 改用 `fetch` 自己讀串流 | 可以加標頭、用 POST，但要自己解析格式、自己重連 |
+| 把 token 放在網址 | ❌ 會留在 log 和瀏覽紀錄裡。真的要用，就換成只能用一次的短效票證 |
 
 ---
 
@@ -308,7 +369,7 @@ useEffect(() => {
 
 ### 指數退避重連
 
-斷線後不要立刻重連，也不要固定間隔重連。每失敗一次，等待時間加倍，並設上限，避免伺服器恢復的瞬間被大量客戶端同時打爆。
+斷線後不要立刻重連，也不要固定間隔重連。每失敗一次，等待時間加倍，並設上限；再**加上隨機時間**，不然所有人同時斷線，就會在同一秒一起重連，把剛恢復的伺服器又打爆。
 
 ```ts
 const MAX_ATTEMPTS = 5
@@ -318,11 +379,15 @@ function reconnectWithBackoff(attempt: number) {
     setError('無法恢復連線。請重新整理頁面。')
     return
   }
-  const delay = Math.min(1000 * 2 ** attempt, 30000) // 2s、4s、8s…最長 30 秒
+  const base = Math.min(1000 * 2 ** attempt, 30000)  // 2s、4s、8s…最長 30 秒
+  const delay = base / 2 + Math.random() * (base / 2) // 打散：實際等 50%～100%
   setError(`連線遺失。正在重新連線…（第 ${attempt} 次）`)
   reconnectTimeoutRef.current = setTimeout(() => connect(attempt), delay)
 }
 
+es.onopen = () => {
+  attemptRef.current = 1        // 連上了就重新計算
+}
 es.onerror = () => {
   if (es.readyState === EventSource.CLOSED) {
     reconnectWithBackoff(attemptRef.current++)
@@ -380,3 +445,12 @@ useEffect(() => {
   }
 }, [url])
 ```
+
+清除函式什麼時候會執行、為什麼開發模式會執行兩次，見 [React hooks：useEffect](/frontend/react-hooks-useeffect)。
+
+## 參考資料
+
+- [nginx 設定檔指令速查](/devops/nginx-directives)（`proxy_buffering`、WebSocket 的 `Upgrade` 標頭）
+- [CORS 完整說明](/frontend/cors)（SSE 跨網域帶 Cookie）
+- [TanStack Query](/frontend/tanstack-query)（收到推播後讓快取失效、重新抓取）
+- [Redis 用法與功能介紹](/database/redis)（多台伺服器時，用 Pub/Sub 或 Stream 傳遞訊息）

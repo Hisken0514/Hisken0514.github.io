@@ -247,6 +247,27 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '指數退避避免伺服器剛恢復時被大量重連請求打垮，通常還會加上隨機抖動。',
   },
+  {
+    id: 'realtime-5',
+    note: '/frontend/realtime-sse-websocket-mqtt-grpc',
+    q: 'SSE 斷線後瀏覽器自動重連，伺服器怎麼知道要從哪一筆開始補？',
+    options: [
+      '看使用者的登入時間',
+      '看請求的 Last-Event-ID 標頭，前提是之前每筆訊息都有帶 id:',
+      'SSE 會自動重送，不用處理',
+      '前端要把收過的訊息全部送回來',
+    ],
+    answer: 1,
+    explain: '瀏覽器會記住最後收到的 id，自動重連時放進 Last-Event-ID 標頭。自己 new EventSource() 重新連線不會帶，要改用網址參數。',
+  },
+  {
+    id: 'realtime-6',
+    note: '/frontend/realtime-sse-websocket-mqtt-grpc',
+    q: 'SSE 直接連後端正常，經過 nginx 之後變成過很久才一次收到一大堆。要改什麼？',
+    options: ['client_max_body_size', 'gzip on', 'proxy_buffering off', '把 EventSource 換成 fetch'],
+    answer: 2,
+    explain: 'nginx 預設會先把後端的回應存進緩衝區。SSE 的回應一直不會結束，資料就卡在裡面，要關掉緩衝。',
+  },
 
   // ───────── CORS ─────────
   {
@@ -3008,7 +3029,7 @@ export const quiz: QuizQuestion[] = [
     q: '做排行榜最適合用 Redis 的哪種資料型別？',
     options: ['String', 'List', 'Set', 'Sorted Set'],
     answer: 3,
-    explain: 'Sorted Set 每個成員有分數，可以依分數排序、取前 N 名（ZADD、ZREVRANGE）。',
+    explain: 'Sorted Set 每個成員有分數，可以依分數排序、取前 N 名（ZADD、ZRANGE … REV）。',
   },
   {
     id: 'redis-2',
@@ -3057,6 +3078,19 @@ export const quiz: QuizQuestion[] = [
     options: ['GET 後 SET', 'INCR', 'APPEND', 'SETNX'],
     answer: 1,
     explain: 'INCR 是原子操作。先 GET 再 SET 兩步之間可能被別人插隊。',
+  },
+  {
+    id: 'redis-8',
+    note: '/database/redis',
+    q: '登入 Session（30 分鐘過期）和快取放在同一個 Redis，策略是 volatile-lru。記憶體滿了會怎樣？',
+    options: [
+      '只會刪快取，Session 不受影響',
+      'Session 也有過期時間，一樣會被刪掉，使用者會被登出',
+      '寫入直接報錯，什麼都不會刪',
+      '會先把 Session 存到硬碟',
+    ],
+    answer: 1,
+    explain: 'volatile-lru 會在「有設過期時間」的 key 裡挑最久沒用的刪，Session 也在裡面。要分成兩個 Redis，放 Session 的用 noeviction。',
   },
 
   // ───────── SQL 基礎 ─────────
@@ -3544,7 +3578,7 @@ export const quiz: QuizQuestion[] = [
     q: 'VR 串流放到 nginx 後面，網頁打得開但沒有畫面，最可能少了什麼？',
     options: ['client_max_body_size', 'WebSocket 升級的 Upgrade / Connection 標頭', 'gzip on', 'HSTS'],
     answer: 1,
-    explain: 'WebSocket 要靠 Upgrade 和 Connection 標頭升級連線。另外要關 proxy_buffering、把逾時調長，不然會延遲變高或一陣子就斷線。',
+    explain: 'WebSocket 要靠 Upgrade 和 Connection 標頭升級連線。另外要把 proxy_read_timeout 調長，預設 60 秒沒有資料就會斷線。',
   },
   {
     id: 'vr-6',

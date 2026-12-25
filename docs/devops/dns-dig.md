@@ -253,4 +253,6 @@ flowchart TD
 - [Cloudflare Learning：What is DNS?](https://www.cloudflare.com/learning/dns/what-is-dns/)
 - [ISC：dig 手冊](https://bind9.readthedocs.io/en/latest/manpages.html#dig-dns-lookup-utility)
 - [SSL / TLS 與憑證](/devops/ssl-tls)
+- [GitHub Pages 部署](/tools/github-pages)（自訂網域要加哪些記錄）
+- [curl 速查](/tools/curl)（`--resolve`：DNS 還沒設好就先測）
 - [nginx 測試時跑到別的網站、上傳 413、DNS 查不到](/pitfalls/nginx-test-wrong-site)

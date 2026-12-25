@@ -80,3 +80,5 @@ async function sha256(input: string): Promise<ArrayBuffer> {
 - [MDN：Secure contexts](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts)
 - [MDN：SubtleCrypto](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto)
 - [Keycloak 建立 OIDC client](/devops/keycloak-oidc-client)
+- [OAuth 2.0、OIDC 與 PKCE](/devops/oauth-oidc-pkce)（PKCE 在防什麼）
+- [SSL / TLS 與憑證](/devops/ssl-tls)

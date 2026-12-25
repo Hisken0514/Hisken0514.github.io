@@ -30,7 +30,7 @@ decide:
 | 多個分頁之間 | 不共用 | **不共用** | 共用 | 共用 | 共用 | 共用 |
 | 容量 | 受記憶體限制 | 約 5MB | 約 5–10MB | 數百 MB 以上 | 約 4KB／個 | 不限（伺服器端） |
 | 資料型別 | 任何 JS 值 | 字串 | 字串 | 物件、Blob、File | 字串 | 任意 |
-| API | 同步、響應式 | 同步 | 同步 | 非同步 | 同步（`document.cookie`） | 後端程式 |
+| API | 同步、響應式 | 同步 | 同步 | 非同步 | 同步（`document.cookie`），新的 `cookieStore` 是非同步 | 後端程式 |
 | JS 讀得到 | 是 | 是 | 是 | 是 | `HttpOnly` 時讀不到 | 讀不到 |
 | 伺服器讀得到 | 否 | 否 | 否 | 否 | **是（自動帶上）** | 是 |
 | 可以放 token | ❌ | ❌ | ❌ | ❌ | ✅（HttpOnly） | ✅ 最安全 |
@@ -316,8 +316,10 @@ Set-Cookie: __Host-session=abc123; Path=/; Secure; HttpOnly; SameSite=Lax; Max-A
 | 值 | 跨站請求會帶 Cookie 嗎 | 適用情境 |
 |---|---|---|
 | `Strict` | 完全不帶，連從外部點連結進來也不帶 | 銀行、後台管理系統 |
-| `Lax`（現代瀏覽器預設值） | 只有頂層導航的 GET 會帶；跨站的 POST、fetch、iframe 都不帶 | **一般網站的首選** |
+| `Lax` | 只有頂層導航的 GET 會帶；跨站的 POST、fetch、iframe 都不帶 | **一般網站的首選** |
 | `None` | 都帶，**必須同時加上 `Secure`** | 第三方嵌入、跨網域 SSO |
+
+> ⚠️ **一定要自己寫出來**：沒寫 `SameSite` 時，Chrome 和 Edge 會當成 `Lax`，但 Firefox 和 Safari 不會，等於沒有防護。
 
 > ⚠️ **Same-site 不等於 same-origin**：`a.example.com` 和 `b.example.com` 屬於同一個 site，所以 SameSite 擋不住從子網域發出的攻擊，仍然需要 CSRF Token。
 
@@ -423,11 +425,13 @@ Referrer-Policy: strict-origin-when-cross-origin
 ### 6. `Permissions-Policy`：限制瀏覽器功能
 
 ```http
-Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 ```
 
 - `()` 表示完全禁用，`(self)` 表示只允許自己使用
 - 就算被注入惡意腳本，攻擊者也無法開啟相機、麥克風等功能
+- 目前只有 Chromium 系的瀏覽器支援，Firefox、Safari 會忽略
+- 舊範例常見的 `interest-cohort=()` 已經沒有作用，Chrome 還會在 Console 警告 `Unrecognized feature`，刪掉就好
 
 ---
 
@@ -445,7 +449,7 @@ Cross-Origin-Resource-Policy: same-origin
 | `Cross-Origin-Embedder-Policy`（COEP） | 只載入明確允許跨站嵌入的資源 |
 | `Cross-Origin-Resource-Policy`（CORP） | 宣告「我的資源誰能載入」（`same-origin` / `same-site` / `cross-origin`），防 Spectre 類旁路攻擊 |
 
-- COOP + COEP 同時啟用時，頁面會進入 cross-origin isolated 狀態，`SharedArrayBuffer` 才能使用
+- COOP + COEP 同時啟用時，頁面會進入 cross-origin isolated 狀態，`SharedArrayBuffer` 才能使用（不能設標頭的靜態主機怎麼辦，見 [GitHub Pages 不能設標頭](/pitfalls/github-pages-coop-coep)）
 - ⚠️ COEP 可能讓第三方資源（廣告、CDN 圖片）載入失敗，要先測試；COOP 用 `same-origin-allow-popups` 可以保留 OAuth 彈窗
 
 ---
@@ -473,6 +477,8 @@ Vary: Origin
 
 > ⚠️ 常見漏洞：直接把請求的 `Origin` 原樣回傳。一定要比對白名單。
 
+預檢、錯誤訊息怎麼看、nginx 怎麼設，見 [CORS 完整說明](/frontend/cors)。
+
 ---
 
 ### 9. `Cache-Control`：敏感頁面不要快取
@@ -485,6 +491,7 @@ Pragma: no-cache
 - 有個人資料、帳務資訊的頁面和 API 要設 `no-store`
 - 避免共用電腦的瀏覽器快取或 CDN 留下敏感資料
 - 帶有 `Set-Cookie` 的回應也不應該被共用快取存起來
+- 其他頁面和靜態檔該怎麼設，見 [HTTP 快取](/frontend/http-caching)
 
 ---
 
@@ -655,8 +662,10 @@ module.exports = {
     return [{ source: '/(.*)', headers: securityHeaders }]
   },
 }
-// CSP 的 nonce 需要每個請求不同，建議在 middleware.ts 裡產生並設定
+// CSP 的 nonce 需要每個請求不同，要在 proxy.ts 裡產生並設定（Next.js 15 以前叫 middleware.ts）
 ```
+
+`proxy.ts` 的寫法見 [Next.js App Router 重點](/frontend/nextjs-app-router)。
 
 ### Nginx
 
@@ -672,6 +681,8 @@ add_header Cross-Origin-Opener-Policy "same-origin" always;
 add_header Cross-Origin-Resource-Policy "same-origin" always;
 add_header Content-Security-Policy "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" always;
 ```
+
+⚠️ 只要某個 `location` 裡也寫了 `add_header`，這裡設的就全部不會繼承，見 [add_header 的繼承陷阱](/devops/nginx-directives)。
 
 ### 前端 fetch 帶 Cookie 和 CSRF Token
 
@@ -734,6 +745,15 @@ await fetch('https://api.example.com/transfer', {
 - [securityheaders.com](https://securityheaders.com)：快速檢查 Header
 - [CSP Evaluator](https://csp-evaluator.withgoogle.com)：檢查 CSP 有沒有漏洞
 - 瀏覽器 DevTools → Application → Cookies：檢查每個 Cookie 的屬性
+
+---
+
+## 參考資料
+
+- [JWT 驗證](/devops/jwt-validation)（後端收到 token 要檢查什麼）
+- [OAuth 2.0、OIDC 與 PKCE](/devops/oauth-oidc-pkce)（SPA 的 token 該放哪、BFF 是什麼）
+- [Zustand：用 selector 避免多餘的重新渲染](/frontend/zustand-selectors)
+- [TanStack Query](/frontend/tanstack-query)
 
 ---
 

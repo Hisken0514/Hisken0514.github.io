@@ -138,7 +138,8 @@ lsblk                               # 硬碟和分割區
 | 被刪掉但還開著的檔案 | `sudo lsof +L1`，重啟持有它的程式才會真的釋放 |
 
 ::: warning docker system prune 要小心
-`docker system prune -a --volumes` 會刪掉所有沒在用的映像和 **volume**，資料庫資料可能一起消失。
+`docker system prune -a --volumes` 會刪掉停掉的容器、所有沒在用的映像和**匿名 volume**。
+新版 Docker 不會用這個指令刪具名 volume，但 `docker volume prune -a` 和 `docker compose down -v` 會，資料庫資料就跟著消失。清理前先看 [Docker volume 的備份、還原與搬家](/devops/docker-volume-backup)。
 :::
 
 ## 五、記憶體與 CPU
@@ -356,3 +357,5 @@ flowchart TD
 - [crontab.guru](https://crontab.guru/)
 - [Linux 基本指令](/devops/linux-basics)
 - [nginx 安裝與反向代理基礎](/devops/nginx-basics)
+- [Log 管理](/devops/logging)
+- [curl 速查](/tools/curl)

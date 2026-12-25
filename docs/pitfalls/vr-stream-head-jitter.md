@@ -129,3 +129,5 @@ Application.targetFrameRate = 72;   // 和串流 fps 一樣
 - [MDN：XRViewerPose](https://developer.mozilla.org/en-US/docs/Web/API/XRViewerPose)
 - [MDN：WebXR 的空間追蹤](https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Spatial_tracking)
 - [VR 網頁串流開發筆記](/xr/vr-web-streaming)
+- [WebXR 基礎](/xr/webxr-basics)
+- [3D 數學](/wasm/3d-math)（四元數、位置和方向怎麼套用）

@@ -398,3 +398,11 @@ requestAnimationFrame（瀏覽器每 1/60 秒叫一次）
 | column-major | 矩陣按「一欄一欄」存放 |
 | WASM 線性記憶體 | WASM 與 JS 共用的一大塊位元組 |
 | draw call | 叫 GPU 畫一批三角形的一次呼叫 |
+
+### 相關筆記
+
+- [3D 數學：向量、矩陣、四元數](/wasm/3d-math)：第六、七節的內積、外積、矩陣相乘從頭講起
+- [WebGL 基礎](/wasm/webgl-basics)：JS 那一半怎麼把三角形畫出來
+- [Rust 編成 WASM](/wasm/rust-to-wasm)：建置步驟，以及用 `wasm-bindgen` 直接傳字串、物件的做法
+- [Rust 所有權與借用](/languages/rust/ownership)：看不懂 `&mut`、`mem::forget` 時先看這篇
+- [Pointer Events](/frontend/pointer-events)：搖桿、拖曳、雙指捏合的輸入處理

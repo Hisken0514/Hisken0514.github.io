@@ -250,7 +250,7 @@ export const glossary: GlossaryTerm[] = [
     term: 'SameSite',
     group: 'Cookie 屬性',
     what: 'Cookie 屬性：控制跨站請求時要不要帶上 Cookie，有 Strict、Lax、None 三種值。',
-    uses: ['Lax（預設）：一般網站首選，防大部分 CSRF', 'Strict：銀行、後台', 'None：第三方嵌入，必須加 Secure'],
+    uses: ['Lax：一般網站首選，防大部分 CSRF（Chrome 沒寫時的預設值，其他瀏覽器不一定）', 'Strict：銀行、後台', 'None：第三方嵌入，必須加 Secure'],
     example: 'Set-Cookie: sid=abc; SameSite=Lax',
     related: ['csrf', 'cookie'],
     link: STORAGE,

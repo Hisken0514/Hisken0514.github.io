@@ -307,7 +307,7 @@ location / {
     proxy_set_header Upgrade $http_upgrade;  # WebSocket 升級
     proxy_set_header Connection "upgrade";
     proxy_set_header Host $host;
-    proxy_buffering off;                     # 關掉緩衝，不然延遲會變高、一頓一頓
+    proxy_buffering off;                     # 給 SSE、串流 HTTP 用的，WebSocket 不受影響
     proxy_read_timeout 3600s;                # 預設 60 秒，玩一陣子就會斷
     proxy_send_timeout 3600s;
 }
@@ -316,7 +316,7 @@ location / {
 | 問題 | 症狀 |
 |---|---|
 | 沒設 `Upgrade` / `Connection` | 網頁打得開，但沒有畫面 |
-| `proxy_buffering` 沒關 | 延遲變高、一頓一頓 |
+| 改用 SSE 或串流 HTTP 時，`proxy_buffering` 沒關 | 資料積著不送，最後才一次收到 |
 | 逾時用預設 60 秒 | 玩一陣子就斷線 |
 | 防火牆 / WAF 擋 WebSocket、限連線時間 | 隨機斷線、被限速 |
 | 主機上傳頻寬不夠 | 位元率一直被降 |
@@ -372,3 +372,4 @@ Profiler 上出現大量 33～66 ms 的尖峰，原因是**每幀都在配置新
 - [遊戲引擎原生插件拿不到 D3D11 裝置](/pitfalls/native-plugin-d3d11)
 - [串流畫面閃爍、花屏](/pitfalls/video-stream-artifacts)
 - [nginx 安裝與反向代理基礎](/devops/nginx-basics)
+- [WebCodecs 基礎](/xr/webcodecs-basics)、[WebXR 基礎](/xr/webxr-basics)、[3D 數學](/wasm/3d-math)

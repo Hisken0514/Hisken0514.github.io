@@ -156,7 +156,12 @@ CMD ["node", "server.js"]
 
 # shell 形式：透過 /bin/sh -c 執行，可以用 $變數，但程式收不到 SIGTERM
 CMD node server.js
+
+# 需要 shell 又要收得到訊號：最後一個指令前面加 exec
+CMD echo "port=$PORT" && exec node server.js
 ```
+
+收不到 SIGTERM 時，`docker stop` 要等 10 秒才強制結束，每次部署都會卡住，見[容器起不來怎麼查](/devops/container-debugging)。
 
 | 情況 | 容器實際執行 |
 |---|---|
@@ -193,6 +198,8 @@ COPY . .
 
 原則：**不常變的放前面，常變的放後面。**
 
+用 pnpm 的專案，相依套件的 build script 預設會被擋下，要先設定允許清單，見 [pnpm 在 Docker 建置時擋下套件的 build script](/pitfalls/pnpm-ignored-build-scripts)。Python 專案的寫法見 [Python 專案環境](/languages/python/project-uv)。
+
 ## 五、.dockerignore
 
 放在 Dockerfile 旁邊，`COPY . .` 時會排除這些檔案：
@@ -226,7 +233,7 @@ COPY . .
 RUN npm run build                    # 產生 /app/dist
 
 # ── 第二階段：執行 ──
-FROM nginx:1.27-alpine
+FROM nginx:1.30-alpine
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
@@ -271,3 +278,5 @@ docker image prune                          # 清掉沒在用的映像
 - [Docker：Best practices](https://docs.docker.com/build/building/best-practices/)
 - [Docker：Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
 - [docker-compose.yml 寫法速查](/devops/docker-compose-yaml)
+- [容器起不來怎麼查](/devops/container-debugging)
+- [GitHub Actions](/devops/github-actions)（在 CI 建映像、推到 GHCR）

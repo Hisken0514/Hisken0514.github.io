@@ -27,7 +27,7 @@ flowchart LR
   S --> C2[db 容器]
 ```
 
-- 程式碼合併到 `main` → GitHub Actions 自動建映像、推到 GHCR
+- 程式碼合併到 `main` → GitHub Actions 自動建映像、推到 GHCR（workflow 寫法見 [GitHub Actions](/devops/github-actions)）
 - 伺服器**不放原始碼**，只放 `docker-compose.yml` 和 `.env`，從 GHCR 拉映像來跑
 
 > 重點：伺服器上的資料夾只需要兩個檔案。原始碼、建置都在 CI 做完。
@@ -84,7 +84,7 @@ echo '<token>' | docker login ghcr.io -u <GitHub帳號> --password-stdin
 ### 3-2. 確認伺服器環境
 
 ```bash
-docker compose version     # Compose v2
+docker compose version     # 有印出版本就好（中間是空格，不是舊版的 docker-compose）
 uname -m                   # x86_64 或 aarch64，要和映像的架構一致
 ```
 
@@ -145,6 +145,8 @@ docker compose logs --tail=50 api
 docker compose logs --tail=50 api | grep -v "   at "   # 過濾掉 .NET / Java 的 stack trace
 ```
 
+log 看不出原因時，照[容器起不來怎麼查](/devops/container-debugging)，從 exit code 往下找。
+
 ## 五、之後更新版本
 
 ```bash
@@ -158,12 +160,16 @@ docker compose ps
 - 要固定版本：`.env` 加 `TAG=sha-xxxxxxx`，對應 compose 裡的 `${TAG:-latest}`
 - 想退版：把 `TAG` 改回上一版，再 `up -d`
 
+::: warning 退版不會把資料庫一起退回去
+新版如果已經跑過 migration，舊版程式可能讀不懂新的資料表。更新前先[備份資料庫](/database/postgresql-backup-restore)，破壞性的修改（刪欄位、改型別）和程式分兩次上線。
+:::
+
 ## 六、常用指令
 
 ```bash
 docker compose ps                                  # 狀態
 docker compose logs -f api                         # 即時看 log
-docker compose restart api                         # 重啟某個服務
+docker compose restart api                         # 重啟某個服務（改過 .env 要用 up -d）
 docker compose exec db psql -U postgres            # 進資料庫
 docker compose exec api sh                         # 進容器裡面
 docker compose down                                # 停掉並移除容器（資料還在）
@@ -171,6 +177,7 @@ docker compose down                                # 停掉並移除容器（資
 
 ::: danger 不要在正式站用 down -v
 `docker compose down -v` 會連 **volume 一起刪掉**，資料庫和上傳的檔案全部消失。
+平常就要有備份，見 [Docker volume 的備份、還原與搬家](/devops/docker-volume-backup)。
 :::
 
 ## 七、每一步都要有「確認」

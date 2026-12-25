@@ -38,7 +38,7 @@ drwxr-xr-x 2 root root 4096 nginx.conf
 ```yaml
 services:
   web:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
 ```
@@ -95,7 +95,7 @@ docker compose up -d
 ```yaml
 services:
   web:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     volumes:
       - type: bind
         source: ./nginx.conf

@@ -99,3 +99,4 @@ PostgreSQL、MySQL 的官方映像只在**第一次初始化資料庫**時套用
 - [Docker Compose：環境變數](https://docs.docker.com/compose/how-tos/environment-variables/)
 - [Docker：docker compose up](https://docs.docker.com/reference/cli/docker/compose/up/)
 - [Docker Compose 部署流程](/devops/docker-compose-deploy)
+- [容器起不來怎麼查：狀態、log、exit code](/devops/container-debugging)
