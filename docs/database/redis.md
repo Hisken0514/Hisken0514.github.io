@@ -193,6 +193,7 @@ lock:order:42
 ### 1. 快取（Cache-Aside）
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
   A[API 收到請求] --> B{Redis 有嗎？}
   B -- 有 --> C[直接回傳]

@@ -19,7 +19,8 @@ decide:
 ## 一、整體架構
 
 ```mermaid
-flowchart LR
+%%{init: {"htmlLabels": false, "flowchart": {"wrappingWidth": 400}}}%%
+flowchart TB
   G[遊戲引擎<br/>Unity / Unreal] -- 每眼一台攝影機 --> T[GPU 貼圖]
   T -- CopyResource<br/>不讀回 CPU --> E[NVENC<br/>硬體編碼 AV1]
   E -- 一幀一個封包 --> W[WebSocket]
@@ -240,6 +241,7 @@ layer.fixedFoveation = 0   // 關閉注視點渲染，邊緣也維持清晰
 - 起始值**保守**：每一步都確認網路撐得住才加
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
   A[起始 20 Mbps] --> B{過去 1 秒<br/>丟 2 幀以上<br/>或排隊到 3？}
   B -- 是 --> C[降一點]

@@ -20,6 +20,7 @@ decide:
 nginx 是網頁伺服器，部署時最常拿來當**反向代理**：使用者只跟 nginx 講話，nginx 再把請求轉給後面真正的應用程式。
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
   U[使用者瀏覽器] -- HTTPS 443 --> N[nginx]
   N -- HTTP 127.0.0.1:18000 --> A[應用程式容器]

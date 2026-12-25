@@ -229,6 +229,7 @@ dig @1.1.1.1   app.example.com +short   # 公開 DNS
 ## 八、排查流程：網域連不到
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   A[網域連不到] --> B{dig +short 有回 IP 嗎？}
   B -- 沒有 NXDOMAIN --> C[記錄沒建 / 建錯 DNS 伺服器 / 拼錯]

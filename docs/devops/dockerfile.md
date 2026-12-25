@@ -19,6 +19,7 @@ decide:
 ## 一、映像、容器、Dockerfile 的關係
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
   D[Dockerfile<br/>食譜] -- docker build --> I[映像 Image<br/>做好的便當]
   I -- docker run --> C1[容器 Container<br/>正在吃的便當]

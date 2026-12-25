@@ -18,6 +18,7 @@ decide:
 ## 一、整體架構
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
   GH[GitHub repo] -- push main --> GA[GitHub Actions]
   GA -- 建映像 --> R[(GHCR 映像倉庫)]

@@ -82,6 +82,7 @@ Signature: (CA 用私鑰簽的)
 ### 憑證鏈（chain of trust）
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   R[根憑證 Root CA<br/>內建在作業系統、瀏覽器] -- 簽發 --> I[中繼憑證 Intermediate CA]
   I -- 簽發 --> L[你的網站憑證 Leaf]

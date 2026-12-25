@@ -336,6 +336,7 @@ cron 執行時的 `PATH` 很短，找不到指令時改寫完整路徑（`which 
 ## 十一、伺服器出問題時的檢查順序
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   A[網站掛了] --> B{systemctl status / docker compose ps<br/>服務有在跑嗎？}
   B -- 沒有 --> C[journalctl -u 服務 / docker compose logs<br/>看錯誤原因]
