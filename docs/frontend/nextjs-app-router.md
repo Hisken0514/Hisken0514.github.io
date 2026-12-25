@@ -88,6 +88,7 @@ export default function LikeButton({ postId }: { postId: number }) {
 
 ::: danger 'use client' 的元件一樣會在伺服器跑一次
 第一次載入時，伺服器會先執行它來產生 HTML。直接寫 `window`、`localStorage` 會出錯，要放進 `useEffect` 或事件處理函式。
+兩邊畫出來不一樣時會發生什麼、時間和深色模式怎麼處理，見 [SSR 與 hydration](/frontend/ssr-hydration)。
 :::
 
 ## 三、快取：先搞清楚是哪一種模式

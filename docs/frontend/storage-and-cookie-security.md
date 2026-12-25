@@ -195,7 +195,7 @@ persist(storeFn, { name: 'offline-drafts', storage: idbStorage })
 ### 要注意的地方
 
 - **不要存敏感資料**：預設存在 localStorage，遇到 XSS 會被直接讀走，所以 token 不要放這裡
-- **SSR 會出現 hydration mismatch**：伺服器端沒有 localStorage，在 Next.js 裡，畫面第一次渲染時可能還是預設值。可以用 `skipHydration: true` 搭配 `useStore.persist.rehydrate()` 自己控制讀回時機，或在讀回完成前先不顯示相關 UI
+- **SSR 時會先看到預設值**：伺服器端沒有 localStorage，在 Next.js 裡，畫面第一次渲染一定是預設值，讀回後才跳成存的值（原因見 [SSR 與 hydration](/frontend/ssr-hydration)）。可以用 `skipHydration: true` 搭配 `useStore.persist.rehydrate()` 自己控制讀回時機，或在讀回完成前先不顯示相關 UI
 - **IndexedDB 是非同步的**：讀回會有延遲，可以用 `useStore.persist.hasHydrated()` 判斷資料是否已經讀回
 
 > 💡 簡單說，`persist` 就是 Zustand 和瀏覽器儲存之間的橋樑。你寫程式時照常使用 Zustand，存檔和讀檔都由它自動處理。

@@ -120,6 +120,7 @@ export const glossary: GlossaryTerm[] = [
     what: '把已存的資料或伺服器渲染的 HTML「接上」前端狀態的過程。persist 讀回 localStorage、SSR 頁面在瀏覽器接手都叫 hydration。',
     uses: ['persist 讀回資料完成後才顯示 UI', 'SSR 時伺服器和瀏覽器內容不一致會出現 hydration mismatch'],
     related: ['persist', 'ssr'],
+    link: '/frontend/ssr-hydration',
   },
   {
     id: 'tanstack-query',
@@ -151,6 +152,7 @@ export const glossary: GlossaryTerm[] = [
     what: '在伺服器先把頁面渲染成 HTML 再送給瀏覽器，瀏覽器再接手變成可互動的頁面。',
     uses: ['Next.js、Nuxt 等框架', '加快首次載入、利於 SEO', '伺服器端沒有 localStorage，要注意 hydration'],
     related: ['hydration'],
+    link: '/frontend/ssr-hydration',
   },
 
   // ───────── 登入與驗證 ─────────

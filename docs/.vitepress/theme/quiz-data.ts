@@ -788,6 +788,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'standalone 不包含靜態檔，要另外 COPY .next/static 和 public。',
   },
+  {
+    id: 'ssr-1',
+    note: '/frontend/ssr-hydration',
+    q: 'SSR 的頁面已經看得到按鈕，但按了沒反應，過兩秒才正常。最可能的原因？',
+    options: [
+      '伺服器太慢',
+      'JS 還沒下載、執行完，事件還沒接上去（hydration 未完成）',
+      'CSS 還沒載入',
+      'API 回傳 401',
+    ],
+    answer: 1,
+    explain: 'SSR 先送 HTML，所以看得到；onClick 要等 hydration 完成才會接上。空窗的長短取決於 JS 的大小和手機的速度。',
+  },
+  {
+    id: 'ssr-2',
+    note: '/frontend/ssr-hydration',
+    q: '元件第一次渲染時從 localStorage 讀到 dark，設定 className="dark"，伺服器畫的是 light，其他都一樣。正式環境會怎樣？',
+    options: [
+      'React 會自動改成 dark',
+      '畫面一直停在 light，而且 Console 沒有錯誤',
+      '整頁變成空白',
+      '重新整理兩次就會正常',
+    ],
+    answer: 1,
+    explain: '只有屬性不同時，React 不會修正。開發模式會提醒 This won\'t be patched up，正式環境則完全沒有訊息。',
+  },
+  {
+    id: 'ssr-3',
+    note: '/frontend/ssr-hydration',
+    q: '兩邊都寫 toLocaleString(\'zh-TW\', { timeZone: \'Asia/Taipei\' })，為什麼還是可能 hydration mismatch？',
+    options: [
+      '時區名稱在伺服器上無效',
+      'Node 和瀏覽器內建的語言資料不同，空白字元等細節可能不一樣',
+      'toLocaleString 每次結果都是隨機的',
+      '伺服器不支援中文',
+    ],
+    answer: 1,
+    explain: '實際比對，Node 22 在日期和時間中間用的是窄空白（U+2009），Chromium 用一般空白。格式化只在其中一邊做，就不會有這個問題。',
+  },
+  {
+    id: 'ssr-4',
+    note: '/frontend/ssr-hydration',
+    q: '要在 SSR 的頁面安全地讀 localStorage 又不出現 mismatch，哪個做法最合適？',
+    options: [
+      'typeof window 判斷，兩邊畫不同的內容',
+      'useSyncExternalStore，第三個參數給伺服器和 hydration 時用的值',
+      '用 suppressHydrationWarning 蓋掉',
+      '把元件標成 use client 就好',
+    ],
+    answer: 1,
+    explain: 'React 會先用第三個參數完成 hydration，再換成真正的值。suppressHydrationWarning 只是不提醒，畫面會停在伺服器的值；use client 的元件一樣會在伺服器執行。',
+  },
+  {
+    id: 'ssr-5',
+    note: '/frontend/ssr-hydration',
+    q: '自己寫 SSR，用 <script>window.__DATA__ = JSON.stringify(data)</script> 傳資料，有什麼問題？',
+    options: [
+      '沒有問題，JSON.stringify 會跳脫所有符號',
+      '資料裡有 </script> 時，後面的內容會被當成 HTML 執行',
+      'JSON 不能放中文',
+      '瀏覽器讀不到 window 變數',
+    ],
+    answer: 1,
+    explain: 'JSON.stringify 不會處理 <。把 < 換成 \\u003c 就安全，解析出來的值完全相同。',
+  },
 
   // ───────── IaaS / PaaS / SaaS ─────────
   {
