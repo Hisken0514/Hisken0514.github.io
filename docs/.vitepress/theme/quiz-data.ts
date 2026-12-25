@@ -1051,6 +1051,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '第一個還沒好，元件就停在那裡，第二個根本還沒開始。沒有先後關係的資料要同時抓。',
   },
+  {
+    id: 'test-1',
+    note: '/frontend/testing',
+    q: '測試裡 render 之後立刻用 getByText 找 API 回來的資料，錯誤訊息裡看到畫面是「載入中…」。該怎麼改？',
+    options: [
+      '加上 setTimeout 等 2 秒',
+      '改用 await screen.findByText，它會等資料出現',
+      '改用 queryByText',
+      '把 API 改成同步',
+    ],
+    answer: 1,
+    explain: 'getBy 是「現在就應該在」。findBy 會一直重試到出現或逾時，適合等 API 和動畫。',
+  },
+  {
+    id: 'test-2',
+    note: '/frontend/testing',
+    q: '用 getByRole(\'button\') 找不到畫面上明明看得到的按鈕，最可能的原因？',
+    options: [
+      'Testing Library 有 bug',
+      '元件用的是 <div onClick>，不是真的 <button>',
+      '按鈕沒有 class',
+      '要先安裝瀏覽器',
+    ],
+    answer: 1,
+    explain: '這也是鍵盤和螢幕報讀軟體的使用者找不到它的原因。該修的是元件，不是改用 class 去找。',
+  },
+  {
+    id: 'test-3',
+    note: '/frontend/testing',
+    q: '哪一種功能不適合用 jsdom 測，要改用 Playwright？',
+    options: [
+      '表單驗證後顯示錯誤訊息',
+      '捲到底部才載入更多（依賴元素的位置和尺寸）',
+      '按下按鈕後清單多一筆',
+      'API 失敗時顯示提示',
+    ],
+    answer: 1,
+    explain: 'jsdom 沒有排版，寬高永遠是 0，也沒有 IntersectionObserver。跟尺寸、捲動、繪圖有關的都要用真的瀏覽器。',
+  },
+  {
+    id: 'test-4',
+    note: '/frontend/testing',
+    q: '把元件的 state 從兩個合併成一個，畫面行為完全沒變，測試卻壞了。這代表？',
+    options: [
+      '重構寫錯了',
+      '測試測到了內部寫法，而不是使用者看到的行為',
+      '測試框架版本太舊',
+      '應該把測試刪掉',
+    ],
+    answer: 1,
+    explain: '好的測試在行為不變時不會壞。改成從畫面找元素、檢查畫面上的結果。',
+  },
+  {
+    id: 'test-5',
+    note: '/frontend/testing',
+    q: 'E2E 測試在自己電腦都過，在 CI 上偶爾失敗。最常見的原因是？',
+    options: [
+      'CI 的瀏覽器版本太新',
+      '用固定秒數等待，CI 比較慢就來不及',
+      '測試寫太多',
+      'CI 沒有螢幕',
+    ],
+    answer: 1,
+    explain: '不要用 waitForTimeout。用 await expect(…).toBeVisible() 這種會自動重試的寫法，慢的機器也等得到。',
+  },
 
   // ───────── IaaS / PaaS / SaaS ─────────
   {

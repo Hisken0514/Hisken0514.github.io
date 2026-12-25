@@ -620,6 +620,16 @@ export const glossary: GlossaryTerm[] = [
     link: '/tools/vite',
   },
   {
+    id: 'playwright',
+    term: 'Playwright',
+    group: '工具',
+    what: '用程式操作真的瀏覽器（Chromium、Firefox、WebKit）的測試工具，可以模擬手機、攔截請求、截圖、錄下每一步。',
+    uses: ['登入、下單這類關鍵流程的端對端測試', '檢查手機版排版', '沒有 iPhone 時先用 WebKit 看畫面'],
+    example: "await page.getByRole('button', { name: '新增' }).click()",
+    related: ['ci-cd', 'vite'],
+    link: '/frontend/testing',
+  },
+  {
     id: 'github-actions',
     term: 'GitHub Actions',
     group: '工具',
