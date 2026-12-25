@@ -205,3 +205,4 @@ Chrome 的 Performance 面板可以把 CPU 調慢 4～6 倍，模擬一般手機
 - [React Compiler：Introduction](https://react.dev/learn/react-compiler/introduction)
 - [Zustand：用 selector 避免多餘的重新渲染](/frontend/zustand-selectors)
 - [React hooks：useEffect](/frontend/react-hooks-useeffect)
+- [網頁效能：LCP、INP、CLS](/frontend/web-vitals)

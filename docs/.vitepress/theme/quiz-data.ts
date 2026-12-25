@@ -1196,6 +1196,46 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: '瀏覽器在空間不足時可能清掉整個網站的資料，使用者清除瀏覽紀錄或換裝置也會不見。唯一的一份要存到伺服器，或提供匯出的功能。',
   },
+  {
+    id: 'cwv-1',
+    note: '/frontend/web-vitals',
+    q: '為了加快速度，把頁面上所有圖片都加上 loading="lazy"，結果 LCP 反而變慢。為什麼？',
+    options: ['lazy 會降低圖片的畫質', '最上面的首圖也被延後下載了', '瀏覽器不支援太多張 lazy 圖片', 'lazy 會讓圖片下載兩次'],
+    answer: 1,
+    explain: 'lazy 的圖要等到排版完成、確定在畫面附近才開始下載。首圖一開始就看得到，延後只有壞處，測試從 2.9 秒變成 6.6 秒。第一個畫面看不到的圖才加。',
+  },
+  {
+    id: 'cwv-2',
+    note: '/frontend/web-vitals',
+    q: '按下「篩選」後要計算 300 ms。想讓 INP 變好，下面哪個做法有效？',
+    options: ['把函式改成 async', '計算前加一行 await Promise.resolve()', '先更新畫面，用 scheduler.yield() 或 setTimeout 讓出主執行緒，再計算', '把 onclick 改成 addEventListener'],
+    answer: 2,
+    explain: 'INP 量的是到下一次畫面更新的時間，要讓瀏覽器有機會先畫一次。Promise.resolve() 是微任務，會在畫面更新之前全部做完，等於沒有讓出來。',
+  },
+  {
+    id: 'cwv-3',
+    note: '/frontend/web-vitals',
+    q: 'Lighthouse 的效能分數是 100 分，但使用者抱怨「按了都沒反應」。最合理的解釋是？',
+    options: ['Lighthouse 只看載入過程，沒有人在操作，量不到 INP', '使用者的瀏覽器太舊', 'Lighthouse 的分數是隨機的', '使用者的網路太慢'],
+    answer: 0,
+    explain: 'Lighthouse 是實驗室測試，不會去點你的按鈕。要知道互動的速度，用 DevTools 錄下操作，或用 web-vitals 收集真實使用者的 INP。',
+  },
+  {
+    id: 'cwv-4',
+    note: '/frontend/web-vitals',
+    q: '文章中的圖片載入後會把下面的文字往下推。最簡單的修正方式是？',
+    options: ['加上 loading="lazy"', '把圖片換成 WebP', '加上 fetchpriority="high"', '在 <img> 寫上 width 和 height'],
+    answer: 3,
+    explain: '瀏覽器用寬高算出比例，圖片還沒下載就先把位置留好。搭配 CSS 的 width: 100%; height: auto，圖片一樣會跟著畫面縮放。',
+  },
+  {
+    id: 'cwv-5',
+    note: '/frontend/web-vitals',
+    q: '首圖已經加了 fetchpriority="high"，但在自己的伺服器上 LCP 完全沒有變快。接下來最該做的是？',
+    options: ['把所有圖片都設成 high', '把首圖的檔案縮小', '改成用 JavaScript 載入首圖', '把首圖移到 CSS 背景'],
+    answer: 1,
+    explain: '優先順序要伺服器配合才有用，有些伺服器會讓所有檔案平分頻寬。縮小檔案則永遠有效，測試時從 6.6 秒變成 2.6 秒。全部設成 high 等於沒有設定。',
+  },
 
   // ───────── IaaS / PaaS / SaaS ─────────
   {

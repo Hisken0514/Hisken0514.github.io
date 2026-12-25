@@ -181,3 +181,4 @@ DevTools 的 Network 面板，看 Size 欄：
 - [MDN：HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching)
 - [更新網站後，手機把新舊版的檔案混著用](/pitfalls/stale-cache-mixed-versions)
 - [nginx 設定檔指令速查](/devops/nginx-directives)
+- [網頁效能：LCP、INP、CLS](/frontend/web-vitals)
