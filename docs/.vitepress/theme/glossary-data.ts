@@ -525,6 +525,16 @@ export const glossary: GlossaryTerm[] = [
     related: ['github-actions', 'vitepress'],
   },
   {
+    id: 'rebase',
+    term: 'rebase',
+    group: '工具',
+    what: 'Git 的操作：把自己分支上的 commit，一個一個重新接到另一個分支的最新位置後面，讓歷史保持一直線。',
+    uses: ['推上去之前，先接到最新的 main 後面', 'commit 的編號會全部改變，別人也在用的分支不能做'],
+    example: 'git fetch origin\ngit rebase origin/main\ngit push --force-with-lease',
+    related: ['ci-cd'],
+    link: '/tools/git-branch-merge-rebase',
+  },
+  {
     id: 'github-actions',
     term: 'GitHub Actions',
     group: '工具',

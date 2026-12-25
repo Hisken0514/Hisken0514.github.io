@@ -793,6 +793,71 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: 'SaaS 是完整的軟體服務，使用者只需要用，不用管任何底層。',
   },
+  {
+    id: 'git-1',
+    note: '/tools/git-branch-merge-rebase',
+    q: '哪一種分支可以放心 rebase？',
+    options: [
+      'main',
+      '全組一起開發的 develop',
+      '自己開的、只有自己在推的功能分支',
+      '任何分支都可以，只要用 --force',
+    ],
+    answer: 2,
+    explain: 'rebase 會換掉 commit 的編號。別人如果用了舊的 commit，兩邊的歷史就對不起來。',
+  },
+  {
+    id: 'git-2',
+    note: '/tools/git-branch-merge-rebase',
+    q: '執行 git rebase main 遇到衝突，想整個檔案都留「自己分支」的版本。要用哪個？',
+    options: [
+      'git checkout --ours 檔案',
+      'git checkout --theirs 檔案',
+      'git checkout main 檔案',
+      'git rebase --skip',
+    ],
+    answer: 1,
+    explain: 'rebase 是站在 main 上，把你的 commit 套過去，所以 ours 是 main、theirs 才是你的。和 merge 剛好相反。',
+  },
+  {
+    id: 'git-3',
+    note: '/tools/git-branch-merge-rebase',
+    q: 'rebase 之後 git push 被拒絕。最安全的做法是？',
+    options: [
+      'git push --force',
+      'git push --force-with-lease',
+      'git pull 之後再 push',
+      '刪掉遠端分支重推',
+    ],
+    answer: 1,
+    explain: '遠端如果有你沒看過的 commit，--force-with-lease 會停下來。這時候 git pull 會把 rebase 前的舊 commit 又合併回來。',
+  },
+  {
+    id: 'git-4',
+    note: '/tools/git-branch-merge-rebase',
+    q: '用 git stash 收起修改、切到別的分支，卻發現剛才新增的檔案還在。為什麼？',
+    options: [
+      'stash 失敗了',
+      '預設不包含沒追蹤過的新檔案，要加 -u',
+      '新檔案要先刪掉',
+      'stash 只能收一個檔案',
+    ],
+    answer: 1,
+    explain: 'git stash -u 才會一起收起新檔案。或用 git worktree 在另一個資料夾開分支，完全不用動現在的修改。',
+  },
+  {
+    id: 'git-5',
+    note: '/tools/git-branch-merge-rebase',
+    q: '功能分支用 Squash and merge 合併後，git branch -d 說 not fully merged。該怎麼想？',
+    options: [
+      '合併失敗了，要再合併一次',
+      'squash 產生的是全新的 commit，Git 看不出來已經合併；確認過就用 -D 刪',
+      '遠端的分支還沒刪',
+      '要先 rebase 才能刪',
+    ],
+    answer: 1,
+    explain: 'main 上只有一個新的 commit，分支原本的 commit 並不在 main 的歷史裡，所以 Git 認為還沒合併。',
+  },
 
   // ───────── nginx ─────────
   {
