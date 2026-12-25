@@ -1809,6 +1809,38 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'P 幀沒辦法單獨解開，所以一定要從前一個關鍵幀開始。要精確就重新編碼。',
   },
+  {
+    id: 'jq-1',
+    note: '/tools/jq',
+    q: 'ID=3 之後執行 jq --arg id "$ID" \'.items[] | select(.id == $id)\' orders.json，明明有 id 是 3 的資料卻沒有輸出，也沒有錯誤。為什麼？',
+    options: ['--arg 傳進去的一定是文字，"3" 和 3 不相等', 'jq 不支援 shell 變數', '少加了 -r', 'select 只能用在最外層'],
+    answer: 0,
+    explain: '數字、布林值、陣列要用 --argjson 傳，才會保留型別。--arg 適合名稱、狀態這類文字。',
+  },
+  {
+    id: 'jq-2',
+    note: '/tools/jq',
+    q: '設定檔是 {"debug": false}，執行 jq \'.debug // true\' 會得到什麼？',
+    options: ['false', 'null', 'true', '錯誤'],
+    answer: 2,
+    explain: '// 在左邊是 null 或 false 時都會用右邊的值。布林值的預設要寫成 if has("debug") then .debug else true end。',
+  },
+  {
+    id: 'jq-3',
+    note: '/tools/jq',
+    q: '執行 jq \'.version = "2.0.0"\' package.json > package.json 之後會怎樣？',
+    options: ['版本成功更新', 'package.json 變成空的', '檔案不變，並顯示權限錯誤', '原本的內容後面多一份新的'],
+    answer: 1,
+    explain: '> 會在 jq 執行之前就先把檔案清空，jq 讀到的是空檔案。先輸出到暫存檔，成功後再用 mv 蓋過去。',
+  },
+  {
+    id: 'jq-4',
+    note: '/tools/jq',
+    q: '在 CI 裡用 jq \'.status == "ok"\' 檢查健康狀態，結果是 false，CI 卻顯示成功。要加什麼？',
+    options: ['-r', '-c', '-s', '-e'],
+    answer: 3,
+    explain: 'jq 只要沒有語法錯誤，結束代碼就是 0。加上 -e 之後，結果是 false 或 null 時結束代碼會是 1，CI 才會判定失敗。',
+  },
 
   // ───────── nginx ─────────
   {

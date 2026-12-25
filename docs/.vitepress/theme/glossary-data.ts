@@ -672,6 +672,15 @@ export const glossary: GlossaryTerm[] = [
     link: '/frontend/testing',
   },
   {
+    id: 'jq',
+    term: 'jq',
+    group: '工具',
+    what: '在終端機查詢、篩選、修改 JSON 的指令，常接在 curl、docker、gh 後面。',
+    uses: ['從 API 回應裡挑出需要的欄位', '篩選 JSON 格式的 log', '在腳本裡修改 package.json'],
+    example: "curl -s https://api.example.com/orders | jq -r '.items[].id'",
+    link: '/tools/jq',
+  },
+  {
     id: 'github-actions',
     term: 'GitHub Actions',
     group: '工具',

@@ -196,5 +196,6 @@ curl -b jar.txt https://app.example.com/api/me     # 帶著 Cookie
 ## 參考資料
 
 - 本機說明：`man curl`、`curl --help all`（curl 8.5）
+- [jq：查詢和修改 JSON](/tools/jq)
 - [HTTP 方法與狀態碼](/frontend/http-methods-status)
 - [DNS 與 dig 指令](/devops/dns-dig)

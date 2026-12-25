@@ -222,7 +222,7 @@ jq -s 'map(select(.ms > 1000)) | sort_by(-.ms) | .[:10]' api.log
 jq -r 'select(.status) | .status' api.log | sort | uniq -c
 ```
 
-如果有幾行不是 JSON（例如啟動時的警告），`jq` 會停在那裡。先用 `grep '^{'` 濾掉。
+如果有幾行不是 JSON（例如啟動時的警告），`jq` 會停在那裡。先用 `grep '^{'` 濾掉，或改用 `jq -R 'fromjson? | …'` 自動跳過（更多用法見 [jq](/tools/jq)）。
 
 ## 五、等級怎麼選
 
