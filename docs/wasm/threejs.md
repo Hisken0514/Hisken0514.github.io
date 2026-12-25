@@ -253,7 +253,7 @@ Three.js 另外提供 `three/webgpu`，用 WebGPU 畫，不支援時自動退回
 - [ ] 畫面靜止時，GPU 使用率會降下來嗎？
 - [ ] `setPixelRatio` 有沒有設上限？
 - [ ] 換模型、離開頁面時有 `dispose` 嗎？
-- [ ] 模型有壓縮過嗎？
+- [ ] 模型有[壓縮過](/wasm/gltf-assets)嗎？
 - [ ] 用 iPhone 開著五分鐘，頁面會不會自己重新載入？
 - [ ] 舊教學的 `THREE.Clock` 已經標示棄用，新程式改用 `THREE.Timer`
 

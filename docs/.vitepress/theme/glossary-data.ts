@@ -1729,6 +1729,17 @@ export const glossary: GlossaryTerm[] = [
     link: '/wasm/threejs',
   },
   {
+    id: 'gltf',
+    term: 'glTF',
+    full: 'GL Transmission Format',
+    group: 'WASM 與 3D',
+    what: '網頁 3D 模型的標準檔案格式，裝著形狀、材質、貼圖、動畫和零件的階層。.gltf 是 JSON 加上外部檔案，.glb 是全部包成一個檔案。',
+    uses: ['從 Blender 匯出模型放進網頁', '用 gltf-transform 壓縮模型', '在不同 3D 工具之間交換檔案'],
+    example: 'npx gltf-transform inspect model.glb',
+    related: ['threejs', 'webgl'],
+    link: '/wasm/gltf-assets',
+  },
+  {
     id: 'raycasting',
     term: '射線碰撞',
     zh: 'Raycasting',
