@@ -986,6 +986,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '逾時後重按、重新整理再送，前端都擋不住。要由後端判斷是不是同一次操作。',
   },
+  {
+    id: 'boundary-1',
+    note: '/frontend/error-boundary-suspense',
+    q: '頁面上的圖表元件渲染時出錯，結果整頁變成空白，連選單都不見。原因是？',
+    options: [
+      'CSS 沒載入',
+      '沒有錯誤邊界，React 會把整個畫面卸載',
+      '瀏覽器記憶體不足',
+      'API 回傳 500',
+    ],
+    answer: 1,
+    explain: '渲染時的錯誤沒有人接住，React 會清空整個 root。至少在最外層和每一頁的內容外面各放一個錯誤邊界。',
+  },
+  {
+    id: 'boundary-2',
+    note: '/frontend/error-boundary-suspense',
+    q: '按鈕的 onClick 裡丟出錯誤，外面有 ErrorBoundary。會發生什麼？',
+    options: [
+      '顯示錯誤畫面',
+      '邊界接不到，畫面沒有任何反應，只有 Console 有錯誤',
+      '整頁變空白',
+      'React 會自動重試',
+    ],
+    answer: 1,
+    explain: '錯誤邊界只管渲染過程。事件處理函式和 async 裡的錯誤要自己 try / catch，並告訴使用者。',
+  },
+  {
+    id: 'boundary-3',
+    note: '/frontend/error-boundary-suspense',
+    q: '元件裡寫 const user = use(fetchUser(id))，畫面一直停在載入中，伺服器不斷收到請求。為什麼？',
+    options: [
+      'fetchUser 太慢',
+      '每次渲染都建立新的 promise，等完又重新渲染、再建立一個',
+      'use 只能用在 class 元件',
+      'Suspense 沒有設 fallback',
+    ],
+    answer: 1,
+    explain: 'use 需要「同一個」promise。資料要來自有快取的地方，例如 TanStack Query，或由 Server Component 建立好傳下來。',
+  },
+  {
+    id: 'boundary-4',
+    note: '/frontend/error-boundary-suspense',
+    q: '切換分頁時，已經有的內容會先變成「載入中」再出現新的，看起來一直閃。怎麼改？',
+    options: [
+      '把 fallback 拿掉',
+      '用 startTransition 包住切換，載入期間保留舊的內容',
+      '把資料全部先抓好',
+      '加上 setTimeout 延遲',
+    ],
+    answer: 1,
+    explain: 'transition 期間 React 會留著舊畫面，並用 isPending 告訴你正在載入，可以把舊內容變半透明。',
+  },
+  {
+    id: 'boundary-5',
+    note: '/frontend/error-boundary-suspense',
+    q: '一個元件裡連續寫了兩個 useSuspenseQuery，各要 0.3 秒，結果花了 0.6 秒。怎麼縮短？',
+    options: [
+      '改用 useEffect',
+      '用 useSuspenseQueries 一次發出，或拆成兩個元件',
+      '把 Suspense 拿掉',
+      '調高 staleTime',
+    ],
+    answer: 1,
+    explain: '第一個還沒好，元件就停在那裡，第二個根本還沒開始。沒有先後關係的資料要同時抓。',
+  },
 
   // ───────── IaaS / PaaS / SaaS ─────────
   {

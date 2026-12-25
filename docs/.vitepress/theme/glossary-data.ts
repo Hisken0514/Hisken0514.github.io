@@ -499,6 +499,16 @@ export const glossary: GlossaryTerm[] = [
     link: '/tools/github-pages',
   },
   {
+    id: 'suspense',
+    term: 'Suspense',
+    group: '前端',
+    what: 'React 內建的元件：裡面的內容還沒準備好時，先顯示 fallback，好了再換上去。',
+    uses: ['延後載入的頁面（lazy）', '搭配 TanStack Query 的 useSuspenseQuery', 'Next.js 的 loading.tsx 就是它'],
+    example: '<Suspense fallback={<Skeleton />}>\n  <OrderList />\n</Suspense>',
+    related: ['ssr', 'tanstack-query'],
+    link: '/frontend/error-boundary-suspense',
+  },
+  {
     id: 'cdn',
     term: 'CDN',
     full: 'Content Delivery Network',
