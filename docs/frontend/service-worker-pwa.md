@@ -173,7 +173,7 @@ setupServiceWorker((update) => {
 
 ## 五、離線時的資料
 
-Cache Storage 適合存「檔案」，資料要存進 IndexedDB：
+Cache Storage 適合存「檔案」，資料要存進 IndexedDB（寫法見 [IndexedDB 實務](/frontend/indexeddb)）：
 
 - **讀**：連線時把清單存進 IndexedDB，離線時從那裡讀，畫面標示「資料更新於 3 小時前」
 - **寫**：離線時先存成待送清單，恢復連線再依序送出。要處理重複送出（用 [冪等](/frontend/http-methods-status) 的設計）和衝突（別人也改了同一筆）

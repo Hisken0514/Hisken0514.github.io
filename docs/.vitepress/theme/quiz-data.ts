@@ -1156,6 +1156,46 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '第二個參數表示「轉移」，所有權交給 Worker，原本的那份就變成空的。好處是不用複製：100 MB 從 74 ms 變成 0.2 ms。之後還要用的話就不能轉移。',
   },
+  {
+    id: 'idb-1',
+    note: '/frontend/indexeddb',
+    q: '待辦事項的 done 欄位存布林值，也建了索引。用 orderBy(\'done\') 查詢時會怎樣？',
+    options: ['false 在前、true 在後', '丟出錯誤，提示型別不對', '沒有錯誤，但是一筆都查不到', '自動轉成 0 和 1'],
+    answer: 2,
+    explain: '布林值不是合法的索引值，資料存得進去，但不會出現在索引裡，用索引查詢就看不到它們。要當索引的欄位改存 0 和 1。',
+  },
+  {
+    id: 'idb-2',
+    note: '/frontend/indexeddb',
+    q: '在 Dexie 的交易裡先存 A，await fetch()，再存 B。結果會是？',
+    options: ['等 fetch 完成後，A 和 B 一起存入', '程式收到錯誤，但資料已經存進去了', 'A 和 B 都沒有存，交易完整取消', 'fetch 會被瀏覽器擋下'],
+    answer: 1,
+    explain: 'IndexedDB 的交易一沒有動作就自動送出，不會等網路請求。Dexie 會丟出 PrematureCommitError，但寫入已經生效，直接重試就會變成兩份。先抓好資料，再開始交易。',
+  },
+  {
+    id: 'idb-3',
+    note: '/frontend/indexeddb',
+    q: '離線草稿要同步到伺服器，本機資料的 id 為什麼要用 UUID，不要用自動編號？',
+    options: ['UUID 查詢比較快', 'IndexedDB 不支援數字主鍵', 'UUID 比較短，節省空間', '每台裝置離線時都會從 1 開始編號，同步後會互相覆蓋'],
+    answer: 3,
+    explain: '自動編號只在同一個瀏覽器裡唯一。離線時沒有伺服器可以分配編號，由裝置自己產生 UUID，才不會撞在一起。',
+  },
+  {
+    id: 'idb-4',
+    note: '/frontend/indexeddb',
+    q: '新版網站用原生 API 把資料庫升到第 2 版，有些使用者打開後一直停在載入中。最可能的原因？',
+    options: ['另一個分頁還開著舊版網站，沒有關閉連線', '瀏覽器不支援第 2 版', '硬碟空間不足', '使用者開了無痕視窗'],
+    answer: 0,
+    explain: '升級時必須沒有其他連線。舊分頁沒有監聽 versionchange 來關閉連線的話，新分頁就會一直等。Dexie 預設會自動處理。',
+  },
+  {
+    id: 'idb-5',
+    note: '/frontend/indexeddb',
+    q: '下面哪一種資料最不適合只存在 IndexedDB？',
+    options: ['從 API 抓來的商品清單快取', '離線瀏覽用的文章', '使用者唯一的一份日記，沒有伺服器備份', '等一下就會同步的表單草稿'],
+    answer: 2,
+    explain: '瀏覽器在空間不足時可能清掉整個網站的資料，使用者清除瀏覽紀錄或換裝置也會不見。唯一的一份要存到伺服器，或提供匯出的功能。',
+  },
 
   // ───────── IaaS / PaaS / SaaS ─────────
   {

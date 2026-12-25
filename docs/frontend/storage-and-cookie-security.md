@@ -63,7 +63,7 @@ decide:
 ### IndexedDB
 - ✅ 容量大、可以建索引查詢、支援交易、能存二進位檔案
 - ✅ 非同步，不會阻塞 UI，Worker 裡也能用
-- ❌ 原生 API 很繁瑣，建議搭配 **Dexie.js** 或 **idb**
+- ❌ 原生 API 很繁瑣，建議搭配 **Dexie.js** 或 **idb**（用法和常見的坑見 [IndexedDB 實務](/frontend/indexeddb)）
 - ❌ 要處理資料庫版本遷移
 
 ### Cookie

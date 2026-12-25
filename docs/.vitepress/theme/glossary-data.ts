@@ -75,7 +75,7 @@ export const glossary: GlossaryTerm[] = [
     uses: ['離線應用（PWA）的資料', '草稿、大量快取、圖片', '通常搭配 Dexie.js 或 idb 套件使用'],
     example: "import { set, get } from 'idb-keyval'\nawait set('draft', { title: '筆記' })",
     related: ['localstorage', 'zustand'],
-    link: STORAGE,
+    link: '/frontend/indexeddb',
   },
 
   // ───────── 狀態管理 ─────────
