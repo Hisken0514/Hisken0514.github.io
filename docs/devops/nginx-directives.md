@@ -153,6 +153,7 @@ nginx 1.29.3 以後可以在 `http` 或 `server` 層寫 `add_header_inherit merg
 | `alias` | `alias /data/uploads/;` | 把路徑換成另一個資料夾（和 `root` 的差別見下面） |
 | `expires` | `expires 30d;` | 讓瀏覽器快取多久 |
 | `deny` / `allow` | `allow 10.0.0.0/8; deny all;` | 依 IP 限制存取 |
+| `limit_req` | `limit_req zone=api burst=10 nodelay;` | 限制請求頻率，見[限流](/devops/rate-limiting) |
 | `auth_basic` | `auth_basic "Admin";` | 簡易帳密保護（搭配 `auth_basic_user_file`） |
 
 ### root 和 alias 的差別

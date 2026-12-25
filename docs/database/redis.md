@@ -272,6 +272,8 @@ async function checkLoginLimit(ip: string) {
 兩個指令之間程式剛好掛掉的話，計數器就永遠沒有過期時間，那個 IP 會一直被擋。放進同一個 `multi()`，要嘛都執行、要嘛都不執行。
 :::
 
+nginx 那一層怎麼擋、令牌桶的寫法、IP 要怎麼拿才不會被繞過，見[限流](/devops/rate-limiting)。
+
 ### 4. 排行榜
 
 ```ts
