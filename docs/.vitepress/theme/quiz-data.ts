@@ -3738,6 +3738,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '內積小於 0 時把其中一個變號，就會走最短的路。',
   },
+  {
+    id: 'webgl-1',
+    note: '/wasm/webgl-basics',
+    q: 'WebGL 畫面全黑，Console 沒有任何錯誤。第一件該做的事是？',
+    options: [
+      '重新安裝顯示卡驅動程式',
+      '印出 gl.getShaderInfoLog，看 shader 有沒有編譯失敗',
+      '把 canvas 變大',
+      '改用 WebGPU',
+    ],
+    answer: 1,
+    explain: 'shader 編譯失敗時 WebGL 不會主動告訴你，要自己檢查 COMPILE_STATUS 和 LINK_STATUS。',
+  },
+  {
+    id: 'webgl-2',
+    note: '/wasm/webgl-basics',
+    q: '場景裡有 5000 個一樣的螺絲，畫面很卡。最有效的改善是？',
+    options: [
+      '每個螺絲的三角形減半',
+      '用 drawArraysInstanced，一次指令畫完全部',
+      '把顏色改成單色',
+      '每個螺絲用自己的 shader',
+    ],
+    answer: 1,
+    explain: '瓶頸通常是繪製指令的次數，不是三角形的數量。同一個模型用 instancing，位置放在另一個 buffer 裡。',
+  },
+  {
+    id: 'webgl-3',
+    note: '/wasm/webgl-basics',
+    q: '方塊只有 8 個角，為什麼要準備 24 個頂點？',
+    options: [
+      'GPU 規定頂點數要是 24 的倍數',
+      '同一個角在三個面上的法線不同，不能共用同一個頂點',
+      '為了讓畫面更清晰',
+      '因為有正面和背面',
+    ],
+    answer: 1,
+    explain: '頂點包含位置和法線。位置一樣但法線不同，就是不同的頂點，6 個面 × 4 = 24。',
+  },
+  {
+    id: 'webgl-4',
+    note: '/wasm/webgl-basics',
+    q: '手機切到別的 App 再回來，3D 畫面變成空白。該怎麼處理？',
+    options: [
+      '無法處理，只能請使用者重新整理',
+      '監聽 webglcontextlost（要 preventDefault）和 restored，恢復時重新建立所有資源',
+      '把 canvas 改成圖片',
+      '每秒重新載入頁面',
+    ],
+    answer: 1,
+    explain: '瀏覽器會收回 GPU 資源，舊的 buffer、shader、貼圖都失效了。把建立資源的程式包成函式，才能重跑一次。',
+  },
+  {
+    id: 'webgl-5',
+    note: '/wasm/webgl-basics',
+    q: '編譯 shader 出現 #version directive must occur on the first line。程式碼第一行明明就是 #version 300 es，問題在哪？',
+    options: [
+      '要寫成 #version 200',
+      '反引號後面多了一個換行，所以它其實在第二行',
+      '要用雙引號',
+      '瀏覽器不支援 WebGL2',
+    ],
+    answer: 1,
+    explain: '寫成 `#version 300 es，反引號後面要馬上接，中間不能有換行或空白行。',
+  },
 ]
 
 export const quizByNote = (path: string) => quiz.filter((q) => q.note === path)
