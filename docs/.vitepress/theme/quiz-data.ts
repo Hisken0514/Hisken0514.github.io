@@ -2539,6 +2539,66 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '假值只有 false、0、0n、空字串、null、undefined、NaN。空陣列和空物件都是真值。',
   },
+  {
+    id: 'jsdata-1',
+    note: '/languages/javascript/data-processing',
+    q: '台灣的使用者選了 2026-12-25，程式用 d.toISOString().slice(0, 10) 存檔，結果存成 12-24。為什麼？',
+    options: [
+      'slice 切錯位置',
+      'toISOString 是 UTC 時間，台灣 12/25 凌晨在 UTC 還是 12/24',
+      '瀏覽器的日期壞了',
+      '月份從 0 開始',
+    ],
+    answer: 1,
+    explain: '只有日期的資料就用 YYYY-MM-DD 字串存，不要轉成 Date。真的要轉時，用 Intl.DateTimeFormat 並指定 timeZone。',
+  },
+  {
+    id: 'jsdata-2',
+    note: '/languages/javascript/data-processing',
+    q: '後端回傳的 id 是 12345678901234567890，前端拿到的卻是 12345678901234567000。怎麼解決？',
+    options: [
+      '用 parseInt 重新轉一次',
+      '讓後端把 id 用字串回傳',
+      '改用 toFixed(0)',
+      '把 JSON 壓縮',
+    ],
+    answer: 1,
+    explain: 'JavaScript 的 number 超過約 16 位數就不準，JSON.parse 的當下就已經錯了，事後轉不回來。',
+  },
+  {
+    id: 'jsdata-3',
+    note: '/languages/javascript/data-processing',
+    q: '兩萬筆訂單，每一筆都用 products.find() 找商品，頁面卡住。最有效的改法是？',
+    options: [
+      '改用 for 迴圈',
+      '先把 products 轉成 Map，再用 get 查',
+      '改用 async / await',
+      '把 find 換成 filter',
+    ],
+    answer: 1,
+    explain: 'find 每次都從頭找，總共要比對「兩萬 × 商品數」次。Map 建好之後，每次查找的時間幾乎固定。',
+  },
+  {
+    id: 'jsdata-4',
+    note: '/languages/javascript/data-processing',
+    q: '計算購物車金額，最穩定的做法是？',
+    options: [
+      '用小數計算，每一步都 toFixed(2)',
+      '用整數（例如「分」）計算，顯示時才換算',
+      '先轉成字串再相加',
+      '用 Math.round 包住每個數字',
+    ],
+    answer: 1,
+    explain: '0.1 + 0.2 不等於 0.3，toFixed 也會有誤差（1.005 變成 1.00）。整數計算完全準確。',
+  },
+  {
+    id: 'jsdata-5',
+    note: '/languages/javascript/data-processing',
+    q: '["1", "2", "3"].map(parseInt) 的結果是？',
+    options: ['[1, 2, 3]', '[1, NaN, NaN]', '["1", "2", "3"]', '[1, 1, 1]'],
+    answer: 1,
+    explain: 'map 會傳（值, 索引），索引被 parseInt 當成「幾進位」。改用 .map(Number)。',
+  },
 
   // ───────── Redis ─────────
   {

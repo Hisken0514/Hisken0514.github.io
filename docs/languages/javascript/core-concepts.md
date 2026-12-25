@@ -209,6 +209,8 @@ a === b      // true，是同一個陣列
 
 React 的 state、Zustand 的 store、傳進函式的參數，都要用右邊的。這幾個方法 2023 年起主要瀏覽器都支援。
 
+資料處理的寫法見 [JavaScript 資料處理](/languages/javascript/data-processing)。
+
 ## 參考資料
 
 - 瀏覽器支援：MDN browser-compat-data 8.1.14
