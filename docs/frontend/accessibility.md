@@ -178,6 +178,8 @@ import jsxA11y from 'eslint-plugin-jsx-a11y'
 export default [jsxA11y.flatConfigs.recommended]
 ```
 
+用 [oxlint](/tools/lint-format) 的話，在 `plugins` 加上 `"jsx-a11y"` 就有同樣的規則，而且還會抓「圖示按鈕沒有名字」。
+
 **3. axe 放進 E2E 測試：**
 
 ```ts

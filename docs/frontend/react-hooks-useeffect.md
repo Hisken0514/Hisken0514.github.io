@@ -82,7 +82,7 @@ useEffect(() => {
 
 effect 只在第一次執行，裡面的 `count` 就停在第一次渲染的 0。這叫 stale closure（過期的閉包）。
 
-**用到的值都要寫進去。** 開啟 `eslint-plugin-react-hooks`，它會告訴你漏了哪個。不要用註解關掉這條規則。
+**用到的值都要寫進去。** 開啟 `eslint-plugin-react-hooks`（或 [oxlint](/tools/lint-format) 的 `react/exhaustive-deps`），它會告訴你漏了哪個。不要用註解關掉這條規則。
 
 ### 2. 相依是物件，每次都重跑
 

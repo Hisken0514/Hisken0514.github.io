@@ -1881,6 +1881,38 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '\\w 不包含中文。\\u4e00-\\u9fa5（就是一到龥）會漏掉「𠮷」這類較少見的字，人名常常用到。\\p{Script=Han} 涵蓋所有漢字，記得加 u 旗標。',
   },
+  {
+    id: 'lint-1',
+    note: '/tools/lint-format',
+    q: '用 Vite 範本建立的新專案（TypeScript 7），安裝 typescript-eslint 時出現 ERESOLVE。最合適的做法是？',
+    options: ['加上 --legacy-peer-deps 硬裝', '用 oxlint，或把這個專案的 TypeScript 固定在 6', '刪掉 package-lock.json 再裝一次', '改用 yarn 安裝'],
+    answer: 1,
+    explain: 'typescript-eslint 目前不支援 TypeScript 7，硬裝之後執行也會停住，直接告訴你不支援。Vite 的範本已經內建 oxlint，加上 oxlint-tsgolint 就能做需要型別的檢查。',
+  },
+  {
+    id: 'lint-2',
+    note: '/tools/lint-format',
+    q: 'CI 執行 oxlint，畫面上列出好幾個警告，但 CI 還是顯示成功。要怎麼讓它失敗？',
+    options: ['加上 --fix', '加上 --quiet', '加上 --deny-warnings', '加上 --type-aware'],
+    answer: 2,
+    explain: '預設只有「錯誤」會讓結束代碼變成 1，警告不會。--quiet 剛好相反，是把警告藏起來。',
+  },
+  {
+    id: 'lint-3',
+    note: '/tools/lint-format',
+    q: 'save(data) 是 async 函式，呼叫時忘了寫 await。哪個工具最能抓到？',
+    options: ['有開型別資訊的 lint（no-floating-promises）', 'Prettier', 'tsc 的型別檢查', '單元測試一定會抓到'],
+    answer: 0,
+    explain: '忘了 await 在型別上是合法的，tsc 不會報錯。要知道 save 回傳 Promise 才能判斷，所以 oxlint 要加 --type-aware，typescript-eslint 要用 TypeChecked 的設定。',
+  },
+  {
+    id: 'lint-4',
+    note: '/tools/lint-format',
+    q: '團隊已經設定好 commit 前自動檢查，CI 還需要再檢查一次嗎？',
+    options: ['不用，重複檢查浪費時間', '只需要檢查測試', '只有正式版需要', '要，commit 前的檢查可以跳過，也可能沒有安裝'],
+    answer: 3,
+    explain: 'git commit --no-verify 就能跳過，別人的電腦也可能沒有啟用 hook。commit 前的檢查是讓你早點發現，真正把關的是 CI。',
+  },
 
   // ───────── nginx ─────────
   {

@@ -704,6 +704,15 @@ export const glossary: GlossaryTerm[] = [
     link: '/tools/regex',
   },
   {
+    id: 'oxlint',
+    term: 'oxlint',
+    group: '工具',
+    what: '用 Rust 寫的 JavaScript / TypeScript 檢查工具，找出很可能寫錯的地方。比 ESLint 快很多，Vite 的 React 範本已經內建。',
+    uses: ['檢查 useEffect 的相依、忘了 await 的 Promise', '在 CI 裡擋下有問題的程式'],
+    example: 'npx oxlint --type-aware --deny-warnings',
+    link: '/tools/lint-format',
+  },
+  {
     id: 'github-actions',
     term: 'GitHub Actions',
     group: '工具',
