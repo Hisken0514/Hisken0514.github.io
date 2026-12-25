@@ -16,7 +16,7 @@ decide:
 
 # Python 語法重點與常見陷阱
 
-> 範例在 Python 3.13 執行過。
+> 範例在 Python 3.13 執行過。專案和套件怎麼管，見 [Python 專案環境](/languages/python/project-uv)。
 
 ## 一、和 JavaScript 對照
 

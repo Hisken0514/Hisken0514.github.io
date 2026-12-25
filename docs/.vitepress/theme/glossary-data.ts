@@ -1273,6 +1273,18 @@ export const glossary: GlossaryTerm[] = [
     related: ['closure'],
     link: '/languages/python/basics',
   },
+  {
+    id: 'venv',
+    term: '虛擬環境',
+    match: ['虛擬環境'],
+    full: 'Virtual Environment',
+    group: '程式語言',
+    what: '專案專用的 Python 環境，套件裝在專案裡的 .venv 資料夾，不會影響其他專案和系統。',
+    uses: ['相當於 Node.js 的 node_modules', '不進 Git，用 uv sync 重新產生'],
+    example: 'uv add httpx\nuv run python main.py',
+    related: ['lockfile'],
+    link: '/languages/python/project-uv',
+  },
   // ───────── 資料庫 ─────────
   {
     id: 'postgresql',

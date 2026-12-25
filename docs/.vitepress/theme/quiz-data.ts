@@ -2889,6 +2889,53 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '外層的 * 3 是把「同一個」清單放三次。要用推導式 [[0] * 3 for _ in range(3)] 才會建立三個。',
   },
+  {
+    id: 'pyenv-1',
+    note: '/languages/python/project-uv',
+    q: '為什麼每個 Python 專案都要有自己的虛擬環境？',
+    options: [
+      '執行比較快',
+      '不同專案需要的套件版本可能不同，裝在一起會互相蓋掉',
+      'Python 規定一定要',
+      '這樣才能上傳到 GitHub',
+    ],
+    answer: 1,
+    explain: '相當於 Node.js 的 node_modules，套件只裝在專案裡。用 uv run 會自動使用專案的環境，不用手動 activate。',
+  },
+  {
+    id: 'pyenv-2',
+    note: '/languages/python/project-uv',
+    q: '在 CI 和 Docker 裡安裝套件，應該用哪一個？',
+    options: ['uv sync --locked', 'uv add', 'uv lock --upgrade', 'pip install 最新版'],
+    answer: 0,
+    explain: '--locked 會完全照 uv.lock 安裝，和 pyproject.toml 對不上就失敗，效果和 npm ci 一樣。',
+  },
+  {
+    id: 'pyenv-3',
+    note: '/languages/python/project-uv',
+    q: 'uv run 可以正常執行，VS Code 卻說 Import could not be resolved。原因是？',
+    options: [
+      '套件沒有裝好',
+      '編輯器用的是系統的 Python，要選擇專案裡的 .venv',
+      '要重新安裝 VS Code',
+      '檔名不能有底線',
+    ],
+    answer: 1,
+    explain: 'Ctrl+Shift+P → Python: Select Interpreter，選 .venv 裡的 Python。',
+  },
+  {
+    id: 'pyenv-4',
+    note: '/languages/python/project-uv',
+    q: 'Python 的 Docker 映像用 alpine 版，安裝 numpy 時非常慢甚至失敗。為什麼？',
+    options: [
+      'alpine 沒有網路',
+      '很多套件沒有提供 alpine 能直接用的安裝檔，要現場編譯',
+      'numpy 不支援 Docker',
+      '記憶體不足',
+    ],
+    answer: 1,
+    explain: '改用 python:3.13-slim。映像稍微大一點，但可以直接下載編譯好的版本。',
+  },
 
   // ───────── Redis ─────────
   {
