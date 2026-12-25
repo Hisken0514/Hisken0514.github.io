@@ -99,8 +99,8 @@ ORDER BY id DESC LIMIT 20;
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, '\\$&')
 
 export async function search(input: string) {
-  const q = input.normalize('NFKC').trim()         // 全形的「ＳＱＬ」變成「SQL」
-  if ([...q].length < 2) return []                 // 只有一個字：請使用者再多打一個字
+  const q = input.normalize('NFKC').trim()   // 全形的「ＳＱＬ」變成「SQL」
+  if ([...q].length < 2) return []           // 一個字：請使用者再多打一個字
 
   const { rows } = await db.query<{ id: number; title: string }>(
     `SELECT id, title
