@@ -172,6 +172,8 @@ var results = await Task.WhenAll(GetUserAsync(1, ct), GetUserAsync(2, ct));
 - **不要寫 `async void`**：外面抓不到它的例外，會讓**整個程式結束**。一律回傳 `Task`
 - `CancellationToken` 一路往下傳，使用者關掉網頁時，後面的查詢才會跟著停
 
+逾時、限制同時數量、`await` 前後資料被改掉的處理方式，見 [C# 非同步實務](/languages/csharp/async)。
+
 ## 七、using：用完自動釋放
 
 檔案、資料庫連線、HTTP 回應這類東西，用完要還回去。加上 `using`，離開大括號時會自動處理，就算中途出錯也一樣：

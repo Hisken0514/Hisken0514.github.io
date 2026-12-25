@@ -10,3 +10,4 @@ description: C# 語法與 ASP.NET Core
 
 - [C# 語法](/languages/csharp/basics)：給寫過 TypeScript 的人，對照著看最快
 - [ASP.NET Core 基礎](/languages/csharp/aspnet-core)：API、相依注入、設定、middleware 順序
+- [非同步實務](/languages/csharp/async)：取消與逾時、限制同時數量、非同步的鎖、背景佇列
