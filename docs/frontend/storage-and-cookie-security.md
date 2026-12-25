@@ -750,6 +750,7 @@ await fetch('https://api.example.com/transfer', {
 
 ## 參考資料
 
+- [XSS 與 CSRF：程式要怎麼寫](/frontend/xss-csrf)（實際示範攻擊、React 擋了什麼、伺服器怎麼檢查來源）
 - [JWT 驗證](/devops/jwt-validation)（後端收到 token 要檢查什麼）
 - [OAuth 2.0、OIDC 與 PKCE](/devops/oauth-oidc-pkce)（SPA 的 token 該放哪、BFF 是什麼）
 - [Zustand：用 selector 避免多餘的重新渲染](/frontend/zustand-selectors)

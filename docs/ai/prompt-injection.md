@@ -84,7 +84,7 @@ export const SafeMarkdown = ({ text }: { text: string }) =>
 
 再用 CSP 加一層，就算程式漏掉了，瀏覽器也不會載入：`img-src 'self'`。設定方式見 [前端儲存與 Cookie 安全 Header](/frontend/storage-and-cookie-security)。
 
-LLM 的輸出要**當成使用者輸入的東西**：不能直接塞進 `innerHTML`、SQL、shell 指令。
+LLM 的輸出要**當成使用者輸入的東西**：不能直接塞進 `innerHTML`、SQL、shell 指令（顯示前怎麼清理，見 [XSS 與 CSRF](/frontend/xss-csrf)）。
 
 ## 四、在程式裡擋，不是在提示裡擋
 

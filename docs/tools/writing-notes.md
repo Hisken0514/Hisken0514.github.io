@@ -2,7 +2,8 @@
 title: 怎麼新增筆記
 order: 1
 date: 2026-12-13
-tags: [vitepress, markdown]
+tags: [vitepress, markdown, mermaid]
+summary: 在 docs/ 底下新增一個 .md 檔、寫好 frontmatter，push 之後一兩分鐘網站就會更新；側邊欄、名詞連結、小測驗都會自動產生。
 ---
 
 # 怎麼新增筆記
@@ -72,6 +73,26 @@ frontmatter 加上 `order`，數字小的排前面；沒設的話就照標題排
 const a = 1
 const b = 2 // 這一行會被標亮
 ```
+
+### 兩個容易踩到的地方
+
+**內文裡的雙大括號會被 Vue 當成程式執行。** 放在程式碼區塊裡沒問題，但寫在一行文字中間的時候，就算用反引號包起來也會消失或讓建置失敗，要改用 `v-pre`：
+
+```md
+<code v-pre>${{ secrets.TOKEN }}</code>
+```
+
+**流程圖的字被切掉。** `flowchart` 的方塊裡，中文字的下緣可能會被切到。在圖的第一行加上這行設定就會正常：
+
+````md
+```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"wrappingWidth": 400}}}%%
+flowchart TB
+  A[開始] --> B[結束]
+```
+````
+
+mermaid 語法寫錯時，**建置不會失敗**，只會在頁面上顯示錯誤，所以有圖的筆記要用 `npm run dev` 打開看過。
 
 ## 新增名詞解釋
 
