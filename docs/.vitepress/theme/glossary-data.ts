@@ -1432,7 +1432,7 @@ export const glossary: GlossaryTerm[] = [
     uses: ['自己收串流封包、自己解碼，比 <video> 延遲低很多', '用 VideoDecoder 解 AV1 / H.265 / H.264', 'VideoFrame 用完要 close()，不然會吃光記憶體'],
     example: "const decoder = new VideoDecoder({ output, error })\ndecoder.configure({ codec: 'av01.0.13M.08', optimizeForLatency: true })",
     related: ['webxr', 'av1', 'keyframe'],
-    link: '/xr/vr-web-streaming',
+    link: '/xr/webcodecs-basics',
   },
   {
     id: 'nvenc',
