@@ -286,6 +286,18 @@ export const glossary: GlossaryTerm[] = [
     link: '/frontend/xss-csrf',
   },
   {
+    id: 'sql-injection',
+    term: 'SQL injection',
+    match: ['SQL injection', 'SQL 注入'],
+    zh: 'SQL 注入',
+    group: '資安攻擊',
+    what: '使用者輸入的文字被拼進 SQL 字串，結果被資料庫當成指令執行，可以偷資料、改資料、刪資料。',
+    uses: ['防禦：值一律用參數傳（參數化查詢）', '防禦：排序欄位、資料表名稱用對照表', '防禦：應用程式用權限小的資料庫帳號'],
+    example: "-- 輸入 ' OR 1=1 -- 之後，條件永遠成立\nSELECT * FROM products WHERE name = '' OR 1=1 --'",
+    related: ['xss'],
+    link: '/database/sql-injection',
+  },
+  {
     id: 'clickjacking',
     term: 'Clickjacking',
     zh: '點擊劫持',
