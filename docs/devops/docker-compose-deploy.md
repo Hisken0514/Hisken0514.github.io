@@ -159,6 +159,7 @@ docker compose ps
 - 資料庫 migration 如果設計成「啟動時自動執行」，就不用另外跑
 - 要固定版本：`.env` 加 `TAG=sha-xxxxxxx`，對應 compose 裡的 `${TAG:-latest}`
 - 想退版：把 `TAG` 改回上一版，再 `up -d`
+- 更新時會中斷幾秒（先停舊的才開新的）。不能中斷的話，見[不中斷部署](/devops/zero-downtime-deploy)
 
 ::: warning 退版不會把資料庫一起退回去
 新版如果已經跑過 migration，舊版程式可能讀不懂新的資料表。更新前先[備份資料庫](/database/postgresql-backup-restore)，破壞性的修改（刪欄位、改型別）和程式分兩次上線。

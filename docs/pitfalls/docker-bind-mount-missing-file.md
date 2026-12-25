@@ -135,6 +135,10 @@ volumes:
 - 看到主機上出現「名稱像檔案的空資料夾」，擁有者又是 root，幾乎都是這個原因
 :::
 
+## 相關的另一個坑：改了檔案，容器裡沒有變
+
+掛**單一檔案**時，用 `mv`、`sed -i` 或某些編輯器存檔，其實是「建立新檔案、取代舊的」，容器抓著的還是原本那個檔案。重啟容器才會更新，或一開始就改掛整個資料夾。[不中斷部署](/devops/zero-downtime-deploy)的腳本就是因為這樣才掛資料夾。
+
 ## 參考資料
 
 - [Docker：Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/)
