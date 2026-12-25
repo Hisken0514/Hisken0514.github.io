@@ -1689,6 +1689,17 @@ export const glossary: GlossaryTerm[] = [
     related: ['agent', 'llm'],
     link: '/ai/mcp',
   },
+  {
+    id: 'prompt-injection',
+    term: '提示注入',
+    match: ['提示注入', 'prompt injection'],
+    full: 'Prompt Injection',
+    group: 'AI 應用開發',
+    what: '在 LLM 會讀到的文字裡藏指令，讓它照著做。指令可能來自使用者，也可能藏在網頁、信件、文件裡。',
+    uses: ['目前沒有辦法完全防住', '重點是限制權限：被騙了也做不了壞事', '重要的動作要讓人確認'],
+    related: ['agent', 'mcp', 'csp'],
+    link: '/ai/prompt-injection',
+  },
 ]
 
 export const glossaryById: Record<string, GlossaryTerm> = Object.fromEntries(glossary.map((g) => [g.id, g]))
