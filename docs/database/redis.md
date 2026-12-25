@@ -115,7 +115,7 @@ HEXISTS user:1 email
 LPUSH notifications:1 "新留言"     # 從左邊（頭）加入
 RPUSH queue:email "job-1"          # 從右邊（尾）加入
 LPOP queue:email                   # 從左邊取出
-BRPOP queue:email 30               # 沒資料就等，最多 30 秒（阻塞式，做佇列用）
+BLPOP queue:email 30               # 沒資料就等，最多 30 秒（阻塞式，做佇列用）
 LRANGE notifications:1 0 9         # 取前 10 筆
 LTRIM notifications:1 0 99         # 只保留最新 100 筆
 LLEN queue:email                   # 長度
@@ -322,7 +322,7 @@ RPUSH queue:email '{"to":"a@example.com"}'
 BLPOP queue:email 0
 ```
 
-Node.js 常用 [BullMQ](https://docs.bullmq.io/)，底層就是 Redis，提供重試、延遲任務、排程。
+`BLPOP` 一拿出來，佇列裡就沒了，worker 拿到之後當掉，這個工作就消失。要能重試、延遲、排程，Node.js 常用 [BullMQ](https://docs.bullmq.io/)，底層就是 Redis，用法見[背景工作與佇列](/database/job-queue)。
 
 ## 六、交易與批次
 

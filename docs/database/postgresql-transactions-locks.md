@@ -241,7 +241,7 @@ UPDATE jobs SET status = 'done' WHERE id = 42;
 COMMIT;   -- worker 中途掛掉，鎖會自動放開，別的 worker 可以接手
 ```
 
-工作量不大時很好用，不必為了佇列多架一套服務。量大或需要延遲、重試，再考慮 [Redis](/database/redis) 或專門的訊息佇列。
+工作量不大時很好用，不必為了佇列多架一套服務。量大或需要延遲、重試，再考慮 BullMQ 這類專門的佇列，見[背景工作與佇列](/database/job-queue)。
 
 ## 七、整張表被卡住：ALTER TABLE
 
