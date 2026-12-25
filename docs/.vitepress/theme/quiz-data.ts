@@ -2719,6 +2719,61 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: '兩個底線代表一層。只寫一個底線的話，框架會當成另一個名字，不會有錯誤訊息。',
   },
+  {
+    id: 'rust-1',
+    note: '/languages/rust/ownership',
+    q: 'fn total(items: Vec<i32>)，呼叫 total(v) 之後再用 v.len() 編譯失敗。最好的修法是？',
+    options: [
+      '把 v 宣告成 mut',
+      '參數改成 items: &[i32]，呼叫時傳 &v',
+      '加上 unsafe',
+      '改用全域變數',
+    ],
+    answer: 1,
+    explain: 'total 只需要讀，借用就好。寫成 Vec<i32> 會把所有權拿走，v 就不能再用了。',
+  },
+  {
+    id: 'rust-2',
+    note: '/languages/rust/ownership',
+    q: 'let first = &v[0]; v.push(4); println!("{first}"); 為什麼 Rust 不讓你編譯？',
+    options: [
+      'v 的型別不對',
+      'push 可能換一塊更大的記憶體，first 就會指到已經釋放的地方',
+      'println! 不能印參照',
+      '陣列不能超過 3 個元素',
+    ],
+    answer: 1,
+    explain: '同時有人在讀（first）就不能寫（push）。數字可以直接複製出來：let first = v[0]，就沒有借用了。',
+  },
+  {
+    id: 'rust-3',
+    note: '/languages/rust/ownership',
+    q: 'for g in &self.groups { self.update(0); } 出現 E0502。下面哪個不是合理的解法？',
+    options: [
+      '用索引 for i in 0..self.groups.len()',
+      '先收集要處理的索引，迴圈結束後再改',
+      '用 std::mem::take 把 groups 先拿出來',
+      '把 update 改成 async',
+    ],
+    answer: 3,
+    explain: '問題是「一邊借來讀，一邊要整個 self 的寫入權」。前三種都是縮短或移開借用，和非同步無關。',
+  },
+  {
+    id: 'rust-4',
+    note: '/languages/rust/ownership',
+    q: '函式只需要讀一段文字，參數型別應該寫哪個？',
+    options: ['String', '&String', '&str', 'Box<String>'],
+    answer: 2,
+    explain: '&str 可以接受 String 的借用，也可以接受直接寫的文字。寫 String 會逼呼叫的人交出所有權或複製一份。',
+  },
+  {
+    id: 'rust-5',
+    note: '/languages/rust/ownership',
+    q: 'let s = String::from("你好"); s.len() 是多少？',
+    options: ['2', '4', '6', '編譯失敗'],
+    answer: 2,
+    explain: 'len() 算的是 UTF-8 的 bytes，一個中文字 3 bytes。要算字數用 s.chars().count()。',
+  },
 
   // ───────── Redis ─────────
   {

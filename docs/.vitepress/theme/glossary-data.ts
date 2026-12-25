@@ -1252,6 +1252,17 @@ export const glossary: GlossaryTerm[] = [
     related: ['dependency-injection', 'cors'],
     link: '/languages/csharp/aspnet-core',
   },
+  {
+    id: 'ownership',
+    term: '所有權',
+    full: 'Ownership',
+    group: '程式語言',
+    what: 'Rust 管理記憶體的方式：每份資料只有一個主人，主人離開範圍就自動釋放。把資料交給別人之後，自己就不能再用。',
+    uses: ['不需要垃圾回收，也不會忘記釋放', '編譯時就擋掉「用到已經釋放的記憶體」', '只是要讀就借用（&），不用交出所有權'],
+    example: 'let a = String::from("hi");\nlet b = a;          // 主人變成 b\n// println!("{a}"); // 編譯失敗',
+    related: ['webassembly'],
+    link: '/languages/rust/ownership',
+  },
   // ───────── 資料庫 ─────────
   {
     id: 'postgresql',
