@@ -3912,6 +3912,58 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '改用 python:3.13-slim。映像稍微大一點，但可以直接下載編譯好的版本。',
   },
+  {
+    id: 'fastapi-1',
+    note: '/languages/python/fastapi',
+    q: '一支 async def 的 API 裡用 requests.get() 呼叫外部服務，對方變慢時，整個網站連健康檢查都沒回應。原因是？',
+    options: [
+      'FastAPI 太慢',
+      '同步的等待卡住了唯一的事件迴圈，所有請求都要一起等',
+      '執行緒池滿了',
+      'Python 的記憶體不足',
+    ],
+    answer: 1,
+    explain: '改成 def（會放到執行緒池），或換成 httpx.AsyncClient 並 await。不確定時寫 def 比較安全。',
+  },
+  {
+    id: 'fastapi-2',
+    note: '/languages/python/fastapi',
+    q: '函式回傳資料庫撈出來的整筆資料，怎麼確保內部備註不會傳到前端？',
+    options: [
+      '在前端不要顯示就好',
+      '回傳型別寫一個只有公開欄位的 model，FastAPI 會自動過濾',
+      '把欄位名稱取得很難猜',
+      '用 HTTPS',
+    ],
+    answer: 1,
+    explain: '-> OrderOut 不只是註解，FastAPI 會照它過濾欄位。',
+  },
+  {
+    id: 'fastapi-3',
+    note: '/languages/python/fastapi',
+    q: '測試時想跳過真的登入，最乾淨的做法是？',
+    options: [
+      '在程式裡加 if TESTING: return',
+      '用 app.dependency_overrides 換掉 current_user',
+      '測試時關掉所有權限檢查',
+      '產生一個永遠有效的 token 放進程式',
+    ],
+    answer: 1,
+    explain: '登入檢查寫成 Depends，測試時就能換成假的，正式程式完全不用改。',
+  },
+  {
+    id: 'fastapi-4',
+    note: '/languages/python/fastapi',
+    q: '載入一個 4 GB 的模型來做推論，設定 --workers 4 會發生什麼？',
+    options: [
+      '速度變成 4 倍，記憶體不變',
+      '每個 worker 各載入一份，記憶體要 16 GB',
+      '模型會自動分成 4 份',
+      '只有第一個 worker 會載入',
+    ],
+    answer: 1,
+    explain: 'worker 是獨立的程序，彼此不共用記憶體。大模型通常只開 1 個 worker，用佇列控制同時數量。',
+  },
 
   // ───────── Redis ─────────
   {
