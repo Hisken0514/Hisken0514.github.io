@@ -1841,6 +1841,46 @@ export const quiz: QuizQuestion[] = [
     answer: 3,
     explain: 'jq 只要沒有語法錯誤，結束代碼就是 0。加上 -e 之後，結果是 false 或 null 時結束代碼會是 1，CI 才會判定失敗。',
   },
+  {
+    id: 'regex-1',
+    note: '/tools/regex',
+    q: '後端用 C# 的 ^\\d+$ 檢查數量，通過之後 int.Parse 卻丟出 FormatException。使用者可能輸入了什麼？',
+    options: ['負數', '全形的「１２３」', '空字串', '小數'],
+    answer: 1,
+    explain: 'C# 和 Python 的 \\d 包含各種文字的數字，全形也算。只要半形就明確寫 [0-9]。JavaScript 的 \\d 不接受全形，所以前後端的結果會不一樣。',
+  },
+  {
+    id: 'regex-2',
+    note: '/tools/regex',
+    q: '下面哪一個正規表示式，遇到特定輸入時可能讓 Node 伺服器停住好幾秒？',
+    options: ['^[a-z]+$', '^\\d{4}-\\d{2}$', '^(\\w+\\s?)*$', '^[^@]+@[^@]+$'],
+    answer: 2,
+    explain: '括號裡有 +，外面又有 *，中間的空白可有可無，同一段文字就有非常多種切法。比對失敗時會全部試過，28 個字就要 9 秒，這段時間所有人的請求都停住。',
+  },
+  {
+    id: 'regex-3',
+    note: '/tools/regex',
+    q: 'const re = /error/g，在迴圈裡用 re.test(line) 檢查每一行，結果有些明明有 error 的行沒抓到。為什麼？',
+    options: ['有 g 旗標時會記住上次的位置，下次從那裡繼續找', 'test() 只能呼叫一次', 'error 是保留字', '要加上 i 旗標'],
+    answer: 0,
+    explain: 'lastIndex 會留到下一次呼叫，換了一行還是從上次的位置開始找。只是要判斷有沒有，拿掉 g 就好。',
+  },
+  {
+    id: 'regex-4',
+    note: '/tools/regex',
+    q: '搜尋框的關鍵字直接放進 new RegExp(keyword)，使用者輸入「C++(入門」時會怎樣？',
+    options: ['找到 C++(入門', '找到所有 C 開頭的字', '回傳空的結果', '丟出錯誤，因為 + 和 ( 是特殊符號'],
+    answer: 3,
+    explain: '使用者的輸入要先跳脫特殊符號，或直接用 includes()、replaceAll() 這類不解讀符號的方法。',
+  },
+  {
+    id: 'regex-5',
+    note: '/tools/regex',
+    q: '要在 JavaScript 比對中文字，下面哪個寫法最完整？',
+    options: ['/\\w+/', '/\\p{Script=Han}+/u', '/[\\u4e00-\\u9fa5]+/', '/[一-龥]+/'],
+    answer: 1,
+    explain: '\\w 不包含中文。\\u4e00-\\u9fa5（就是一到龥）會漏掉「𠮷」這類較少見的字，人名常常用到。\\p{Script=Han} 涵蓋所有漢字，記得加 u 旗標。',
+  },
 
   // ───────── nginx ─────────
   {
