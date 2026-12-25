@@ -1263,6 +1263,16 @@ export const glossary: GlossaryTerm[] = [
     related: ['webassembly'],
     link: '/languages/rust/ownership',
   },
+  {
+    id: 'gil',
+    term: 'GIL',
+    full: 'Global Interpreter Lock',
+    group: '程式語言',
+    what: 'Python 的一把大鎖：同一時間只讓一個執行緒執行 Python 程式。所以開很多執行緒，計算也不會變快。',
+    uses: ['等網路、等檔案時會放開，所以執行緒對這類工作有用', '大量計算改用多個程序，或 numpy 這類用 C 寫的套件'],
+    related: ['closure'],
+    link: '/languages/python/basics',
+  },
   // ───────── 資料庫 ─────────
   {
     id: 'postgresql',

@@ -2834,6 +2834,61 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '迭代器用到才會執行。要產生新的清單就接 collect()，只是想對每個元素做事就用 for 迴圈。',
   },
+  {
+    id: 'py-1',
+    note: '/languages/python/basics',
+    q: 'def add(x, items=[]): 第一次呼叫 add(1) 得到 [1]，第二次 add(2) 得到什麼？',
+    options: ['[2]', '[1, 2]', '丟出錯誤', 'None'],
+    answer: 1,
+    explain: '預設值在定義函式時就建立好了，每次呼叫共用同一個清單。改成 items=None，在函式裡再建立。',
+  },
+  {
+    id: 'py-2',
+    note: '/languages/python/basics',
+    q: '要平行處理很吃 CPU 的計算，用 ThreadPoolExecutor 開了兩個執行緒，時間卻沒有變短。為什麼？',
+    options: [
+      '執行緒數量太少',
+      'GIL 讓同一時間只有一個執行緒能跑 Python 程式',
+      '要加 async',
+      'Python 不支援執行緒',
+    ],
+    answer: 1,
+    explain: '執行緒適合「等待」的工作。計算要用 ProcessPoolExecutor 開多個程序，或交給 numpy 這類用 C 寫的套件。',
+  },
+  {
+    id: 'py-3',
+    note: '/languages/python/basics',
+    q: '在 async 函式裡用了 requests.get()，結果所有請求還是一個接一個。原因是？',
+    options: [
+      '伺服器限制了連線數',
+      'requests 會卡住整個事件迴圈，要換成 httpx，或用 asyncio.to_thread',
+      '忘了設 timeout',
+      'gather 只能放三個任務',
+    ],
+    answer: 1,
+    explain: 'asyncio 靠「等待時讓出來」才能同時進行。一般的函式不會讓出來，其他任務就只能等它做完。',
+  },
+  {
+    id: 'py-4',
+    note: '/languages/python/basics',
+    q: "出現 TypeError: can't compare offset-naive and offset-aware datetimes。該怎麼處理？",
+    options: [
+      '把兩邊的時區都拿掉',
+      '找出沒帶時區的那一邊，建立時就帶上，例如 datetime.now(timezone.utc)',
+      '都轉成字串再比',
+      '改用 time.time()',
+    ],
+    answer: 1,
+    explain: '拿掉時區雖然能比，結果可能差 8 小時。datetime.now() 不帶時區，是最常見的來源。',
+  },
+  {
+    id: 'py-5',
+    note: '/languages/python/basics',
+    q: 'grid = [[0] * 3] * 3，設定 grid[0][0] = 1 之後，grid[1][0] 是多少？',
+    options: ['0', '1', '丟出 IndexError', 'None'],
+    answer: 1,
+    explain: '外層的 * 3 是把「同一個」清單放三次。要用推導式 [[0] * 3 for _ in range(3)] 才會建立三個。',
+  },
 
   // ───────── Redis ─────────
   {
