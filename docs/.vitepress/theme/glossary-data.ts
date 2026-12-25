@@ -1508,6 +1508,16 @@ export const glossary: GlossaryTerm[] = [
     link: '/xr/webcodecs-basics',
   },
   {
+    id: 'webrtc',
+    term: 'WebRTC',
+    full: 'Web Real-Time Communication',
+    group: 'VR 與串流',
+    what: '讓瀏覽器之間（或瀏覽器和伺服器）用 UDP 即時傳影像、聲音和資料的標準，內建編解碼和網路變慢時的調整。',
+    uses: ['視訊通話、螢幕分享', '遠端桌面、雲端遊戲', '低延遲的資料傳輸（DataChannel）'],
+    related: ['webcodecs', 'websocket', 'bitrate'],
+    link: '/xr/webrtc-basics',
+  },
+  {
     id: 'nvenc',
     term: 'NVENC',
     group: 'VR 與串流',

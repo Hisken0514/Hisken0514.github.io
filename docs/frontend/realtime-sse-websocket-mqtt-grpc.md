@@ -451,6 +451,7 @@ useEffect(() => {
 ## 參考資料
 
 - [nginx 設定檔指令速查](/devops/nginx-directives)（`proxy_buffering`、WebSocket 的 `Upgrade` 標頭）
+- [WebRTC 基礎](/xr/webrtc-basics)（視訊、即時影像，走 UDP）
 - [CORS 完整說明](/frontend/cors)（SSE 跨網域帶 Cookie）
 - [TanStack Query](/frontend/tanstack-query)（收到推播後讓快取失效、重新抓取）
 - [Redis 用法與功能介紹](/database/redis)（多台伺服器時，用 Pub/Sub 或 Stream 傳遞訊息）

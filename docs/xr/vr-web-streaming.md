@@ -291,7 +291,7 @@ WebXR 是右手座標系（-Z 朝前），Unity 是左手座標系：
 
 區域網路已經是最好的情況。走網際網路延遲會增加，頻寬受雙方網路限制。
 
-目前用 WebSocket（TCP），**掉一個封包就要停下來重送**，後面的資料都要等，比較容易卡頓。長期要改用 UDP 類的傳輸（WebRTC、WebTransport）。
+目前用 WebSocket（TCP），**掉一個封包就要停下來重送**，後面的資料都要等，比較容易卡頓。長期要改用 UDP 類的傳輸（[WebRTC](/xr/webrtc-basics)、WebTransport）。
 
 ### 放到 nginx 後面
 
