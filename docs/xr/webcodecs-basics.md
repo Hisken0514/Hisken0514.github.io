@@ -201,5 +201,6 @@ worker.postMessage({ canvas: offscreen }, [offscreen])
 ## 參考資料
 
 - 範例和錯誤訊息用 Chromium 159 執行；瀏覽器支援：MDN browser-compat-data 8.1.14
+- [影片編碼參數](/xr/video-encoding)（位元率、關鍵幀間隔、延遲從哪裡來）
 - [VR 網頁串流開發筆記](/xr/vr-web-streaming)
 - [即時通訊協定比較與 SSE 在 React 的用法](/frontend/realtime-sse-websocket-mqtt-grpc)

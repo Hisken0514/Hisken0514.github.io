@@ -99,6 +99,8 @@ GPU 畫面 → AsyncGPUReadback 讀回 CPU（每幀 25 MB）
 | VBV 緩衝 | 約一幀 | 不讓編碼器囤積 |
 | AQ（自適應量化） | 開 | 細節多的區域分配多一點位元 |
 
+每個參數實際影響多少，見[影片編碼參數](/xr/video-encoding)。
+
 ### 改善前後
 
 | 階段 | FFmpeg | NVENC 插件 |

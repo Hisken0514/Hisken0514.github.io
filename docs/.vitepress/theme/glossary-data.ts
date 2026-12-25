@@ -1559,6 +1559,18 @@ export const glossary: GlossaryTerm[] = [
     link: '/xr/vr-web-streaming',
   },
   {
+    id: 'gop',
+    term: 'GOP',
+    full: 'Group of Pictures',
+    zh: '關鍵幀間隔',
+    group: 'VR 與串流',
+    what: '兩個關鍵幀之間的那一組畫面。間隔越長檔案越小，但中途加入或掉幀之後，要等比較久才能恢復正常。',
+    uses: ['網站上的影片常設 2 秒', '即時串流設很長，需要時才補一個關鍵幀'],
+    example: 'ffmpeg -i in.mp4 -c:v libx264 -g 60 out.mp4   # 每 60 幀一個關鍵幀',
+    related: ['keyframe', 'bitrate'],
+    link: '/xr/video-encoding',
+  },
+  {
     id: 'six-dof',
     term: '6DoF',
     match: ['6DoF', '3DoF'],
