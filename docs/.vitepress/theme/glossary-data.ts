@@ -600,6 +600,16 @@ export const glossary: GlossaryTerm[] = [
     link: '/tools/curl',
   },
   {
+    id: 'vite',
+    term: 'Vite',
+    group: '工具',
+    what: '前端的開發伺服器加打包工具。開發時不打包、改了立刻更新；建置時把程式打包成檔名帶雜湊的靜態檔。',
+    uses: ['React、Vue 專案的開發與建置', '開發時用 proxy 連後端，避開 CORS', 'VitePress、Vitest 都建立在它上面'],
+    example: 'npm create vite@latest myapp -- --template react-ts',
+    related: ['spa', 'etag', 'vitepress'],
+    link: '/tools/vite',
+  },
+  {
     id: 'github-actions',
     term: 'GitHub Actions',
     group: '工具',

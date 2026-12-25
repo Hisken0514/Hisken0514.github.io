@@ -1277,6 +1277,71 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: 'Pages 不能自訂回應標頭，也不能執行後端程式。需要標頭時可以用 service worker 補，或換平台。',
   },
+  {
+    id: 'vite-1',
+    note: '/tools/vite',
+    q: '把第三方服務的金鑰寫在 .env 的 VITE_SECRET_KEY，前端用 import.meta.env 讀取。有什麼問題？',
+    options: [
+      '沒問題，.env 沒有進 git',
+      '打包時值會直接寫進 JS，任何人都看得到',
+      '正式環境會讀不到',
+      '只有開發模式會外洩',
+    ],
+    answer: 1,
+    explain: 'VITE_ 開頭的變數就是「要公開給前端的」。需要金鑰的呼叫要由後端代為處理。',
+  },
+  {
+    id: 'vite-2',
+    note: '/tools/vite',
+    q: '在自己電腦執行 npm run build，部署後發現 API 一直連到 localhost:3000。最可能的原因？',
+    options: [
+      'nginx 設定錯誤',
+      '.env.local 在建置時也會讀取，而且蓋過 .env',
+      '瀏覽器快取',
+      'vite build 不支援環境變數',
+    ],
+    answer: 1,
+    explain: '.env.local 不分開發或建置都會讀。只想影響開發模式就放 .env.development.local，並且在 CI 建置。',
+  },
+  {
+    id: 'vite-3',
+    note: '/tools/vite',
+    q: '更新網站後，使用者點某個頁面，整頁變空白，Console 是 Failed to fetch dynamically imported module。原因是？',
+    options: [
+      '使用者的網路斷了',
+      '他的分頁還是舊版，要的舊檔名在伺服器上已經不見了',
+      'React 版本太舊',
+      'CORS 設定錯誤',
+    ],
+    answer: 1,
+    explain: '拆出去的頁面點了才下載，舊檔案在部署時被清掉就會失敗。接住 vite:preloadError 重新整理一次，並讓 index.html 不快取。',
+  },
+  {
+    id: 'vite-4',
+    note: '/tools/vite',
+    q: 'vite build 成功，代表程式沒有型別錯誤嗎？',
+    options: [
+      '是，Vite 會先檢查型別',
+      '不是，Vite 只把型別拿掉，要另外執行 tsc',
+      '是，但只檢查 .tsx',
+      '只有 strict 模式才會檢查',
+    ],
+    answer: 1,
+    explain: '範本的 build 指令是 tsc -b && vite build，前半段才是型別檢查，不要刪掉。',
+  },
+  {
+    id: 'vite-5',
+    note: '/tools/vite',
+    q: '為什麼要把 React 獨立打包成一個檔案？',
+    options: [
+      '總大小會變小',
+      '改自己的程式時，使用者不用重新下載沒變的 React',
+      'React 規定要分開',
+      '這樣就不需要 gzip',
+    ],
+    answer: 1,
+    explain: '總大小沒有變，好處在快取：檔名帶雜湊，內容沒變檔名就不變。要減少第一次的下載量，靠的是用 lazy() 拆頁面。',
+  },
 
   // ───────── nginx ─────────
   {

@@ -290,6 +290,8 @@ type Profile = Awaited<ReturnType<typeof getProfile>>
 
 ### 環境變數（Vite）
 
+哪些變數會公開、`.env` 檔的優先順序，見 [Vite 的環境變數](/tools/vite)。這裡是幫它加上型別：
+
 ```ts
 // src/vite-env.d.ts
 /// <reference types="vite/client" />
