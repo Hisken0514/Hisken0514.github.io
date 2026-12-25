@@ -1678,6 +1678,17 @@ export const glossary: GlossaryTerm[] = [
     related: ['embedding', 'llm', 'hallucination'],
     link: '/ai/embedding-rag',
   },
+  {
+    id: 'mcp',
+    term: 'MCP',
+    full: 'Model Context Protocol',
+    group: 'AI 應用開發',
+    what: 'AI 助手和外部工具之間的共通規格。寫一個 MCP 伺服器，Claude、VS Code、Cursor 等支援的程式都能使用你的工具。',
+    uses: ['本機用 stdio，團隊共用走 HTTP 加 OAuth', '安裝別人的伺服器等於執行陌生的程式'],
+    example: 'claude mcp add notes -- npx tsx server.ts',
+    related: ['agent', 'llm'],
+    link: '/ai/mcp',
+  },
 ]
 
 export const glossaryById: Record<string, GlossaryTerm> = Object.fromEntries(glossary.map((g) => [g.id, g]))

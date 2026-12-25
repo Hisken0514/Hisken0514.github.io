@@ -4173,6 +4173,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '放得進上下文的話，就沒有「找錯段落」的問題。文件很多或一直更新時才需要 RAG。',
   },
+  {
+    id: 'mcp-1',
+    note: '/ai/mcp',
+    q: '什麼情況「不需要」MCP？',
+    options: [
+      '想讓 Claude Code 和 VS Code 都能查公司的工單',
+      '工具只給自己寫的聊天機器人用',
+      '要給整個團隊共用一組工具',
+      '想在不同的 AI 程式裡搜尋自己的筆記',
+    ],
+    answer: 1,
+    explain: 'MCP 的價值是讓「別的」AI 程式也能用你的工具。只有自己的程式要用，直接寫工具呼叫比較簡單。',
+  },
+  {
+    id: 'mcp-2',
+    note: '/ai/mcp',
+    q: '用 stdio 的 MCP 伺服器，加了一行 console.log 之後連不上了。為什麼？',
+    options: [
+      'console.log 太慢',
+      '標準輸出是傳協定訊息用的，混進別的文字會讓對方看不懂',
+      'MCP 不能用 TypeScript',
+      '要先安裝 inspector',
+    ],
+    answer: 1,
+    explain: 'log 改用 console.error，它會印到標準錯誤，不會影響協定。',
+  },
+  {
+    id: 'mcp-3',
+    note: '/ai/mcp',
+    q: 'MCP 伺服器只聽 127.0.0.1，外面連不進來，所以不用檢查來源。這個想法哪裡有問題？',
+    options: [
+      '沒有問題',
+      '自己瀏覽器打開的惡意網頁，可以透過 DNS rebinding 連到本機的服務',
+      '127.0.0.1 其實是公開的',
+      '防火牆會自動打開',
+    ],
+    answer: 1,
+    explain: '要檢查 Host 和 Origin。TypeScript SDK 的 createMcpExpressApp 會幫你做，直接用 express() 就沒有。',
+  },
+  {
+    id: 'mcp-4',
+    note: '/ai/mcp',
+    q: 'read_note 工具會依照模型給的 path 讀檔。為什麼要檢查路徑是不是在指定的資料夾裡？',
+    options: [
+      '加快讀取速度',
+      '模型可能被騙，給出 ../../.ssh/id_rsa 這種路徑',
+      'MCP 規格要求的',
+      '避免檔名重複',
+    ],
+    answer: 1,
+    explain: '模型給的參數要當成不可信的輸入。解析成絕對路徑之後，再確認它還在允許的範圍裡。',
+  },
+  {
+    id: 'mcp-5',
+    note: '/ai/mcp',
+    q: '要安裝一個網路上找到的 MCP 伺服器，最需要注意什麼？',
+    options: [
+      '它支援幾種語言',
+      '它會用你的權限在你的電腦上執行，要先確認來源、固定版本、給最小的權限',
+      '圖示好不好看',
+      '是不是用 Python 寫的',
+    ],
+    answer: 1,
+    explain: '等於執行一個陌生的程式。而且它的工具說明會直接進到模型的提示裡，也可能藏著指令。',
+  },
 ]
 
 export const quizByNote = (path: string) => quiz.filter((q) => q.note === path)
