@@ -289,6 +289,8 @@ PasswordAuthentication no       # 只允許金鑰登入（確認金鑰可以登�
 sudo sshd -t && sudo systemctl reload ssh    # 檢查設定再套用
 ```
 
+跳板、通道、給 CI 用的金鑰怎麼限制權限、連不上怎麼查，見 [SSH 進階](/devops/ssh)。
+
 ::: warning 改 SSH 設定時保留一個連線
 修改 `sshd_config` 後，**先開另一個視窗測試能不能登入**，確定沒問題再關掉原本的連線。
 :::

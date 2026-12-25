@@ -128,7 +128,7 @@ jobs:
 | `cache: npm`、`type=gha` | 快取套件和映像的每一層，第二次之後快很多 |
 | `timeout-minutes` | 卡住時自動停止，不要讓它跑好幾個小時 |
 
-伺服器端的準備見 [Docker Compose 部署流程](/devops/docker-compose-deploy)。伺服器在內網、GitHub 連不進去時，改成由伺服器自己定時 `docker compose pull`，或在內網架 self-hosted runner。
+伺服器端的準備見 [Docker Compose 部署流程](/devops/docker-compose-deploy)。這把 SSH 金鑰外流就等於別人能登入伺服器，最好在伺服器上限制它只能執行部署腳本，做法見 [SSH 進階](/devops/ssh)。伺服器在內網、GitHub 連不進去時，改成由伺服器自己定時 `docker compose pull`，或在內網架 self-hosted runner。
 
 ## 三、觸發條件
 
