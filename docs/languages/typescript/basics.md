@@ -479,3 +479,4 @@ c.count         // ❌ private
 - [TypeScript：Utility Types](https://www.typescriptlang.org/docs/handbook/utility-types.html)
 - [TypeScript Playground（線上試寫）](https://www.typescriptlang.org/play)
 - [TypeScript 實務應用](/languages/typescript/practical)
+- [TypeScript 進階型別](/languages/typescript/advanced-types)

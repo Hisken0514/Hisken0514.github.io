@@ -402,3 +402,4 @@ declare module 'some-old-lib'
 - [Zod 官方文件](https://zod.dev)
 - [TypeScript：tsconfig 參考](https://www.typescriptlang.org/tsconfig)
 - [TypeScript 基本語法](/languages/typescript/basics)
+- [TypeScript 進階型別](/languages/typescript/advanced-types)（品牌型別、mapped type、Omit 的坑）
