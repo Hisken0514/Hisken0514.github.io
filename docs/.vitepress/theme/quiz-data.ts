@@ -1236,6 +1236,46 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '優先順序要伺服器配合才有用，有些伺服器會讓所有檔案平分頻寬。縮小檔案則永遠有效，測試時從 6.6 秒變成 2.6 秒。全部設成 high 等於沒有設定。',
   },
+  {
+    id: 'a11y-1',
+    note: '/frontend/accessibility',
+    q: '一個 <div role="button" onClick={save}>儲存</div>，鍵盤使用者能用嗎？',
+    options: ['可以，role="button" 會補上所有按鈕的功能', '不行，Tab 選不到，按 Enter 也不會觸發', '可以選到，但要按兩次 Enter', '只有 Mac 可以'],
+    answer: 1,
+    explain: 'role 只改變報讀軟體怎麼稱呼它，不會加上任何行為。要能選到得加 tabindex，要能觸發得自己處理 Enter 和空白鍵。直接用 <button> 就全部都有。',
+  },
+  {
+    id: 'a11y-2',
+    note: '/frontend/accessibility',
+    q: 'axe 掃描結果是 0 個問題，代表網站的無障礙沒問題嗎？',
+    options: ['是，axe 會檢查所有規則', '是，但只限電腦版', '不是，axe 只檢查顏色對比', '不是，例如用 div 當按鈕、焦點跑到對話框背後，axe 都抓不到'],
+    answer: 3,
+    explain: '自動檢查只能抓到一部分。最有效的是拔掉滑鼠，用鍵盤把重要流程走一次。ESLint 的 jsx-a11y 可以補上 axe 抓不到的 div onClick。',
+  },
+  {
+    id: 'a11y-3',
+    note: '/frontend/accessibility',
+    q: '設計師說按鈕點擊後的藍色外框不好看。該怎麼改？',
+    options: ['用 :focus-visible 設計外框，只在鍵盤操作時出現', '全部加上 outline: none', '把 button 換成 div', '加上 tabindex="-1"'],
+    answer: 0,
+    explain: '拿掉外框之後，鍵盤使用者就不知道自己選到哪裡。:focus-visible 讓瀏覽器判斷：用滑鼠點按鈕時不顯示，用鍵盤時才顯示。',
+  },
+  {
+    id: 'a11y-4',
+    note: '/frontend/accessibility',
+    q: '純裝飾用的背景花紋圖片，alt 該怎麼寫？',
+    options: ['不要寫 alt 屬性', 'alt="圖片"', 'alt=""', 'alt="裝飾用花紋"'],
+    answer: 2,
+    explain: '空的 alt 告訴報讀軟體「可以跳過」。完全不寫 alt 時，報讀軟體不知道這張圖重不重要，可能會把檔名唸出來。',
+  },
+  {
+    id: 'a11y-5',
+    note: '/frontend/accessibility',
+    q: '用 <dialog> 做確認視窗，為什麼每次打開前要先把 returnValue 清空？',
+    options: ['不清空的話 showModal() 會報錯', 'returnValue 會保留上一次的結果，可能誤判成使用者又按了確定', '清空才能按 Esc 關閉', '為了讓焦點回到原本的按鈕'],
+    answer: 1,
+    explain: '上次按「刪除」留下的 ok 不會自動消失。這次用 close() 關閉時，close 事件讀到的還是 ok，就會多執行一次刪除。',
+  },
 
   // ───────── IaaS / PaaS / SaaS ─────────
   {

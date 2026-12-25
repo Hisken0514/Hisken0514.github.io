@@ -163,7 +163,7 @@ test('API 失敗時顯示錯誤', async () => {
 | 3 | `getByText('筆電')` | 一般文字 |
 | 4 | `getByTestId('chart')` | 真的沒別的辦法時 |
 
-不要用 class 名稱或 DOM 結構找，改個樣式測試就全壞。`getByRole` 找不到按鈕的時候，通常是因為你用了 `<div onClick>`，那**也是螢幕報讀軟體和鍵盤使用者找不到它的原因**，該改的是元件。
+不要用 class 名稱或 DOM 結構找，改個樣式測試就全壞。`getByRole` 找不到按鈕的時候，通常是因為你用了 `<div onClick>`，那**也是螢幕報讀軟體和鍵盤使用者找不到它的原因**，該改的是元件（見[無障礙](/frontend/accessibility)）。
 
 ### get、find、query 的差別
 
