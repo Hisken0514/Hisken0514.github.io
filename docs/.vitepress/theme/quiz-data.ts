@@ -1527,6 +1527,48 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '總大小沒有變，好處在快取：檔名帶雜湊，內容沒變檔名就不變。要減少第一次的下載量，靠的是用 lazy() 拆頁面。',
   },
+  {
+    id: 'ffmpeg-1',
+    note: '/tools/ffmpeg',
+    q: 'mkv 裡面是 H.264 加 AAC，想變成 mp4 而且畫質完全不變。用哪個？',
+    options: ['-c:v libx264 -crf 0', '-c copy', '-crf 23', '-b:v 8M'],
+    answer: 1,
+    explain: '只是換外殼，內容原封不動搬過去，幾秒就完成。只要重新編碼就一定會有損失，也慢很多。',
+  },
+  {
+    id: 'ffmpeg-2',
+    note: '/tools/ffmpeg',
+    q: '用 PNG 圖片合成的 mp4，電腦的播放器可以看，放到網頁或手機上卻是黑的。最可能少了什麼？',
+    options: ['-movflags +faststart', '-pix_fmt yuv420p', '-an', '-preset slow'],
+    answer: 1,
+    explain: 'PNG 是 RGB，FFmpeg 會選 yuv444p，很多瀏覽器和手機不支援。明確指定 yuv420p 就好。',
+  },
+  {
+    id: 'ffmpeg-3',
+    note: '/tools/ffmpeg',
+    q: '網頁上的 mp4 要等整個檔案下載完才開始播。最省事的修法是？',
+    options: [
+      '重新編碼成更低的位元率',
+      '-c copy -movflags +faststart，把索引搬到最前面',
+      '改成 GIF',
+      '加上 autoplay',
+    ],
+    answer: 1,
+    explain: '索引（moov）預設寫在檔案最後面。faststart 只是搬位置，不用重新編碼。',
+  },
+  {
+    id: 'ffmpeg-4',
+    note: '/tools/ffmpeg',
+    q: '用 -ss 3.5 -c copy 剪影片，剪出來的檔案比預期大，開頭有時會停格。為什麼？',
+    options: [
+      'FFmpeg 的時間算錯',
+      '不重新編碼時只能從關鍵幀開始，前面多帶了一段',
+      '聲音沒有剪到',
+      '輸出格式不對',
+    ],
+    answer: 1,
+    explain: 'P 幀沒辦法單獨解開，所以一定要從前一個關鍵幀開始。要精確就重新編碼。',
+  },
 
   // ───────── nginx ─────────
   {

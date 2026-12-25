@@ -188,6 +188,8 @@ ffmpeg -i <輸入> -c:v libx264 -preset veryfast -tune zerolatency \
   -b:v 4M -maxrate 4M -bufsize 500k -g 120 -pix_fmt yuv420p -f mpegts <輸出>
 ```
 
+剪接、抽圖、字幕這類日常操作見 [FFmpeg 常用指令](/tools/ffmpeg)。
+
 ## 參考資料
 
 - 本篇的數字用 FFmpeg 6.1（x264、x265、SVT-AV1）在 CPU 上量的；NVENC 沒有實測，對照表依 SDK 的參數名稱整理
