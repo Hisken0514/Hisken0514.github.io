@@ -1646,6 +1646,16 @@ export const glossary: GlossaryTerm[] = [
     related: ['llm'],
     link: '/ai/llm-basics',
   },
+  {
+    id: 'agent',
+    term: 'agent',
+    match: ['agent', 'Agent'],
+    group: 'AI 應用開發',
+    what: '讓 LLM 在一個迴圈裡，自己決定下一步要用什麼工具，直到把事情做完。例如寫程式的助手會自己讀檔、改檔、跑測試。',
+    uses: ['適合步驟事先寫不出來的工作', '要有步數和費用上限', '會造成後果的動作要先問人'],
+    related: ['llm'],
+    link: '/ai/tool-use-agent',
+  },
 ]
 
 export const glossaryById: Record<string, GlossaryTerm> = Object.fromEntries(glossary.map((g) => [g.id, g]))

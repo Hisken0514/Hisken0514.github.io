@@ -9,3 +9,4 @@ description: LLM、工具呼叫、RAG、MCP 與安全
 把大型語言模型接進自己的程式會用到的觀念和做法。在瀏覽器裡跑小模型的部分，見 [ONNX Runtime Web](/wasm/onnxruntime-web)。
 
 - [LLM 基礎](/ai/llm-basics)：token、上下文、提示怎麼寫、結構化輸出
+- [工具呼叫與 Agent](/ai/tool-use-agent)：讓模型查資料、做事，以及權限怎麼控制
