@@ -1500,6 +1500,16 @@ export const glossary: GlossaryTerm[] = [
     link: '/wasm/rust-wasm-3d-viewer',
   },
   {
+    id: 'wasm-bindgen',
+    term: 'wasm-bindgen',
+    group: 'WASM 與 3D',
+    what: 'Rust 的工具，自動產生 JS 和 WASM 之間的轉接程式，讓字串、陣列、結構、錯誤都能直接傳來傳去。',
+    uses: ['在函式上加 #[wasm_bindgen]，JS 就能直接呼叫', '會一起產生 TypeScript 的型別檔', '套件和指令的版本要完全一樣'],
+    example: '#[wasm_bindgen]\npub fn greet(name: &str) -> String {\n    format!("你好，{name}")\n}',
+    related: ['webassembly'],
+    link: '/wasm/rust-to-wasm',
+  },
+  {
     id: 'raycasting',
     term: '射線碰撞',
     zh: 'Raycasting',

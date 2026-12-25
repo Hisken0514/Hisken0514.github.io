@@ -3613,6 +3613,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'WASM 函式只能傳數字，所以回傳指標（位址）。JS 以 new Float32Array(memory.buffer, 位址, 長度) 直接把那塊記憶體當陣列讀，零複製。',
   },
+  {
+    id: 'rustwasm-1',
+    note: '/wasm/rust-to-wasm',
+    q: 'JS 用 new Float32Array(wasm.memory.buffer, ptr, len) 讀 WASM 的資料，原本正常，載入更多物件之後畫面突然空白，也沒有錯誤。最可能的原因是？',
+    options: [
+      'WASM 的記憶體變大，舊的 buffer 失效，陣列長度變成 0',
+      'GPU 記憶體不足',
+      'Float32Array 最多只能放一萬個數字',
+      'Rust 把資料釋放了兩次',
+    ],
+    answer: 0,
+    explain: '記憶體成長時會換一個新的 buffer。不要把 view 存起來，每次使用前重新建立就好。',
+  },
+  {
+    id: 'rustwasm-2',
+    note: '/wasm/rust-to-wasm',
+    q: '把 4K 圖片轉灰階從 JS 改成 WASM，結果沒有比較快。最合理的解釋是？',
+    options: [
+      'WASM 一定要開多執行緒',
+      '計算太簡單，複製圖片進出 WASM 的時間就抵銷了好處',
+      '忘了用 async',
+      'Rust 不適合處理圖片',
+    ],
+    answer: 1,
+    explain: 'WASM 適合計算量大、資料可以留在裡面的工作。瀏覽器的 JS 引擎對簡單的迴圈已經很快。',
+  },
+  {
+    id: 'rustwasm-3',
+    note: '/wasm/rust-to-wasm',
+    q: 'Console 只顯示 RuntimeError: unreachable。怎麼知道 Rust 哪裡 panic 了？',
+    options: [
+      '看伺服器的 log',
+      '加上 console_error_panic_hook，會印出檔名、行號和原因',
+      '把 opt-level 改成 z',
+      '改用 Firefox',
+    ],
+    answer: 1,
+    explain: 'panic 預設只會觸發 unreachable。設定 hook 之後，就會先把訊息印到 Console。',
+  },
+  {
+    id: 'rustwasm-4',
+    note: '/wasm/rust-to-wasm',
+    q: '要移動一萬個點，哪種介面設計比較好？',
+    options: [
+      'JS 用迴圈呼叫一萬次 scene.move_point(i)',
+      '呼叫一次 scene.step(dt)，迴圈寫在 Rust 裡',
+      '把點轉成 JSON 傳進去',
+      '每個點建立一個 Scene',
+    ],
+    answer: 1,
+    explain: '每次跨越 JS 和 WASM 的邊界都有成本。少呼叫幾次，一次做多一點。',
+  },
+  {
+    id: 'rustwasm-5',
+    note: '/wasm/rust-to-wasm',
+    q: '本機正常，部署到自己的 nginx 之後，Console 出現 Incorrect response MIME type. Expected "application/wasm"。要怎麼修？',
+    options: [
+      '把檔名改成 .bin',
+      '在 nginx 的 mime.types 加上 application/wasm',
+      '關掉 HTTPS',
+      '重新編譯 Rust',
+    ],
+    answer: 1,
+    explain: '伺服器不認得 .wasm，就會用預設的類型回傳。瀏覽器只接受 application/wasm 才能一邊下載一邊編譯。',
+  },
 ]
 
 export const quizByNote = (path: string) => quiz.filter((q) => q.note === path)
