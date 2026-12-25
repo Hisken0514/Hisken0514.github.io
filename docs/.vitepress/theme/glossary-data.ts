@@ -1112,6 +1112,16 @@ export const glossary: GlossaryTerm[] = [
     link: '/devops/logging',
   },
   {
+    id: 'prometheus',
+    term: 'Prometheus',
+    group: '部署與維運',
+    what: '收集指標的監控系統：定期去每個服務的 /metrics 抓數字存起來，可以查趨勢，並在符合條件時發出告警。',
+    uses: ['看流量、錯誤率、回應時間的變化', '硬碟快滿、服務連不上時通知', '搭配 Grafana 畫圖表'],
+    example: 'histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))',
+    related: ['stdout', 'request-id'],
+    link: '/devops/monitoring',
+  },
+  {
     id: 'sso',
     term: 'SSO',
     full: 'Single Sign-On',

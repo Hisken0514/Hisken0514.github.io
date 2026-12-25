@@ -181,6 +181,8 @@ HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
 
 `docker ps` 會顯示 `healthy` / `unhealthy`，compose 也能用它決定啟動順序。
 
+變成 `unhealthy` **不會**自動重啟，就算有設 `restart: always`。健康檢查該查什麼，見[監控與告警](/devops/monitoring)。
+
 ## 四、快取：順序決定建置速度
 
 Docker 會把每一行的結果快取起來。**某一行的內容或用到的檔案變了，那一行和之後的全部重做。**

@@ -358,4 +358,5 @@ flowchart TD
 - [Linux 基本指令](/devops/linux-basics)
 - [nginx 安裝與反向代理基礎](/devops/nginx-basics)
 - [Log 管理](/devops/logging)
+- [監控與告警](/devops/monitoring)（排程有沒有真的跑、硬碟快滿要通知）
 - [curl 速查](/tools/curl)
