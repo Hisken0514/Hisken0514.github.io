@@ -2774,6 +2774,66 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: 'len() 算的是 UTF-8 的 bytes，一個中文字 3 bytes。要算字數用 s.chars().count()。',
   },
+  {
+    id: 'rustp-1',
+    note: '/languages/rust/practical',
+    q: 'let text = fs::read_to_string(path)?; 最後的 ? 做了什麼？',
+    options: [
+      '檔案不存在時回傳空字串',
+      '成功就拿到內容，失敗就馬上從目前的函式回傳錯誤',
+      '失敗時自動重試',
+      '讓整個程式 panic',
+    ],
+    answer: 1,
+    explain: '會 panic 的是 unwrap()。? 把錯誤交給呼叫的人處理，所以函式要回傳 Result 或 Option。',
+  },
+  {
+    id: 'rustp-2',
+    note: '/languages/rust/practical',
+    q: '用 cargo run 測，計算要 0.6 秒，覺得 Rust 很慢。第一件該做的事是？',
+    options: [
+      '改用多執行緒',
+      '加上 --release 再量一次',
+      '改寫成 unsafe',
+      '換成 C++',
+    ],
+    answer: 1,
+    explain: '預設的建置沒有最佳化，方便除錯。同一段程式加上 --release，實測從 605 ms 變成 12 ms。',
+  },
+  {
+    id: 'rustp-3',
+    note: '/languages/rust/practical',
+    q: '300_i32 as u8 的結果是？',
+    options: ['編譯失敗', '執行時 panic', '44，沒有任何提示', '255'],
+    answer: 2,
+    explain: 'as 直接切掉放不下的部分。不確定範圍時用 u8::try_from(300)，會得到 Err。',
+  },
+  {
+    id: 'rustp-4',
+    note: '/languages/rust/practical',
+    q: '為什麼 match enum 時盡量不要寫 _ => …？',
+    options: [
+      '執行比較慢',
+      '之後新增一種情況時，編譯器就不會提醒你哪裡漏掉了',
+      '_ 是舊語法，已經淘汰',
+      '會佔用更多記憶體',
+    ],
+    answer: 1,
+    explain: '列出每一種情況，之後 enum 多加一個，所有漏掉的地方都會編譯失敗，一個一個指給你看。',
+  },
+  {
+    id: 'rustp-5',
+    note: '/languages/rust/practical',
+    q: 'nums.iter().map(|x| println!("{x}")); 執行後什麼都沒印出來。為什麼？',
+    options: [
+      'println! 要加 flush',
+      '迭代器沒有被使用，map 裡面的程式不會執行，要改用 for',
+      'nums 是空的',
+      '要先 clone',
+    ],
+    answer: 1,
+    explain: '迭代器用到才會執行。要產生新的清單就接 collect()，只是想對每個元素做事就用 for 迴圈。',
+  },
 
   // ───────── Redis ─────────
   {
