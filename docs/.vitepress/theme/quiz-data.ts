@@ -931,6 +931,61 @@ export const quiz: QuizQuestion[] = [
     answer: 2,
     explain: 'CSRF 靠的是瀏覽器自動帶上登入狀態。Authorization 標頭要由自己的程式加，別的網站加不了。相對的，token 放在 JS 讀得到的地方，要更注意 XSS。',
   },
+  {
+    id: 'form-1',
+    note: '/frontend/react-forms',
+    q: 'React 19 用 <form action={submit}>，Email 格式錯、驗證沒過。使用者填的其他欄位會怎樣？',
+    options: [
+      '全部保留',
+      '不受控的欄位會被清空，回到 defaultValue',
+      '只清空 Email',
+      '頁面會重新整理',
+    ],
+    answer: 1,
+    explain: 'action 執行完，不管成功或失敗都會重設表單。改用 onSubmit 搭配 useActionState，或把值回傳再填回 defaultValue。',
+  },
+  {
+    id: 'form-2',
+    note: '/frontend/react-forms',
+    q: '數量欄位用 z.coerce.number() 驗證，使用者沒填就送出。會得到什麼？',
+    options: ['驗證錯誤', '0，而且驗證通過', 'NaN', 'undefined'],
+    answer: 1,
+    explain: 'FormData 給的是空字串，Number(\'\') 是 0。先用 z.string().min(1) 確認有填，再轉成數字。',
+  },
+  {
+    id: 'form-3',
+    note: '/frontend/react-forms',
+    q: '聊天室按 Enter 送出，用注音輸入的使用者反應「字還沒選完就送出去了」。怎麼修？',
+    options: [
+      '改成按 Ctrl + Enter',
+      '在 keydown 裡檢查 isComposing，組字中就不要送出',
+      '把 onKeyDown 換成 onKeyUp',
+      '加上 debounce',
+    ],
+    answer: 1,
+    explain: '輸入法用 Enter 確認選字時，事件的 isComposing 是 true。再加上 keyCode === 229 的判斷，可以涵蓋 Safari。',
+  },
+  {
+    id: 'form-4',
+    note: '/frontend/react-forms',
+    q: '表單有一個「同意條款」的 checkbox，使用者沒勾就送出。FormData 裡會是？',
+    options: ['agree=false', 'agree=off', '沒有 agree 這個欄位', 'agree 是空字串'],
+    answer: 2,
+    explain: '沒勾的 checkbox 根本不會出現在 FormData。有勾時預設值是 "on"。',
+  },
+  {
+    id: 'form-5',
+    note: '/frontend/react-forms',
+    q: '送出按鈕已經設了 disabled={pending}，下單還是偶爾出現兩筆一樣的。最可靠的做法？',
+    options: [
+      '加上 debounce',
+      '後端用每次操作唯一的 key 認出重複的請求',
+      '按鈕改成點一次就隱藏',
+      '送出前跳確認視窗',
+    ],
+    answer: 1,
+    explain: '逾時後重按、重新整理再送，前端都擋不住。要由後端判斷是不是同一次操作。',
+  },
 
   // ───────── IaaS / PaaS / SaaS ─────────
   {
