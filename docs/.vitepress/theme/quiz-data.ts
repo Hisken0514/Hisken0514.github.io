@@ -1048,6 +1048,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '複製出來的內容包含你的登入狀態，等於把帳號借給看到的人。',
   },
+  {
+    id: 'ghpages-1',
+    note: '/tools/github-pages',
+    q: '部署到 https://帳號.github.io/myrepo/ 之後畫面全白，Console 顯示 /assets/index-xxx.js 404。原因是？',
+    options: [
+      'GitHub Pages 不支援 JavaScript',
+      '建置時沒有設 base，路徑少了 /myrepo/',
+      '要等 24 小時才會生效',
+      'repo 是公開的',
+    ],
+    answer: 1,
+    explain: '網站在子路徑底下，要用 vite build --base=/myrepo/，產生的路徑才會是 /myrepo/assets/…。',
+  },
+  {
+    id: 'ghpages-2',
+    note: '/tools/github-pages',
+    q: '從首頁點進 /about 正常，重新整理就變成 404。為什麼？',
+    options: [
+      '瀏覽器快取壞了',
+      '前端路由的網址沒有對應的檔案，直接請求時 Pages 找不到',
+      'React Router 只能用在本機',
+      'HTTPS 憑證還沒好',
+    ],
+    answer: 1,
+    explain: '把 index.html 複製成 404.html，Pages 找不到檔案時會回傳它，前端路由再顯示正確的頁面。',
+  },
+  {
+    id: 'ghpages-3',
+    note: '/tools/github-pages',
+    q: '網站原本在 /myrepo/ 一切正常，設定自訂網域 www.example.com 之後樣式全部不見。要改什麼？',
+    options: [
+      'DNS 改用 A 紀錄',
+      '自訂網域在根目錄，base 要改回 /',
+      '重新申請憑證',
+      '把 repo 改名',
+    ],
+    answer: 1,
+    explain: '加了自訂網域後，網站就不在 /myrepo/ 底下了，但建置出來的路徑還帶著它。',
+  },
+  {
+    id: 'ghpages-4',
+    note: '/tools/github-pages',
+    q: '圖片在 Windows 本機正常，部署到 GitHub Pages 後 404。最可能的原因是？',
+    options: [
+      '圖片太大',
+      '檔名是 Logo.png，程式寫 logo.png，Pages 會分大小寫',
+      'Pages 不支援 PNG',
+      '圖片要先轉成 Base64',
+    ],
+    answer: 1,
+    explain: 'Windows 和 macOS 預設不分大小寫，所以本機測不出來。檔名一律用小寫就不會遇到。',
+  },
+  {
+    id: 'ghpages-5',
+    note: '/tools/github-pages',
+    q: '下面哪個需求 GitHub Pages 做不到？',
+    options: [
+      '用自己的網域',
+      '放 WASM 檔案',
+      '在伺服器上設定 Cross-Origin-Opener-Policy 標頭',
+      '免費的 HTTPS',
+    ],
+    answer: 2,
+    explain: 'Pages 不能自訂回應標頭，也不能執行後端程式。需要標頭時可以用 service worker 補，或換平台。',
+  },
 
   // ───────── nginx ─────────
   {

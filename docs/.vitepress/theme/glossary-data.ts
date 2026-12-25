@@ -476,6 +476,17 @@ export const glossary: GlossaryTerm[] = [
     link: '/frontend/nextjs-app-router',
   },
   {
+    id: 'spa',
+    term: 'SPA',
+    full: 'Single-Page Application',
+    zh: '單頁應用程式',
+    group: '前端',
+    what: '只載入一次 HTML，之後換頁都由 JavaScript 處理的網站。切換很順，但網址沒有對應的實體檔案。',
+    uses: ['後台系統、需要登入的工具', '伺服器要把所有路徑都導回 index.html，不然重新整理會 404', '需要被搜尋引擎收錄的內容，比較適合 SSR 或靜態產生'],
+    related: ['server-component', 'github-pages'],
+    link: '/tools/github-pages',
+  },
+  {
     id: 'cdn',
     term: 'CDN',
     full: 'Content Delivery Network',
@@ -523,6 +534,7 @@ export const glossary: GlossaryTerm[] = [
     what: 'GitHub 提供的免費靜態網站託管，把 repo 裡建置好的網站發布到 帳號.github.io。',
     uses: ['個人網站、筆記、專案文件', '用 GitHub Actions 建置部署時，Pages 來源要設成 GitHub Actions'],
     related: ['github-actions', 'vitepress'],
+    link: '/tools/github-pages',
   },
   {
     id: 'rebase',
