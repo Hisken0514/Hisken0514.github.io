@@ -1613,6 +1613,39 @@ export const glossary: GlossaryTerm[] = [
     uses: ['即時陰影', '多盞燈各畫一張，場景沒變動時不用重畫'],
     link: '/wasm/rust-wasm-3d-viewer',
   },
+  // ───────── AI 應用開發 ─────────
+  {
+    id: 'llm',
+    term: 'LLM',
+    match: ['LLM', '大型語言模型'],
+    full: 'Large Language Model',
+    zh: '大型語言模型',
+    group: 'AI 應用開發',
+    what: '用大量文字訓練出來的模型，做的事是「看著前面的文字，猜下一個最可能是什麼」。聊天、摘要、寫程式都是這樣一個字一個字接出來的。',
+    uses: ['沒有記憶，需要的資料每次都要放進提示', '會很有自信地說錯，重要的事實要另外驗證'],
+    related: ['context-window', 'hallucination'],
+    link: '/ai/llm-basics',
+  },
+  {
+    id: 'context-window',
+    term: '上下文視窗',
+    full: 'Context Window',
+    group: 'AI 應用開發',
+    what: 'LLM 一次能看到的內容上限，包含系統提示、對話紀錄、附上的文件和它自己的輸出，用 token 計算。',
+    uses: ['超過就要摘要或刪掉舊的內容', '不是越滿越好，無關的內容會讓它忽略重點'],
+    related: ['llm'],
+    link: '/ai/llm-basics',
+  },
+  {
+    id: 'hallucination',
+    term: '幻覺',
+    full: 'Hallucination',
+    group: 'AI 應用開發',
+    what: 'LLM 編造出看起來很合理、其實不存在的內容，例如假的函式名稱、假的文獻。',
+    uses: ['把資料放進提示，要求只根據資料回答並引用原文', '允許它回答不知道'],
+    related: ['llm'],
+    link: '/ai/llm-basics',
+  },
 ]
 
 export const glossaryById: Record<string, GlossaryTerm> = Object.fromEntries(glossary.map((g) => [g.id, g]))

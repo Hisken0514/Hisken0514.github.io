@@ -73,6 +73,7 @@ export default defineConfig({
       { text: '語言', link: '/languages/', activeMatch: '^/languages/' },
       { text: '資料庫', link: '/database/', activeMatch: '^/database/' },
       { text: 'VR', link: '/xr/', activeMatch: '^/xr/' },
+      { text: 'AI', link: '/ai/', activeMatch: '^/ai/' },
       { text: '練習', link: '/practice/', activeMatch: '^/practice/' },
       { text: '踩坑紀錄', link: '/pitfalls/', activeMatch: '^/pitfalls/' },
       { text: '名詞解釋', link: '/glossary/', activeMatch: '^/glossary/' },

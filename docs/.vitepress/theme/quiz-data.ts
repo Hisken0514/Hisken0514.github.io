@@ -3983,6 +3983,66 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'GPU 的工作是非同步的。第一次執行還要編譯 shader，也不要算進去。',
   },
+  {
+    id: 'llm-1',
+    note: '/ai/llm-basics',
+    q: '聊天機器人「記得」你上一句說過的話，實際上是怎麼做到的？',
+    options: [
+      '模型會把對話存在自己的記憶裡',
+      '程式每次都把整段對話紀錄重新送給模型',
+      '伺服器幫每個人訓練一個模型',
+      '用 Cookie 記住',
+    ],
+    answer: 1,
+    explain: '模型本身沒有記憶，每次呼叫都是從頭看一遍。所以對話越長，每次就越貴、越慢。',
+  },
+  {
+    id: 'llm-2',
+    note: '/ai/llm-basics',
+    q: '要讓模型根據文件回答，又不要亂編。最有效的一句提示是？',
+    options: [
+      '「你是世界頂尖的專家」',
+      '「請仔細回答，這很重要」',
+      '「如果文件裡沒有答案，就回答文件裡沒有提到，不要猜」',
+      '「請用 JSON 回答」',
+    ],
+    answer: 2,
+    explain: '給它一條「不知道」的退路。沒有的話，它會努力生出看起來合理的內容。',
+  },
+  {
+    id: 'llm-3',
+    note: '/ai/llm-basics',
+    q: '用結構化輸出取得 { total: number }，就可以直接把 total 寫進資料庫嗎？',
+    options: [
+      '可以，schema 已經保證正確',
+      '還要驗證內容，schema 只保證是數字，不保證是對的數字',
+      '不行，結構化輸出只能用來顯示',
+      '可以，只要溫度設成 0',
+    ],
+    answer: 1,
+    explain: '例如把品項加總，和 total 比對，對不上就交給人確認。',
+  },
+  {
+    id: 'llm-4',
+    note: '/ai/llm-basics',
+    q: '要把 500 筆商品資料放進提示，哪種格式最省 token？',
+    options: ['有縮排的 JSON', '沒有縮排的 JSON', 'CSV', 'XML'],
+    answer: 2,
+    explain: 'JSON 每一筆都重複寫欄位名稱。同樣 20 筆，實測有縮排的 JSON 662、沒縮排 342、CSV 186。',
+  },
+  {
+    id: 'llm-5',
+    note: '/ai/llm-basics',
+    q: '下面哪個工作最不適合交給 LLM？',
+    options: [
+      '把客戶來信分類成退貨、詢價、抱怨',
+      '依照會員等級計算折扣',
+      '把會議紀錄摘要成三點',
+      '從收據文字取出店名和日期',
+    ],
+    answer: 1,
+    explain: '規則固定的計算用程式寫，又快又便宜，而且每次都對。',
+  },
 ]
 
 export const quizByNote = (path: string) => quiz.filter((q) => q.note === path)
