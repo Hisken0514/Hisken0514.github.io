@@ -10,3 +10,4 @@ description: LLM、工具呼叫、RAG、MCP 與安全
 
 - [LLM 基礎](/ai/llm-basics)：token、上下文、提示怎麼寫、結構化輸出
 - [工具呼叫與 Agent](/ai/tool-use-agent)：讓模型查資料、做事，以及權限怎麼控制
+- [Embedding 與 RAG](/ai/embedding-rag)：讓模型根據自己的文件回答

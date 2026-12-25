@@ -4108,6 +4108,71 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '工具說明是影響最大的地方。模型只看得到名稱、說明和參數，看不到你的程式。',
   },
+  {
+    id: 'rag-1',
+    note: '/ai/embedding-rag',
+    q: '使用者搜尋「A1243 的最大載重」，向量搜尋卻常常把 A1234 排在前面。怎麼改善？',
+    options: [
+      '換成維度更高的 embedding',
+      '加上關鍵字搜尋，和向量搜尋的結果合併',
+      '把型號從文件裡刪掉',
+      '把每段切得更短',
+    ],
+    answer: 1,
+    explain: '對 embedding 來說兩個型號的意思幾乎一樣。型號、編號、人名要靠關鍵字比對。',
+  },
+  {
+    id: 'rag-2',
+    note: '/ai/embedding-rag',
+    q: 'RAG 的回答是錯的。第一步該檢查什麼？',
+    options: [
+      '換一個更大的 LLM',
+      '看搜尋找到的段落裡，到底有沒有答案',
+      '把溫度調低',
+      '把提示寫得更長',
+    ],
+    answer: 1,
+    explain: '沒找到對的段落，再好的模型也答不出來。大部分的問題都在搜尋，不在生成。',
+  },
+  {
+    id: 'rag-3',
+    note: '/ai/embedding-rag',
+    q: '用 pgvector 的 HNSW 索引，加上 where tenant = 77 之後結果變成 0 筆，但資料明明存在。原因是？',
+    options: [
+      'where 不能和向量搜尋一起用',
+      '索引先取出最像的幾十筆，再套用條件，剛好都不符合',
+      '索引壞了，要重建',
+      'tenant 欄位沒有加索引',
+    ],
+    answer: 1,
+    explain: 'pgvector 0.8 以後可以設定 hnsw.iterative_scan，讓它繼續往下找。資料量小的話，不用索引反而最準。',
+  },
+  {
+    id: 'rag-4',
+    note: '/ai/embedding-rag',
+    q: '切段落時，為什麼要把「文件名稱 > 章節」一起放進去？',
+    options: [
+      '讓檔案比較大',
+      '單獨一段常常看不出在講什麼，加上出處才搜得到，也能附上來源',
+      '資料庫規定的格式',
+      '可以減少 token',
+    ],
+    answer: 1,
+    explain: '「保留 14 天」這句話，沒有前後文就不知道是備份、log 還是退貨。',
+  },
+  {
+    id: 'rag-5',
+    note: '/ai/embedding-rag',
+    q: '公司的規章總共 20 頁，想做一個問答機器人。最簡單又準確的做法是？',
+    options: [
+      '架一個向量資料庫',
+      '每次把整份規章放進提示，搭配 prompt caching',
+      '重新訓練一個模型',
+      '用 HNSW 索引加速',
+    ],
+    answer: 1,
+    explain: '放得進上下文的話，就沒有「找錯段落」的問題。文件很多或一直更新時才需要 RAG。',
+  },
 ]
 
 export const quizByNote = (path: string) => quiz.filter((q) => q.note === path)

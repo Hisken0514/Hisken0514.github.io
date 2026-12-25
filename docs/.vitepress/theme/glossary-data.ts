@@ -1656,6 +1656,28 @@ export const glossary: GlossaryTerm[] = [
     related: ['llm'],
     link: '/ai/tool-use-agent',
   },
+  {
+    id: 'embedding',
+    term: 'embedding',
+    match: ['embedding', 'Embedding'],
+    zh: '嵌入向量',
+    group: 'AI 應用開發',
+    what: '把一段文字（或圖片）變成一串數字，意思相近的，數字也相近。這樣電腦就能用「距離」找出相關的內容。',
+    uses: ['語意搜尋、推薦、找重複的內容', '認不出型號和編號的差別，要搭配關鍵字搜尋', '查詢和文件要用同一個模型'],
+    related: ['rag'],
+    link: '/ai/embedding-rag',
+  },
+  {
+    id: 'rag',
+    term: 'RAG',
+    full: 'Retrieval-Augmented Generation',
+    zh: '檢索增強生成',
+    group: 'AI 應用開發',
+    what: '先從自己的文件裡搜尋相關段落，再連同問題一起交給 LLM 回答。模型就能根據它沒看過的資料作答，還能附上出處。',
+    uses: ['公司文件問答、客服', '回答錯了，先檢查有沒有找到對的段落'],
+    related: ['embedding', 'llm', 'hallucination'],
+    link: '/ai/embedding-rag',
+  },
 ]
 
 export const glossaryById: Record<string, GlossaryTerm> = Object.fromEntries(glossary.map((g) => [g.id, g]))
