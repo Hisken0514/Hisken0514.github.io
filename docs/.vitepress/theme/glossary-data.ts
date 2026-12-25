@@ -1217,6 +1217,17 @@ export const glossary: GlossaryTerm[] = [
     related: ['typescript'],
     link: '/languages/javascript/core-concepts',
   },
+  {
+    id: 'linq',
+    term: 'LINQ',
+    full: 'Language Integrated Query',
+    group: '程式語言',
+    what: 'C# 內建的資料查詢語法，用同一套寫法處理陣列、清單和資料庫。Where 是篩選、Select 是轉換。',
+    uses: ['用到才會執行，先記下步驟，ToList() 或 foreach 時才跑', '搭配 EF Core 時會翻譯成 SQL'],
+    example: 'orders.Where(o => o.Total > 40)\n      .Select(o => o.Id)\n      .ToList()',
+    related: ['closure'],
+    link: '/languages/csharp/basics',
+  },
   // ───────── 資料庫 ─────────
   {
     id: 'postgresql',

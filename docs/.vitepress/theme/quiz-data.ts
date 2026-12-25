@@ -2599,6 +2599,66 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: 'map 會傳（值, 索引），索引被 parseInt 當成「幾進位」。改用 .map(Number)。',
   },
+  {
+    id: 'cs-1',
+    note: '/languages/csharp/basics',
+    q: '流量變大時，ASP.NET Core 網站整個卡住，CPU 使用率卻很低。程式裡有一行 GetUserAsync(id).Result。為什麼會這樣？',
+    options: [
+      '.Result 會吃掉大量 CPU',
+      '.Result 讓執行緒停著空等，全部都在等的時候就沒有人能處理請求',
+      'GetUserAsync 沒有快取',
+      '這和 .Result 無關，是資料庫太慢',
+    ],
+    answer: 1,
+    explain: '改成 await，等待的時候執行緒會還回去做別的事。一路 await 到底，不要在中間用 .Result 或 .Wait()。',
+  },
+  {
+    id: 'cs-2',
+    note: '/languages/csharp/basics',
+    q: 'var q = list.Where(x => x > 1); 之後 list.Add(4)，再呼叫 q.Count()。結果會包含 4 嗎？',
+    options: [
+      '不會，Where 的當下就篩選完了',
+      '會，LINQ 到 Count() 時才真的執行',
+      '會丟出例外',
+      '不一定，看執行緒',
+    ],
+    answer: 1,
+    explain: '每次列舉都會重跑一次。如果來源是資料庫就會重查，結果要用很多次時先 .ToList()。',
+  },
+  {
+    id: 'cs-3',
+    note: '/languages/csharp/basics',
+    q: '用 JsonSerializer.Deserialize<Order>(json) 之後，沒有錯誤，但所有欄位都是 0 或 null。JSON 是 {"id":1,"total":5}。原因是？',
+    options: [
+      'JSON 格式錯誤',
+      '預設會分大小寫，id 對不上 Id；要加 JsonSerializerOptions.Web',
+      'record 不能反序列化',
+      '要先轉成 UTF-8',
+    ],
+    answer: 1,
+    explain: '對不上的欄位會直接略過，不會報錯。ASP.NET Core 的 API 已經設好了，只有自己呼叫 JsonSerializer 時要注意。',
+  },
+  {
+    id: 'cs-4',
+    note: '/languages/csharp/basics',
+    q: '訂單金額的欄位應該用什麼型別？',
+    options: ['double', 'float', 'decimal', 'string'],
+    answer: 2,
+    explain: 'double 是二進位小數，0.1 + 0.2 不等於 0.3。decimal 是十進位的，專門用來算錢。',
+  },
+  {
+    id: 'cs-5',
+    note: '/languages/csharp/basics',
+    q: '為什麼不要寫 async void 方法？',
+    options: [
+      '執行比較慢',
+      '它丟出的例外外面抓不到，會讓整個程式結束',
+      '不能在裡面用 await',
+      '只能在 Windows 執行',
+    ],
+    answer: 1,
+    explain: '回傳 Task，呼叫的人才能 await 它、接住例外。async void 只留給 UI 框架的事件處理。',
+  },
 
   // ───────── Redis ─────────
   {
