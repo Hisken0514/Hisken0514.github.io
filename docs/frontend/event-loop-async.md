@@ -85,7 +85,7 @@ async function processAll(items) {
 ```
 
 這裡一定要用 `setTimeout`（任務）讓出來，用 `await Promise.resolve()`（微任務）沒有用，畫面還是不會更新。
-真的很重的計算，搬到 Web Worker，主執行緒完全不受影響。
+真的很重的計算，搬到 [Web Worker](/frontend/web-worker)，主執行緒完全不受影響。
 
 ## 三、同時做還是依序做
 

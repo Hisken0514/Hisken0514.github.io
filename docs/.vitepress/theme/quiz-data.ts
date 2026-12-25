@@ -1116,6 +1116,46 @@ export const quiz: QuizQuestion[] = [
     answer: 1,
     explain: '不要用 waitForTimeout。用 await expect(…).toBeVisible() 這種會自動重試的寫法，慢的機器也等得到。',
   },
+  {
+    id: 'worker-1',
+    note: '/frontend/web-worker',
+    q: '把一段要算 700 ms 的程式搬到 Web Worker，會發生什麼事？',
+    options: ['計算變成 350 ms', '計算時間差不多，但畫面不會卡住', '計算時間差不多，畫面一樣會卡', '計算變快，但結果可能不正確'],
+    answer: 1,
+    explain: 'Worker 是另一個執行緒，速度不會比較快，好處是主執行緒空出來處理畫面和點擊。要變快得把工作分給好幾個 Worker，或改善演算法。',
+  },
+  {
+    id: 'worker-2',
+    note: '/frontend/web-worker',
+    q: '使用者選了一個 50 MB 的 JSON 檔要統計。資料怎麼傳給 Worker 最好？',
+    options: ['在主執行緒 JSON.parse，再把陣列 postMessage 過去', '先轉成 base64 字串再傳', '存進 localStorage 讓 Worker 讀', '直接把 File 物件傳過去，在 Worker 裡讀取和解析'],
+    answer: 3,
+    explain: 'File 只是參照，傳過去幾乎不花時間。在主執行緒解析，再把幾十萬個物件複製過去，兩個步驟都會卡住畫面。Worker 也不能用 localStorage。',
+  },
+  {
+    id: 'worker-3',
+    note: '/frontend/web-worker',
+    q: 'Worker 的 onmessage 是 async 函式，裡面丟出例外。主執行緒寫了 worker.onerror，會怎樣？',
+    options: ['收不到，畫面一直等不到回應', '收得到完整的錯誤訊息', '整個網頁會重新整理', 'Worker 會自動重試'],
+    answer: 0,
+    explain: 'async 函式的例外變成被拒絕的 Promise，不會觸發 error 事件。要在 Worker 裡 try / catch，把錯誤用 postMessage 傳回去，或用 Comlink，它會讓錯誤出現在 await 那一行。',
+  },
+  {
+    id: 'worker-4',
+    note: '/frontend/web-worker',
+    q: '用 Vite 開發時 Worker 正常，建置部署後卻完全沒反應，Console 也沒有錯誤。最可能的原因？',
+    options: ['正式環境不支援 Worker', '忘了安裝 Comlink', '把 new URL(…) 先存成變數，再傳給 new Worker()', 'Worker 的檔案太大'],
+    answer: 2,
+    explain: 'Vite 靠 new Worker(new URL(\'…\', import.meta.url)) 這個固定寫法判斷要打包。拆成變數就認不出來，原始的 TypeScript 會被當成一般檔案處理，瀏覽器無法執行。',
+  },
+  {
+    id: 'worker-5',
+    note: '/frontend/web-worker',
+    q: '執行 worker.postMessage({ buf }, [buf]) 之後，主執行緒的 buf.byteLength 是多少？',
+    options: ['和原本一樣', '0', '丟出錯誤', 'undefined'],
+    answer: 1,
+    explain: '第二個參數表示「轉移」，所有權交給 Worker，原本的那份就變成空的。好處是不用複製：100 MB 從 74 ms 變成 0.2 ms。之後還要用的話就不能轉移。',
+  },
 
   // ───────── IaaS / PaaS / SaaS ─────────
   {

@@ -466,7 +466,7 @@ export const glossary: GlossaryTerm[] = [
     uses: ['大量計算、解析大檔案、影像處理', 'WASM 多執行緒的底層就是好幾個 Worker'],
     example: "const w = new Worker(new URL('./job.ts', import.meta.url), { type: 'module' })\nw.postMessage(data)\nw.onmessage = (e) => show(e.data)",
     related: ['event-loop', 'webassembly'],
-    link: '/frontend/event-loop-async',
+    link: '/frontend/web-worker',
   },
   {
     id: 'service-worker',

@@ -165,6 +165,8 @@ function iou(a: Box, b: Box) {
 
 ## 六、放進 Worker，畫面才不會卡
 
+Worker 的寫法和常見的坑見 [Web Worker](/frontend/web-worker)，這裡只列和模型有關的部分。
+
 推論一次可能要幾十到幾百毫秒，在主執行緒上跑，按鈕和動畫都會停住：
 
 ```ts
